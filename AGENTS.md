@@ -1,0 +1,31 @@
+# Project guidance
+
+## Repository layout
+
+- `experiments/` contains isolated PlatformIO projects. Each experiment must test one explicit hardware or technical goal.
+- `firmware/` contains the integrated product firmware and stable project-specific libraries.
+- `hardware/` contains KiCad and production files. Do not modify these files during firmware-only tasks.
+- `docs/` contains design decisions, hardware logs, and reference material.
+
+## Firmware conventions
+
+- Use PlatformIO with the Arduino framework for ESP32-C3.
+- Keep `firmware/src/main.cpp` focused on initialization and application orchestration.
+- Put reusable, hardware-tested modules under `firmware/lib/<module>/`.
+- Keep pin assignments, bus addresses, and board-specific constants in one configuration header once they are confirmed.
+- Do not invent hardware pin assignments or electrical parameters. Read the hardware documents or ask for confirmation.
+- Avoid blocking delays in production logic unless they are required during startup or hardware stabilization.
+
+## Experiment promotion
+
+- Record wiring, dependencies, test steps, observations, and conclusions in the experiment README.
+- Promote code only after repeatable hardware validation and when the code has a clear consumer in the integrated firmware.
+- Move reusable behavior behind a small interface; do not copy the same implementation into both an experiment and the firmware.
+- Keep one-off diagnostics in `experiments/` rather than turning every test into a library.
+
+## Verification and Git
+
+- Build every PlatformIO project changed by a task when PlatformIO is available.
+- State clearly when hardware verification or a local build could not be performed.
+- Review `git diff` before staging. Do not include unrelated KiCad or user changes in firmware commits.
+- Prefer small commits that represent one verified step. Do not commit unless the user requests it.

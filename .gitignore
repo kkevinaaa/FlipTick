@@ -1,0 +1,22 @@
+# PlatformIO build output and generated IDE metadata
+**/.pio/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/c_cpp_properties.json
+**/.vscode/launch.json
+**/.vscode/ipch/
+
+# KiCad local state, locks, and automatic backups
+**/~*.lck
+**/*.kicad_prl
+**/*-backups/
+**/_autosave-*
+**/*-save.pro
+**/*.kicad_sch-bak
+**/*.kicad_pcb-bak
+**/fp-info-cache
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

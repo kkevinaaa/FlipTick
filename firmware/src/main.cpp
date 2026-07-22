@@ -5,11 +5,10 @@ void setup() {
 	delay(2000);
 
 	Serial.println();
-	Serial.println("ESP32-C3 serial test start");
+	Serial.println("Cube Pomodoro firmware start");
 }
 
 void loop() {
-	Serial.print("running, millis = ");
-	Serial.println(millis());
+	// Product behavior will be integrated here after module validation.
 	delay(1000);
 }
