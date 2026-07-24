@@ -1,0 +1,112 @@
+# 设备生命周期与状态变量
+
+本文档定义立方体番茄钟在运行期间需要维护的主要状态、配置和计时变量。这里的“BLE 可修改”表示用户能够在 BLE 设置界面中修改该值；运行时内部变量不允许由 BLE 直接写入。
+
+## 状态模型
+
+设备业务状态使用 `AppState` 表示：
+
+| 状态 | 含义 |
+| --- | --- |
+| `Clock` | 显示当前时间，没有活动倒计时 |
+| `Countdown` | 按当前计时面持续倒计时 |
+| `Paused` | 保留剩余时间，并累计暂停时间 |
+| `Alarm` | 倒计时结束后的蜂鸣提醒 |
+| `BleConfig` | 临时开启 BLE，等待配置或超时 |
+
+屏幕状态使用独立的 `DisplayState` 表示：
+
+| 状态 | 含义 |
+| --- | --- |
+| `On` | OLED 点亮，允许识别具有业务含义的摇晃动作 |
+| `Off` | OLED 熄灭，业务状态和相关计时继续运行 |
+
+全局息屏不会改变 `AppState`。例如，倒计时息屏后仍继续减少，暂停息屏后仍继续累计暂停时间，BLE 配置息屏后连接仍可保持。
+
+## 可持久化配置
+
+这些配置应保存在 ESP32-C3 的非易失存储中，重启后继续生效。时间统一使用整数和明确单位，避免在业务代码中混用分钟、秒和毫秒。
+
+| 变量 | 类型与单位 | 默认值 | 用途和生效规则 | BLE 可修改 |
+| --- | --- | --- | --- | --- |
+| `faceDurationMinutes[4]` | `uint16_t[4]`，分钟 | `{5, 10, 25, 60}` | 1～4 号侧面对应的计时时长；开始新倒计时时复制当前值，修改后不追溯影响已经开始的倒计时 | 是 |
+| `screenOffTimeoutSeconds` | `uint32_t`，秒 | `60` | 从最近一次有效用户操作开始计算；界面刷新不重置该计时 | 是 |
+| `maxPauseDurationSeconds` | `uint32_t`，秒 | `300` | 单次暂停允许持续的最长时间；超时后取消倒计时并返回 `Clock` | 是 |
+| `alarmDurationSeconds` | `uint16_t`，秒 | `5` | 倒计时结束后蜂鸣提醒的总时长 | 是 |
+| `completionDisplayDurationSeconds` | `uint16_t`，秒 | `10` | 倒计时结束后完成界面的显示时长 | 是 |
+| `alarmEnabled` | `bool` | `true` | 是否启用倒计时结束蜂鸣；关闭后仍显示完成界面 | 是 |
+| `oledContrast` | `uint8_t` | 待屏幕实验确定 | OLED 对比度或亮度参数；首版暂不开放设置 | 否 |
+| `bleConfigTimeoutSeconds` | `uint32_t`，秒 | `60` | BLE 设置模式无有效连接或操作时的最长持续时间 | 否 |
+| `alarmBeepsPerSecond` | `uint8_t`，次/秒 | `3` | 每秒发出三次短促蜂鸣 | 否 |
+| `alarmPulseOnMilliseconds` | `uint16_t`，毫秒 | 待蜂鸣器实验确定 | 单次“嘀”的通电时间，必须与每秒三次的节奏兼容 | 否 |
+| `poseStableMilliseconds` | `uint16_t`，毫秒 | 待姿态实验确定 | 姿态连续稳定达到该时间后才接受新的朝向 | 否 |
+| `shakeCooldownMilliseconds` | `uint16_t`，毫秒 | 建议初值 `1000` | 接受一次摇晃后，暂时忽略新的摇晃事件，避免重复触发 | 否 |
+| `shakeThreshold` | 由算法决定 | 待传感器实验确定 | 判断摇晃动作的加速度或变化量阈值 | 否 |
+
+`maxPauseDurationSeconds`、`alarmEnabled` 和 `completionDisplayDurationSeconds` 属于用户偏好，可以在 BLE 中设置。OLED 对比度留到屏幕实验后再决定。`poseStableMilliseconds`、`shakeCooldownMilliseconds` 和 `shakeThreshold` 属于设备校准参数，不对用户开放。
+
+所有 BLE 输入都需要范围检查。具体最小值和最大值应在对应硬件实验后确定，不能直接信任手机写入的数据。
+
+## 当前时间
+
+| 变量 | 类型与单位 | 默认值 | 用途和生效规则 | BLE 可修改 |
+| --- | --- | --- | --- | --- |
+| `clockEpochSeconds` | `int64_t`，秒 | 未授时 | BLE 写入的当前时间基准 | 是 |
+| `clockSetAtMonotonicMilliseconds` | `uint32_t`，毫秒 | 授时时记录 | 记录设置时间时的单调时钟，用于推算当前时间 | 否 |
+| `clockIsValid` | `bool` | `false` | 表示设备是否已经获得可信时间 | 否 |
+
+运行时当前时间可以按下面的关系计算：
+
+```text
+当前时间 = clockEpochSeconds
+         + (当前单调时钟 - clockSetAtMonotonicMilliseconds) / 1000
+```
+
+第一版假定设备保持供电，低电量时提醒用户及时充电，不处理彻底断电期间的走时。设备完全断电后将时间标记为无效，重新开机时通过 BLE 授时。低功耗实现必须保留时钟基准；如果后续使用会重置运行时变量的睡眠方式，需要另行设计时间恢复方案。
+
+## 运行时业务变量
+
+这些变量只由状态机维护，不允许 BLE 直接修改。
+
+| 变量 | 类型 | 生命周期和用途 | BLE 可修改 |
+| --- | --- | --- | --- |
+| `appState` | `AppState` | 当前业务状态；启动后进入 `Clock` | 否 |
+| `displayState` | `DisplayState` | 当前 OLED 是否点亮 | 否 |
+| `stableFace` | `FaceId` | 已经通过稳定时间确认的当前朝向 | 否 |
+| `candidateFace` | `FaceId` | 尚在等待稳定确认的候选朝向 | 否 |
+| `candidateFaceSinceMilliseconds` | `uint32_t` | 候选朝向首次出现的单调时间 | 否 |
+| `activeFaceIndex` | `uint8_t` | 当前倒计时对应的侧面序号 1～4；没有活动计时时为空 | 否 |
+| `activeDurationMilliseconds` | `uint32_t` | 开始倒计时时从侧面配置复制的总时长快照 | 否 |
+| `countdownRemainingMilliseconds` | `uint32_t` | 当前保存的剩余时间；进入暂停时冻结 | 否 |
+| `countdownRunStartedAtMilliseconds` | `uint32_t` | 本次开始或恢复倒计时的单调时间 | 否 |
+| `pauseStartedAtMilliseconds` | `uint32_t` | 进入暂停状态的单调时间 | 否 |
+| `lastUserActivityMilliseconds` | `uint32_t` | 最近一次有效用户操作，用于全局息屏 | 否 |
+| `shakeCooldownUntilMilliseconds` | `uint32_t` | 在该时间之前忽略新的摇晃事件 | 否 |
+| `shakeActionArmed` | `bool` | 屏幕点亮且唤醒动作已经结束后才设为真 | 否 |
+| `bleSessionStartedAtMilliseconds` | `uint32_t` | BLE 设置模式开始时间 | 否 |
+| `bleLastActivityMilliseconds` | `uint32_t` | 最近一次 BLE 连接或配置操作时间 | 否 |
+| `alarmStartedAtMilliseconds` | `uint32_t` | 结束提醒开始时间 | 否 |
+| `alarmPulseIndex` | `uint16_t` | 当前提醒周期内已经执行的蜂鸣次数 | 否 |
+| `buzzerOn` | `bool` | 蜂鸣器当前是否通电或正在输出 PWM | 否 |
+
+倒计时应根据单调时钟计算经过时间，避免依赖循环次数逐次减一。比较 `millis()` 时间时应使用无符号差值，保证计数器回绕后逻辑仍然有效。
+
+## 关键状态转移
+
+设备启动后进入 `Clock`。任一计时侧面稳定后，读取该侧面的时长配置，建立 `activeDurationMilliseconds` 快照并进入 `Countdown`。
+
+在 `Countdown` 中，屏幕面朝上并稳定后进入 `Paused`；翻到不同计时面并稳定后，丢弃原倒计时，按照新侧面的完整时长重新开始；倒计时归零后进入 `Alarm`。屏幕亮起时识别到有效摇晃，则取消倒计时并返回 `Clock`。
+
+在 `Paused` 中，翻回 `activeFaceIndex` 对应的原计时面后，从保存的剩余时间继续；翻到其他计时面后，按照新侧面的完整时长重新开始。屏幕亮起时识别到有效摇晃，则取消倒计时并返回 `Clock`。暂停达到 `maxPauseDurationSeconds` 后，自动取消并返回 `Clock`。
+
+在 `Clock` 中，屏幕亮起时识别到有效摇晃后进入 `BleConfig`。`BleConfig` 在配置完成、用户主动退出或超过 `bleConfigTimeoutSeconds` 后返回 `Clock`。
+
+在 `Alarm` 中，蜂鸣器默认持续 5 秒，每秒发出三次短促提示，完成界面默认显示 10 秒。两项计时分别结束，全部结束后返回 `Clock`。如果 `alarmEnabled` 为假，则跳过蜂鸣输出，完成界面仍按 `completionDisplayDurationSeconds` 显示。
+
+在任意业务状态中，超过 `screenOffTimeoutSeconds` 没有有效用户操作后，将 `displayState` 设为 `Off`，业务状态保持不变。熄屏后的第一次运动只负责点亮屏幕并解除低功耗；该次瞬时摇晃不能同时执行取消或进入 BLE。唤醒动作结束并经过必要的稳定判断后，才将 `shakeActionArmed` 设为真。持续存在的稳定姿态可以在亮屏后正常参与状态转移。
+
+## 实验待定参数
+
+- OLED 对比度暂缓测试。
+- 单次蜂鸣长度通过蜂鸣器实验确定。
+- 姿态稳定时间、摇晃阈值和摇晃冷却期属于核心交互参数，优先通过 SC7A20H 实验确定。
