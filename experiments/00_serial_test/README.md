@@ -2,13 +2,17 @@
 
 ## 目标
 
-确认 ESP32-C3 能够启动 Arduino 固件，并通过 USB CDC 以 115200 波特率持续输出运行时间。
+确认 ESP32-C3 能够启动 Arduino 固件，并通过 USB CDC 持续输出运行时间。串口监视器设置为 115200；原生 USB CDC 的该设置不代表物理 UART 传输速率。
 
 ## 使用方法
 
 1. 使用 USB 连接 ESP32-C3 开发板。
 2. 在本目录执行 `pio run -t upload`。
 3. 执行 `pio device monitor`，确认每秒出现一条 `running, millis = ...` 输出。
+
+自制底板使用 ESP32-C3-WROOM-02-H4，通过 GPIO18（D−）和 GPIO19（D+）连接原生 USB，无需 CH340。上电前先完成供电、复位、启动配置和接口保护，接线依据见 [硬件设计说明](../../docs/hardware_design.md)。不能给模组的 3V3 引脚直接接 USB 5 V。
+
+通常可通过原生 USB 自动进入下载模式。如果程序误改 USB 引脚或进入睡眠导致端口消失，可在启动配置正确的前提下，按住 BOOT、按下并释放 RESET，再释放 BOOT，手动进入下载模式。记录首次下载、再次下载和手动恢复的结果。
 
 ## 验证状态
 
