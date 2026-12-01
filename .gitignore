@@ -26,3 +26,7 @@ tmp
 
 # Local project progress log
 /Logs.md
+
+# Local sensor datasets and analysis scripts
+/docs/datas/
+/tools/
