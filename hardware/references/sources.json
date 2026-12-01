@@ -46,5 +46,29 @@
     "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-12/Ori/7e29dcdf6a6e6e7aeeb003efe651c4e8.jpg",
     "description": "2026-12-01 selected order option confirms 308, 32.768 kHz, CL 12.5 pF, pack of 5",
     "sha256": "19a81a97f9b4df10dd9b9df8d9bd4e02e7cf586a0054f4700219cfd8ef1de00c"
+  },
+  {
+    "file": "sc7a20h/2026-12-01_identity_pass.png",
+    "source_path": "C:/Users/YE/AppData/Local/Temp/codex-clipboard-b9351eb9-a4fb-434d-8930-1c89463d36f9.png",
+    "description": "User screenshot: GPIO4 moved to SDO/SDI; address 0x18 ID 0x11 version 0x28",
+    "sha256": "d2c701e3afc6df6de5a8005a081a88b9a0b48b6a861f366c7670426e2f2996cb"
+  },
+  {
+    "file": "sc7a20h/2026-12-01_sdi_bus_low.png",
+    "source_path": "C:/Users/YE/AppData/Local/Temp/codex-clipboard-0d4a6704-49fb-4e42-b5d6-38c5b5ff5097.png",
+    "description": "User screenshot: original SDI wiring reports SDA low; no probe",
+    "sha256": "a9a38e32989c8a74b2ad605a5dc0889e1766b2667a3297ff40b9fdf39eb36d3a"
+  },
+  {
+    "file": "sc7a20h/2026-12-01_rough_yz_faces.png",
+    "source_path": "C:/Users/YE/AppData/Local/Temp/codex-clipboard-f16513e6-ecb6-4444-9433-85d876df4420.png",
+    "description": "2026-12-01 user three-face trial; orientation not precise; reference only, calibration deferred until installed PCB",
+    "sha256": "e0d35a297416c642ccb98ffc187ed5dc06ca8f3cba31dc7b23e59d1ccbd6e79d"
+  },
+  {
+    "file": "sc7a20h/2026-12-01_rough_x_face.png",
+    "source_path": "C:/Users/YE/AppData/Local/Temp/codex-clipboard-45715a70-dc2b-495e-98aa-6cd97ee57a9d.png",
+    "description": "2026-12-01 user three-face trial; orientation not precise; reference only, calibration deferred until installed PCB",
+    "sha256": "866dc847867ca8a7f686c0f033d23711968aa3382dbeb9853e5e3b7eddf26432"
   }
 ]

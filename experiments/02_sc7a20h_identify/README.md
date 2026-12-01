@@ -1,8 +1,8 @@
 # SC7A20H 通信与模块接线识别
 
-目标只有一个：核实模块实际 I²C 接线，记录地址、WHO_AM_I 与版本读数。此阶段不写控制寄存器，不启用三轴采样或中断；成功后再安排翻转和 INT 验证。试验板由用户确认是 ESP32-C3 SuperMini，使用原理图既定 GPIO4=SDA、GPIO5=SCL。未进行实物验证。
+目标只有一个：核实模块实际 I²C 接线，记录地址、WHO_AM_I 与版本读数。此阶段不写控制寄存器，不启用三轴采样或中断；成功后再安排翻转和 INT 验证。试验板由用户确认是 ESP32-C3 SuperMini，使用原理图既定 GPIO4=SDA、GPIO5=SCL。已由用户完成首轮实物通信验证，结果见下文。
 
-## 断电接线：首轮候选 A
+## 断电接线：首轮候选 A（历史失败接法，勿按此重新接线）
 
 按用户照片原方向，排针在上、SC7A20H 字样倒置，从左至右丝印为 INT2、INT1、CSB、SDI、SDO/SDI、SCK/SCL、GND、VCC。以下按丝印接线，属于待验证候选，不是已证实的模块映射。
 
@@ -29,3 +29,7 @@
 依赖：PlatformIO espressif32 + Arduino，内置 Wire，无第三方传感器库。芯片依据：[士兰 SC7A20H 说明书 v0.7](https://atta.szlcsc.com/upload/public/pdf/source/20231222/B4EB8A0DB32006C0C2DCBF47B8DC5BCF.pdf)，第 8–9 页接口和地址、第 14 页 ID/版本说明。模块丝印映射不能由裸芯片资料直接证明。
 
 编译记录：2026-12-01，PlatformIO espressif32 7.0.1 / Arduino-ESP32 2.0.17，编译通过，RAM 14,132 B，Flash 263,312 B；未上传、无实测读数。
+
+## 2026-12-01 实测更新
+
+GPIO4 从 SDI 移到 **SDO/SDI** 后通信成功。保持 GPIO5→SCK/SCL，其他接线不变，原 SDI 悬空。截图确认 0x18 ACK、WHO_AM_I=0x11、VERSION=0x28；0x19 NACK。原 SDI 接法为 SDA=0，未执行地址探测。证据见 [模块记录](../../hardware/references/sc7a20h/README.md)。身份测试首轮通过，断电重复和六面姿态尚未完成；下一步使用独立的 `../03_sc7a20h_axes/`。

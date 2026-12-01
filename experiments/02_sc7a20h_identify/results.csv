@@ -1,1 +1,2 @@
 timestamp,board,wiring_candidate,sda_module_label,scl_module_label,address,who_am_i,version_70,repeats,notes
+2026-12-01,ESP32-C3 SuperMini,B,SDO/SDI,SCK/SCL,0x18,0x11,0x28,1,"User screenshot: idle SDA=1 SCL=1; 0x19 status=2. Original SDI wiring: SDA=0, no probe."
