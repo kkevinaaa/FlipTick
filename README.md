@@ -1,3 +1,7 @@
+# FlipTick
+
+翻转计时的立方体番茄钟。仓库：[kkevinaaa/FlipTick](https://github.com/kkevinaaa/FlipTick)。
+
 ## 设备设计
 
 ### 1.1 目标
@@ -47,7 +51,7 @@ stateDiagram-v2
 
 ### 1.3 硬件方案
 
-主控选用 ESP32-C3-WROOM-02-H4 模组，直接焊到底板，开发环境为 PlatformIO + Arduino framework。原生 USB Serial/JTAG 使用 GPIO18（D−）和 GPIO19（D+），无需外置 USB 转串口芯片。底板负责供电、复位、启动配置和 USB 接口外围。其余 GPIO 尚未分配。
+主控选用 ESP32-C3-WROOM-02-H4 模组，直接焊到底板，开发环境为 PlatformIO + Arduino framework。原生 USB Serial/JTAG 使用 GPIO18（D−）和 GPIO19（D+），无需外置 USB 转串口芯片。底板负责供电、复位、启动配置和 USB 接口外围。初稿 GPIO 分配见 [原理图审阅记录](hardware/fliptick/FlipTick_DualPCB_V0.1_review.md)，尚待实物验证。
 
 屏幕使用已购的 0.96 英寸四针 I²C OLED 模块，用户确认驱动沿用原记录的 SSD1327。商品图标注外形为 27.6 × 27.3 mm，分辨率、安装尺寸和初始化参数在屏幕实验中核实。屏幕用四角螺丝和等高隔离套管固定在上板，现有排针直接穿过上板焊接，不装排母。
 
@@ -55,7 +59,7 @@ stateDiagram-v2
 
 提醒部分使用 12085 无源蜂鸣器，订单所选规格为 16 Ω、5 个装。主控输出 PWM，通过驱动管控制蜂鸣器，不能由 GPIO 直接供电。额定驱动电压、电流和合适频率仍需核对，商品标题中列出的多种电压不能当作所选款的额定参数。
 
-底板集成单节锂电池充电、电源切换和 3.3 V 稳压，沿用 Cube Power Manager 的电路思路。主电池为带保护板的 1000 mAh 锂聚合物电池，尺寸待测；充电芯片确定为 TP4054，AP2112K-3.3 作为稳压候选。充电电流需按电池允许值确定，电量通过分压接 ADC 估计，本版不装 MAX17048。
+底板集成单节锂电池充电、电源切换和 3.3 V 稳压，沿用 Cube Power Manager 的电路思路。主电池为带保护板的 1000 mAh 锂聚合物电池，外形按用户提供尺寸记录为约 50 × 35 × 5 mm；充电芯片确定为 TP4054，AP2112K-3.3 作为稳压候选。用户指定充电设定 500 mA（RPROG=2 kΩ），仍须核对电池允许值与热条件，电量通过分压接 ADC 估计，本版不装 MAX17048。
 
 时钟增加 PCF8523T/1,118 和 32.768 kHz、CL＝12.5 pF 无源晶体，共用 I²C 总线。第一版不装 RTC 备用电池，预留电池焊盘和供电选择焊桥；系统持续给 RTC 供电时，主控复位后可以重新读取时间。
 
@@ -76,12 +80,14 @@ stateDiagram-v2
 ## 项目结构
 
 ```text
-Trail-1/
+FlipTick/
 ├── docs/          设计说明、调试日志和参考资料
 ├── experiments/   单一硬件或技术目标的独立验证工程
 ├── firmware/      最终产品固件和已经稳定的项目内库
-└── hardware/      原理图、PCB 和硬件生产资料
+└── hardware/      fliptick/ 当前设计；power_manager/ 旧电源板；references/ 参考资料
 ```
+
+当前本地工作区路径仍为 `F:/Project/Imbedded/Trail-1`；工程名、硬件文件名及 Git 远程已使用 FlipTick。
 
 `experiments` 中的每个目录都是独立的 PlatformIO 工程，只验证一个明确目标。实验目录应说明接线、依赖、验证步骤和结论，实验代码允许使用硬编码和临时日志，但不作为最终固件直接依赖。
 

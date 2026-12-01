@@ -1,0 +1,7 @@
+Upload SUCCESS; flash hashes verified; COM7 / 44:b1:76:15:c3:38.
+First read returned partial header; repeated stop/help read below.
+Sent x and ? only; did not trigger tone. Buzzer power lead state not re-confirmed.
+FlipTick passive buzzer / external MOSFET / 3.3V test
+Boot is silent. Fixed 2 kHz, 50% duty, GPIO6.
+1 = one 500ms burst, x = stop, ? = help; 1s rest required.
+Initial test: 100 ohm SERIES current limiter, flyback diode.

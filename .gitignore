@@ -22,3 +22,7 @@ Thumbs.db
 *.tmp
 
 AGENTS.md
+tmp
+
+# Local project progress log
+/Logs.md

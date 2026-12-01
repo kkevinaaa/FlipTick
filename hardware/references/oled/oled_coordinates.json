@@ -1,0 +1,176 @@
+{
+  "unit": "mm",
+  "view": "Front, header on top; +X right along fitted hole rows, +Y up",
+  "origin": "GND pin center",
+  "pixel_coordinate_origin": "uncropped source image top-left",
+  "rotation_deg": -0.06234370547332695,
+  "header_image_angle_deg": 0.17480224484132217,
+  "rectangle_fit_residual_mm": [
+    0.007344176662969063,
+    0.007372807739318442,
+    0.00882068637378658,
+    0.00884453906139862
+  ],
+  "rectangle_fit_rms_mm": 0.008129046748099736,
+  "rectangle_fit_max_mm": 0.00884453906139862,
+  "seller_outline_mm": [
+    27.6,
+    27.3
+  ],
+  "planning_allowance_mm": 0.3,
+  "allowance_note": "Engineering planning allowance only; not a measured confidence interval or guaranteed tolerance.",
+  "method": "White-hole contour centroids; independent image X/Y scales from seller outline 27.6 x 27.3 mm and selected 519 x 526 px board edges; rotation and rectangle fit from four mounting holes. Nominal connector pitch stays 2.54 mm; photo-derived pitches stored separately. No perspective rectification or accuracy guarantee.",
+  "coordinates": [
+    {
+      "id": "GND",
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "pixel_x": 352.223,
+      "pixel_y": 800.188,
+      "image_x_mm": 0.0,
+      "image_y_mm": 0.0,
+      "correction_mm": 0.0,
+      "basis": "nominal 2.54 mm header; photo estimate stored separately"
+    },
+    {
+      "id": "VCC",
+      "x_mm": 2.54,
+      "y_mm": 0.0,
+      "pixel_x": 400.016,
+      "pixel_y": 799.964,
+      "image_x_mm": 2.542,
+      "image_y_mm": 0.009,
+      "correction_mm": 0.009,
+      "basis": "nominal 2.54 mm header; photo estimate stored separately"
+    },
+    {
+      "id": "SCL",
+      "x_mm": 5.08,
+      "y_mm": 0.0,
+      "pixel_x": 449.094,
+      "pixel_y": 800.539,
+      "image_x_mm": 5.152,
+      "image_y_mm": -0.024,
+      "correction_mm": 0.0754,
+      "basis": "nominal 2.54 mm header; photo estimate stored separately"
+    },
+    {
+      "id": "SDA",
+      "x_mm": 7.62,
+      "y_mm": 0.0,
+      "pixel_x": 497.571,
+      "pixel_y": 800.49,
+      "image_x_mm": 7.729,
+      "image_y_mm": -0.024,
+      "correction_mm": 0.1121,
+      "basis": "nominal 2.54 mm header; photo estimate stored separately"
+    },
+    {
+      "id": "H1",
+      "x_mm": -7.981,
+      "y_mm": -0.521,
+      "pixel_x": 202.142,
+      "pixel_y": 810.525,
+      "image_x_mm": -7.982,
+      "image_y_mm": -0.528,
+      "correction_mm": 0.0073,
+      "basis": "seller outline scale + rectangle fit; photo estimate"
+    },
+    {
+      "id": "H2",
+      "x_mm": 15.679,
+      "y_mm": -0.521,
+      "pixel_x": 647.058,
+      "pixel_y": 809.747,
+      "image_x_mm": 15.679,
+      "image_y_mm": -0.513,
+      "correction_mm": 0.0074,
+      "basis": "seller outline scale + rectangle fit; photo estimate"
+    },
+    {
+      "id": "H3",
+      "x_mm": -7.981,
+      "y_mm": -24.08,
+      "pixel_x": 202.646,
+      "pixel_y": 1264.141,
+      "image_x_mm": -7.981,
+      "image_y_mm": -24.071,
+      "correction_mm": 0.0088,
+      "basis": "seller outline scale + rectangle fit; photo estimate"
+    },
+    {
+      "id": "H4",
+      "x_mm": 15.679,
+      "y_mm": -24.08,
+      "pixel_x": 647.574,
+      "pixel_y": 1263.984,
+      "image_x_mm": 15.68,
+      "image_y_mm": -24.089,
+      "correction_mm": 0.0088,
+      "basis": "seller outline scale + rectangle fit; photo estimate"
+    }
+  ],
+  "header_calibration_pixels_per_mm": 19.09941584110161,
+  "primary_calibration": "seller outline 27.6 x 27.3 mm",
+  "mm_per_image_pixel_xy": [
+    0.05317919075144509,
+    0.051901140684410645
+  ],
+  "photo_header_pitch_mm": 2.5798557846052512,
+  "photo_adjacent_header_pitches_mm": [
+    2.5416553767933334,
+    2.6100773478694945,
+    2.57797766943339
+  ],
+  "photo_header_end_span_mm": 7.729528049514311,
+  "nominal_header_pitch_mm": 2.54,
+  "photo_pitch_difference_mm": 0.03985578460525119,
+  "photo_pitch_difference_percent": 1.5691253781594972,
+  "photo_end_span_difference_mm": 0.10952804951431094,
+  "header_scale_inferred_outline_mm": [
+    27.173605953074283,
+    27.540109308896096
+  ],
+  "scale_comparison": [
+    {
+      "id": "H1",
+      "header_x_mm": -7.858,
+      "header_y_mm": -0.525,
+      "outline_x_mm": -7.981,
+      "outline_y_mm": -0.521,
+      "delta_x_mm": -0.123,
+      "delta_y_mm": 0.004,
+      "distance_mm": 0.123
+    },
+    {
+      "id": "H2",
+      "header_x_mm": 15.437,
+      "header_y_mm": -0.525,
+      "outline_x_mm": 15.679,
+      "outline_y_mm": -0.521,
+      "delta_x_mm": 0.243,
+      "delta_y_mm": 0.004,
+      "distance_mm": 0.243
+    },
+    {
+      "id": "H3",
+      "header_x_mm": -7.858,
+      "header_y_mm": -24.292,
+      "outline_x_mm": -7.981,
+      "outline_y_mm": -24.08,
+      "delta_x_mm": -0.123,
+      "delta_y_mm": 0.212,
+      "distance_mm": 0.245
+    },
+    {
+      "id": "H4",
+      "header_x_mm": 15.437,
+      "header_y_mm": -24.292,
+      "outline_x_mm": 15.679,
+      "outline_y_mm": -24.08,
+      "delta_x_mm": 0.243,
+      "delta_y_mm": 0.212,
+      "distance_mm": 0.322
+    }
+  ]
+}

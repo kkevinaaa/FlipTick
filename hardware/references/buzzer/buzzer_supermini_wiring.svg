@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040">
+<defs><style>
+text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#182a3b} .title{font-size:32px;font-weight:700} .label{font-size:22px;font-weight:700} .small{font-size:18px} .tiny{font-size:16px} .wire{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round} .red{stroke:#d94343} .blue{stroke:#1677bf} .black{stroke:#384651} .orange{stroke:#d78113} .terminal{fill:white;stroke:#435568;stroke-width:3}
+</style></defs>
+<rect width="1400" height="1040" fill="#f6f8fb"/>
+<text x="50" y="54" class="title">FlipTick · 蜂鸣器初测接线图</text>
+<text x="50" y="88" class="small">USB 给 SuperMini 供电，再从 3V3 给蜂鸣器供电 · 保留串联 100 Ω · 串口发送 1 → 短鸣一次 500 ms</text>
+<!-- wiring, behind components -->
+<path d="M340 260 H400 V160 H880 V320 H1030" class="wire red"/>
+<path d="M340 460 H900 V640 H800" class="wire blue"/>
+<path d="M900 640 H1210 V840 H340 V650" class="wire black"/>
+<!-- gate-to-pulldown branch is signal until resistor -->
+<path d="M900 640 H1210 V710" class="wire blue"/>
+<path d="M660 640 H560 V840" class="wire black"/>
+<path d="M730 640 V760 H1120 V520 H1000 V400 H1030" class="wire orange"/>
+<path d="M970 320 V400 H1030" class="wire orange"/>
+<path d="M970 320 H1030" class="wire red"/>
+<!-- main controller -->
+<rect x="70" y="205" width="270" height="490" rx="22" fill="#193c52" stroke="#102c3d" stroke-width="3"/>
+<rect x="116" y="190" width="100" height="51" rx="8" fill="#a9b6bf" stroke="#5b6c77" stroke-width="3"/>
+<rect x="137" y="190" width="58" height="17" rx="5" fill="#253644"/>
+<path d="M166 195 V137 H90" fill="none" stroke="#586974" stroke-width="15"/>
+<text x="52" y="126" class="small">USB 数据线 → 电脑</text>
+<rect x="115" y="305" width="160" height="110" rx="10" fill="#283037"/>
+<text x="195" y="348" text-anchor="middle" style="fill:white;font-size:24px;font-weight:bold">ESP32-C3</text>
+<text x="195" y="381" text-anchor="middle" style="fill:white;font-size:23px">SuperMini</text>
+<text x="92" y="555" style="fill:#d9e9ef;font-size:18px">此处只画本次用到的脚</text>
+<text x="92" y="585" style="fill:#d9e9ef;font-size:18px">实际位置按板上丝印找</text>
+<text x="92" y="615" style="fill:#ffda83;font-size:18px">3V3 电源脚 ≠ GPIO3</text>
+<circle cx="340" cy="260" r="9" class="terminal"/><text x="255" y="268" style="fill:#ffbaba;font-size:24px;font-weight:bold">3V3</text>
+<circle cx="340" cy="460" r="9" class="terminal"/><text x="190" y="468" style="fill:#a9d6ff;font-size:23px;font-weight:bold">6 / GPIO6</text>
+<circle cx="340" cy="650" r="9" class="terminal"/><text x="260" y="658" style="fill:white;font-size:23px;font-weight:bold">GND</text>
+<!-- current limit resistor -->
+<rect x="520" y="143" width="115" height="34" rx="13" fill="#e7c58d" stroke="#92744c" stroke-width="2"/>
+
+<text x="578" y="124" text-anchor="middle" class="label">100 Ω · 1/4 W</text>
+<text x="578" y="207" text-anchor="middle" class="small">① 供电限流电阻，必须保留</text>
+<text x="451" y="245" class="small" style="fill:#bf3131">上传前先不接 3V3 这根线</text>
+<!-- buzzer physical illustration -->
+<rect x="1030" y="270" width="170" height="178" rx="48" fill="#29333c" stroke="#111b23" stroke-width="3"/>
+<ellipse cx="1120" cy="314" rx="66" ry="29" fill="#46525d"/><ellipse cx="1120" cy="314" rx="17" ry="11" fill="#111920"/>
+<text x="1118" y="365" text-anchor="middle" style="fill:white;font-size:22px">无源蜂鸣器</text>
+<text x="1118" y="397" text-anchor="middle" style="fill:#cbd8e1;font-size:20px">12085 · 16 Ω</text>
+<circle cx="1030" cy="320" r="8" class="terminal"/><circle cx="1030" cy="400" r="8" class="terminal"/>
+<text x="1045" y="329" style="fill:#ffc0bc;font-size:25px;font-weight:bold">+</text><text x="1045" y="410" style="fill:#ffca82;font-size:25px;font-weight:bold">−</text>
+<text x="1030" y="248" class="small">只有两个引脚：+ 和 −</text>
+<!-- flyback diode -->
+<rect x="956" y="335" width="28" height="51" rx="8" fill="#df995b" stroke="#78543b" stroke-width="2"/>
+<rect x="957" y="339" width="26" height="9" fill="#151a1f"/>
+<circle cx="970" cy="320" r="6" fill="#d94343"/><circle cx="1030" cy="400" r="6" fill="#d78113"/>
+<text x="840" y="288" text-anchor="end" class="label">1N4148 直插二极管</text>
+<text x="840" y="345" text-anchor="end" class="small">黑环端 K → 蜂鸣器 +</text>
+<text x="840" y="397" text-anchor="end" class="small">无环端 A → 蜂鸣器 −</text>
+<path d="M850 343 L952 344" stroke="#526577" stroke-width="2" fill="none"/>
+<!-- gate resistor -->
+<rect x="505" y="443" width="115" height="34" rx="13" fill="#e7c58d" stroke="#92744c" stroke-width="2"/>
+
+<text x="558" y="421" text-anchor="middle" class="label">② 另一颗 100 Ω</text>
+<text x="420" y="510" class="small">GPIO 控制线</text>
+<!-- MOS adapter physically oriented as user photo -->
+<rect x="610" y="495" width="240" height="145" rx="6" fill="#177745" stroke="#0d5631" stroke-width="3"/>
+<path d="M660 624 V514 H710 V534 M800 624 V514 H750 V534 M730 590 V624" stroke="#72bc84" stroke-width="8" fill="none"/>
+<rect x="698" y="539" width="64" height="43" rx="3" fill="#222b30"/>
+<path d="M710 528 V541 M750 528 V541 M730 580 V595" stroke="#bec8cd" stroke-width="8"/>
+<text x="730" y="565" text-anchor="middle" style="fill:white;font-size:12px">MOS</text>
+<text x="660" y="608" text-anchor="middle" style="fill:white;font-size:20px;font-weight:bold">2 / S</text>
+<text x="730" y="608" text-anchor="middle" style="fill:white;font-size:20px;font-weight:bold">3 / D</text>
+<text x="800" y="608" text-anchor="middle" style="fill:white;font-size:20px;font-weight:bold">1 / G</text>
+<rect x="643" y="616" width="174" height="20" fill="#233332"/>
+<circle cx="660" cy="640" r="8" class="terminal"/><circle cx="730" cy="640" r="8" class="terminal"/><circle cx="800" cy="640" r="8" class="terminal"/>
+<text x="65" y="750" class="label">AO3400(A) 转接板方向：</text>
+<text x="65" y="785" class="small">元件面朝你，排针朝下</text><text x="65" y="817" class="small">左 S · 中 D · 右 G</text>
+<!-- pulldown -->
+<rect x="1193" y="710" width="34" height="65" rx="12" fill="#e7c58d" stroke="#92744c" stroke-width="2"/>
+
+<text x="1250" y="728" class="label">③ 100 kΩ</text>
+<text x="1250" y="758" class="small">栅极下拉</text>
+<text x="1250" y="788" class="small">跨接 G 与 S</text>
+<circle cx="900" cy="640" r="7" fill="#1677bf"/>
+<circle cx="560" cy="840" r="7" fill="#384651"/>
+<text x="675" y="877" class="label">公共地 GND：主控 GND、MOS 的 S、100 kΩ 下端相连</text>
+<rect x="50" y="910" width="1300" height="100" rx="12" fill="#fff0cf" stroke="#e0b560"/>
+<text x="75" y="945" class="label">接线顺序：拔 USB → 按图接线，先留空 3V3 供电线 → 插 USB，等上传固件</text>
+<text x="75" y="979" class="small">上传确认后，再拔 USB、接好 3V3 线、重新插 USB。二极管两端与蜂鸣器两端分别相连；不接 5V。</text>
+<path d="M1100 640 Q1120 606 1140 640" fill="none" stroke="#f6f8fb" stroke-width="16"/>
+<path d="M1100 640 H1140" stroke="#f6f8fb" stroke-width="10"/>
+<path d="M1120 642 V660" stroke="#d78113" stroke-width="6"/>
+<path d="M1100 640 Q1120 606 1140 640" class="wire blue"/>
+<text x="1120" y="597" text-anchor="middle" class="small" style="fill:#1677bf">蓝线跨过橙线，不连接</text>
+</svg>

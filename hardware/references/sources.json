@@ -1,0 +1,50 @@
+[
+  {
+    "file": "buzzer/12085_16ohm_order.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-11/Ori/84ce81b7b3f47fd06e685b58618e81f7.jpg",
+    "description": "2026-12-01 P1: buzzer order",
+    "sha256": "6f389256e0ac83257600e3ea182ee0f7438451201e3c62c9ad47f99c08f70c05"
+  },
+  {
+    "file": "oled/oled_dimension_reference.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-11/Ori/06dc50624c2e12a30c04875ae93ccebb.jpg",
+    "description": "2026-12-01 P2: seller dimension image",
+    "sha256": "fe148e5e56979a2fb961e2b77f6704a7fed5e24d21372db42502cfec73c2efb7"
+  },
+  {
+    "file": "oled/oled_actual_front.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-11/Ori/4a95e5be00ea192d080d93f02fd6f89c.jpg",
+    "description": "Earlier user photo: actual OLED front and pin labels",
+    "sha256": "9a5090b48b52c29f1939af9eba418f3832833fc41964155566ec559abfabb2df"
+  },
+  {
+    "file": "project_history/hardware_before_fliptick_rename.png",
+    "source_path": "C:/Users/YE/AppData/Local/Temp/codex-clipboard-42aba68f-a0b1-4b56-9aa3-fdfd7c492eca.png",
+    "description": "2026-12-01 P3: hardware folder before organization",
+    "sha256": "4d66c83ddb83bda376118c00333096bb3f7765346628a2b63f696e4342759369"
+  },
+  {
+    "file": "sc7a20h/sc7a20h_actual_front.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-11/Ori/8b6cdab849f48c1bab782c5bc008e4f5.jpg",
+    "description": "2026-12-01 actual SC7A20H module silk; wiring reversal not yet resolved",
+    "sha256": "19f95b1a11939205c65c8c4d9590d655f718b707034f677b2a838156739d13a5"
+  },
+  {
+    "file": "crystal/crystal_308_seller_dimensions.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-12/Ori/59fc3b8332ea623d539e0372c7cea5b2.jpg",
+    "description": "User supplied 308 crystal drawing; CL and frequency not specified",
+    "sha256": "5c5f14b6582f9834fbf68bea83b645b1b04ab34da9b9c1b67d96f1b7bd162db6"
+  },
+  {
+    "file": "buzzer/SEA-1295Y_reference_only.pdf",
+    "source_path": "https://datasheet.lcsc.com/datasheet/pdf/7ffa361e656f48828c3f9760b744ee61.pdf",
+    "description": "Mechanical reference only; 42 ohm part differs from purchased 16 ohm buzzer",
+    "sha256": "3a98e5f9b62e0c1d2295a0bc67249050f5951f715277c6cc9ae4d3aca2d83e11"
+  },
+  {
+    "file": "crystal/crystal_308_32768Hz_12p5pF_order.jpg",
+    "source_path": "C:/Users/YE/Documents/Tencent Files/1956240261/nt_qq/nt_data/Pic/2026-12/Ori/7e29dcdf6a6e6e7aeeb003efe651c4e8.jpg",
+    "description": "2026-12-01 selected order option confirms 308, 32.768 kHz, CL 12.5 pF, pack of 5",
+    "sha256": "19a81a97f9b4df10dd9b9df8d9bd4e02e7cf586a0054f4700219cfd8ef1de00c"
+  }
+]

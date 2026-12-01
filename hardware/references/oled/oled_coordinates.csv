@@ -1,0 +1,9 @@
+﻿id,x_mm,y_mm,pixel_x,pixel_y,image_x_mm,image_y_mm,correction_mm,basis
+GND,0.0,0.0,352.223,800.188,0.0,0.0,0.0,nominal 2.54 mm header; photo estimate stored separately
+VCC,2.54,0.0,400.016,799.964,2.542,0.009,0.009,nominal 2.54 mm header; photo estimate stored separately
+SCL,5.08,0.0,449.094,800.539,5.152,-0.024,0.0754,nominal 2.54 mm header; photo estimate stored separately
+SDA,7.62,0.0,497.571,800.49,7.729,-0.024,0.1121,nominal 2.54 mm header; photo estimate stored separately
+H1,-7.981,-0.521,202.142,810.525,-7.982,-0.528,0.0073,seller outline scale + rectangle fit; photo estimate
+H2,15.679,-0.521,647.058,809.747,15.679,-0.513,0.0074,seller outline scale + rectangle fit; photo estimate
+H3,-7.981,-24.08,202.646,1264.141,-7.981,-24.071,0.0088,seller outline scale + rectangle fit; photo estimate
+H4,15.679,-24.08,647.574,1263.984,15.68,-24.089,0.0088,seller outline scale + rectangle fit; photo estimate

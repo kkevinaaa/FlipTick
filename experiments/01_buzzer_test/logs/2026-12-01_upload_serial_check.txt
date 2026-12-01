@@ -1,0 +1,8 @@
+COM7; USB 303A:1001; ESP32-C3 MAC 44:b1:76:15:c3:38
+PlatformIO upload SUCCESS; all written segment hashes verified.
+User confirmed wiring complete; buzzer 3V3 supply lead disconnected.
+Sent x? only; no burst requested.
+FlipTick passive buzzer / external MOSFET / 3.3V test
+Boot is silent. 1..6 select 1/1.5/2/2.5/3/4 kHz.
+b = one 100ms burst, x = stop, ? = help; 1s rest required.
+Initial test: 100 ohm SERIES current limiter, flyback diode.

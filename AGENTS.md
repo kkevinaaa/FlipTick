@@ -29,3 +29,10 @@
 - State clearly when hardware verification or a local build could not be performed.
 - Review `git diff` before staging. Do not include unrelated KiCad or user changes in firmware commits.
 - Prefer small commits that represent one verified step. Do not commit unless the user requests it.
+
+## Progress log
+
+- 用户要求在项目根目录维护 `Logs.md`，按北京时间 `YYYY-MM-DD` 日期组织，同日内容合并到同一日期下。
+- 后续完成实质工作、验证、设计决定或发现影响进度的阻碍时，自动更新日志，无需逐次询问。
+- 记录具体结果、必要测试条件、证据来源及尚未验证的边界；区分用户反馈与工具验证。避免逐次工具操作流水账。
+- `/Logs.md` 已加入 `.gitignore`，仅本地维护；不要强制加入 Git。日志更新不构成自动提交授权。
