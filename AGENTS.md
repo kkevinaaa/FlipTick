@@ -2,7 +2,7 @@
 
 ## Repository layout
 
-- `experiments/` contains isolated PlatformIO projects. Each experiment must test one explicit hardware or technical goal.
+- `experiments/` contains focused PlatformIO projects and hardware records. Reuse the motion and display experiments across parameter iterations; do not create a new project for every adjustment.
 - `firmware/` contains the integrated product firmware and stable project-specific libraries.
 - `hardware/` contains KiCad and production files. Do not modify these files during firmware-only tasks.
 - `docs/` contains design decisions, hardware logs, and reference material.
@@ -18,6 +18,8 @@
 
 ## Experiment promotion
 
+- Current priorities are accelerometer values/thresholds and OLED UI/animation, followed by integration on the MCU with breadboard wiring. Routine product logic can be developed directly in `firmware/` from `LIFECYCLE.md`.
+- Use seconds-scale debug durations for business timers on the MCU, keeping the production state logic and real gesture/animation timing. Do not require a desktop lifecycle simulator or native unit-test stage. Restore normal durations for final checks.
 - Record wiring, dependencies, test steps, observations, and conclusions in the experiment README.
 - Promote code only after repeatable hardware validation and when the code has a clear consumer in the integrated firmware.
 - Move reusable behavior behind a small interface; do not copy the same implementation into both an experiment and the firmware.
