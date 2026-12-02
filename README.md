@@ -22,3 +22,9 @@ FlipTick/
 ```
 
 详细说明：[设备生命周期](LIFECYCLE.md) · [硬件设计](docs/hardware_design.md) · [物料清单](docs/BOM.md) · [固件开发与实机验证](firmware/README.md)。
+
+## 当前硬件验证
+
+屏幕采用SSD1306兼容128×64单色接口，灰色用静态网点模拟。100 kHz共享I²C已完成基本通信与显示检查；单屏400 kHz整帧传输约32.3 fps，尚未验证该速率下的共享采样。测试条件、原始日志和复现命令见[屏幕测试](experiments/03_sc7a20h_axes/OLED_BENCHMARK.md)。
+
+硬件说明分别维护[电路设计](docs/hardware_design.md)、[BOM](docs/BOM.md)、[机械坐标](hardware/fliptick/FlipTick_mechanical_layout.md)和[布线指南](docs/pcb_layout_guide.md)。旧电源板资料保留在hardware/power_manager，勿作为整机生产文件。

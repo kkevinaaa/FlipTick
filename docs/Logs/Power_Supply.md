@@ -1,3 +1,5 @@
+> 历史资料：本文记录旧 Cube Power Manager 电源板，包括MOS脚号错误及修复。本版电路以[硬件设计](../hardware_design.md)为准。
+
 # 电源设计与测试记录
 
 ## 2026-12-02：FlipTick MOS 引脚与体二极管方向复核

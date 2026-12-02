@@ -1,0 +1,33 @@
+STAT,ms=15003,ready=1,samples=715,age_ms=1,max_gap_ms=30,XYZ=-0.119/0.147/1.124,sensor_errors=0,oled_errors=0,frames=0
+STAT,ms=16003,ready=1,samples=764,age_ms=11,max_gap_ms=30,XYZ=-0.128/0.146/1.122,sensor_errors=0,oled_errors=0,frames=0
+HOST_COMMAND,s
+BUS,SDA=1,SCL=1,100000Hz
+ACK,0x18
+ACK,0x3C
+OLED_ADDRESS,0x3C (0 means missing or ambiguous)
+STAT,ms=17003,ready=1,samples=813,age_ms=8,max_gap_ms=32,XYZ=-0.122/0.138/1.113,sensor_errors=0,oled_errors=0,frames=0
+STAT,ms=18003,ready=1,samples=862,age_ms=18,max_gap_ms=32,XYZ=-0.109/0.137/1.132,sensor_errors=0,oled_errors=0,frames=0
+STAT,ms=19003,ready=1,samples=911,age_ms=18,max_gap_ms=32,XYZ=-0.097/0.154/1.113,sensor_errors=0,oled_errors=0,frames=0
+HOST_COMMAND,i
+IDENTITY,0x11,0x28
+STAT,ms=20003,ready=1,samples=960,age_ms=24,max_gap_ms=32,XYZ=-0.110/0.146/1.110,sensor_errors=0,oled_errors=0,frames=0
+STAT,ms=21003,ready=1,samples=1010,age_ms=4,max_gap_ms=32,XYZ=-0.130/0.149/1.133,sensor_errors=0,oled_errors=0,frames=0
+STAT,ms=22003,ready=1,samples=1059,age_ms=4,max_gap_ms=32,XYZ=-0.130/0.158/1.137,sensor_errors=0,oled_errors=0,frames=0
+HOST_COMMAND,1
+TRIAL_PROFILE,1 (visual confirmation required)
+STAT,ms=23003,ready=1,samples=1083,age_ms=3,max_gap_ms=436,XYZ=-0.099/0.144/1.121,sensor_errors=0,oled_errors=0,frames=1
+STAT,ms=24003,ready=1,samples=1127,age_ms=13,max_gap_ms=436,XYZ=-0.092/0.148/1.133,sensor_errors=0,oled_errors=0,frames=2
+STAT,ms=25003,ready=1,samples=1171,age_ms=13,max_gap_ms=436,XYZ=-0.117/0.149/1.126,sensor_errors=0,oled_errors=0,frames=3
+STAT,ms=26003,ready=1,samples=1216,age_ms=13,max_gap_ms=436,XYZ=-0.124/0.156/1.104,sensor_errors=0,oled_errors=0,frames=4
+STAT,ms=27003,ready=1,samples=1261,age_ms=3,max_gap_ms=436,XYZ=-0.113/0.149/1.130,sensor_errors=0,oled_errors=0,frames=5
+STAT,ms=28003,ready=1,samples=1305,age_ms=3,max_gap_ms=436,XYZ=-0.120/0.146/1.129,sensor_errors=0,oled_errors=0,frames=6
+STAT,ms=29003,ready=1,samples=1349,age_ms=3,max_gap_ms=436,XYZ=-0.105/0.140/1.121,sensor_errors=0,oled_errors=0,frames=7
+STAT,ms=30003,ready=1,samples=1393,age_ms=3,max_gap_ms=436,XYZ=-0.102/0.144/1.126,sensor_errors=0,oled_errors=0,frames=8
+STAT,ms=31003,ready=1,samples=1437,age_ms=13,max_gap_ms=436,XYZ=-0.079/0.107/1.769,sensor_errors=0,oled_errors=0,frames=9
+STAT,ms=32003,ready=1,samples=1481,age_ms=13,max_gap_ms=436,XYZ=-0.115/0.151/1.126,sensor_errors=0,oled_errors=0,frames=10
+STAT,ms=33003,ready=1,samples=1525,age_ms=13,max_gap_ms=436,XYZ=-0.113/0.164/1.131,sensor_errors=0,oled_errors=0,frames=11
+STAT,ms=34003,ready=1,samples=1570,age_ms=3,max_gap_ms=436,XYZ=-0.196/0.135/1.014,sensor_errors=0,oled_errors=0,frames=12
+STAT,ms=35003,ready=1,samples=1614,age_ms=3,max_gap_ms=436
+,XYZ=-0.396/0.140/1.033,sensor_errors=0,oled_errors=0,frames=13
+STAT,ms=36003,ready=1,samples=1658,age_ms=3,max_gap_ms=436,XYZ=-0.356/-0.174/1.032,sensor_errors=0,oled_errors=0,frames=14
+STAT,ms=37003,ready=1,samples=1702,age_ms=13,max_gap_ms=436,XYZ=-0.098/-0.258/1.054,sensor_errors=0,oled_errors=0,frames=15

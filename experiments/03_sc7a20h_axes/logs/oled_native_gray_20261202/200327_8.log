@@ -1,0 +1,2 @@
+PROFILE,SSD1327,rows=128,init_return=1,active=1
+STATIC_SENT,reverse=0,write_errors=0,total_errors=0; visually verify solid grayscale, not stripes
