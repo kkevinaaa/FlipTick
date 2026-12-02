@@ -1,0 +1,245 @@
+{
+  "lower": {
+    "outline_mm": [
+      65,
+      65
+    ],
+    "corner_radius_mm": 4,
+    "PTH": [
+      {
+        "x": 28.7055,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 31.2455,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 33.7855,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 36.3255,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 6.0,
+        "y": 6.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 59.0,
+        "y": 6.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 6.0,
+        "y": 59.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 59.0,
+        "y": 59.0,
+        "diameter": 3.2
+      }
+    ],
+    "NPTH": [],
+    "standoff_net": "GND",
+    "headers": {
+      "J5": {
+        "center_mm": [
+          32.5155,
+          59
+        ],
+        "pin_x_mm": [
+          28.7055,
+          31.2455,
+          33.7855,
+          36.3255
+        ],
+        "pin_nets": {
+          "1": "GND",
+          "2": "3V3",
+          "3": "I2C_SCL",
+          "4": "I2C_SDA"
+        }
+      }
+    },
+    "antenna_notch": {
+      "x_min_mm": 22.512,
+      "x_max_mm": 42.512,
+      "depth_mm": 6.2,
+      "inner_radius_mm": 0.5,
+      "u1_origin_mm": [
+        32.512,
+        13.208
+      ],
+      "minimum_u1_copper_edge_clearance_mm": 0.507911,
+      "validation": "Saved/reopened native Gerber: single closed outline. Not a 15mm RF keepout.",
+      "entry_radius_mm": 0.5,
+      "entry_mouth_x_min_mm": 22.012,
+      "entry_mouth_x_max_mm": 43.012
+    },
+    "antenna_keepout": {
+      "side_clearance_mm": 13.5,
+      "outer_x_mm": [
+        10.012,
+        55.012
+      ],
+      "y_range_mm": [
+        0,
+        6.2
+      ],
+      "clip_to_notch": true,
+      "layer": "MULTI",
+      "rules": [
+        "TRACK",
+        "COMPONENT",
+        "COPPER",
+        "FILL",
+        "PLANE"
+      ],
+      "ground_ring_gap_mm": {
+        "MH1": 0.512,
+        "MH2": 0.488
+      },
+      "note": "User-approved reduction from 15mm; RF untested. DRC reports two U1 device-envelope conflicts."
+    }
+  },
+  "upper": {
+    "outline_mm": [
+      65,
+      65
+    ],
+    "corner_radius_mm": 4,
+    "PTH": [
+      {
+        "x": 28.7055,
+        "y": 20.2115,
+        "diameter": 1.1
+      },
+      {
+        "x": 31.2455,
+        "y": 20.2115,
+        "diameter": 1.1
+      },
+      {
+        "x": 33.7855,
+        "y": 20.2115,
+        "diameter": 1.1
+      },
+      {
+        "x": 36.3255,
+        "y": 20.2115,
+        "diameter": 1.1
+      },
+      {
+        "x": 28.7055,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 31.2455,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 33.7855,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 36.3255,
+        "y": 59.0,
+        "diameter": 1.1
+      },
+      {
+        "x": 6.0,
+        "y": 6.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 59.0,
+        "y": 6.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 6.0,
+        "y": 59.0,
+        "diameter": 3.2
+      },
+      {
+        "x": 59.0,
+        "y": 59.0,
+        "diameter": 3.2
+      }
+    ],
+    "NPTH": [
+      {
+        "x": 20.67,
+        "y": 20.7205,
+        "diameter": 2.2
+      },
+      {
+        "x": 44.33,
+        "y": 20.7205,
+        "diameter": 2.2
+      },
+      {
+        "x": 20.67,
+        "y": 44.2795,
+        "diameter": 2.2
+      },
+      {
+        "x": 44.33,
+        "y": 44.2795,
+        "diameter": 2.2
+      }
+    ],
+    "standoff_net": "GND",
+    "headers": {
+      "J6": {
+        "center_mm": [
+          32.5155,
+          20.2115
+        ],
+        "pin_x_mm": [
+          28.7055,
+          31.2455,
+          33.7855,
+          36.3255
+        ],
+        "pin_nets": {
+          "1": "GND",
+          "2": "3V3",
+          "3": "I2C_SCL",
+          "4": "I2C_SDA"
+        }
+      },
+      "J9": {
+        "center_mm": [
+          32.5155,
+          59
+        ],
+        "pin_x_mm": [
+          28.7055,
+          31.2455,
+          33.7855,
+          36.3255
+        ],
+        "pin_nets": {
+          "1": "GND",
+          "2": "3V3",
+          "3": "I2C_SCL",
+          "4": "I2C_SDA"
+        }
+      }
+    }
+  },
+  "view": "Both boards: assembled top view, upper-left origin, X right, Y down. mm.",
+  "verification": "Checked native Gerber outline/drills and native PCB pad net records; no routing or production approval."
+}
