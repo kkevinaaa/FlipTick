@@ -14,6 +14,12 @@ constexpr uint8_t kBuzzerChannel = 0;
 constexpr uint8_t kBuzzerResolution = 8;
 constexpr uint8_t kBuzzerDuty = 32;
 constexpr uint32_t kBuzzerHz = 2000;
-// No guessed OLED address, resolution, controller setup or face mapping here.
+// OLED_BENCHMARK.md: SSD1306-compatible 128x64 at 0x3C, GPIO4/5.
+constexpr uint8_t kOledAddress = 0x3C;
+constexpr uint16_t kOledWidth = 128;
+constexpr uint16_t kOledHeight = 64;
+// Display-only 400kHz validated in the experiment; shared motion polling pending.
+constexpr uint32_t kOledOnlyI2cHz = 400000;
+constexpr uint8_t kOledContrast = 64; // Same as the display benchmark.
 }
 }

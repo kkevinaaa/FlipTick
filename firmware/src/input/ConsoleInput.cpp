@@ -9,6 +9,12 @@ InputFrame ConsoleInput::poll() {
         const int command = Serial.read();
         if (command >= '1' && command <= '4') input.stableFace = FaceId(command - '0');
         switch (command) {
+            case 'h': input.rotation = DisplayRotation::Landscape; break;
+            case 'v': input.rotation = DisplayRotation::Portrait; break;
+            case 'j': input.rotation = DisplayRotation::LandscapeReverse; break;
+            case 'k': input.rotation = DisplayRotation::PortraitReverse; break;
+            case 't': clockDemo_ = true; input.activity = true; break;
+            case 'n': clockClear_ = true; input.activity = true; break;
             case 'u': input.stableFace = FaceId::ScreenUp; break;
             case 'd': input.stableFace = FaceId::ScreenDown; break;
             case 'w': input.activity = true; break;

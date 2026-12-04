@@ -1,5 +1,12 @@
 #pragma once
 #include <stdint.h>
+#ifndef FLIPTICK_LAB
+#define FLIPTICK_LAB 0
+#endif
+
+#ifndef FLIPTICK_OLED
+#define FLIPTICK_OLED 0
+#endif
 
 #ifndef FLIPTICK_SHORT_TIMERS
 #define FLIPTICK_SHORT_TIMERS 0

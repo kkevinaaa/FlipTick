@@ -1,0 +1,98 @@
+#include "MotionInput.h"
+#if FLIPTICK_LAB
+#include "../config/BoardConfig.h"
+#include <Wire.h>
+#include <math.h>
+namespace fliptick {
+bool MotionInput::read(uint8_t reg, uint8_t* values, size_t count) {
+    Wire.beginTransmission(board::kAccelerometerAddress);
+    Wire.write(count > 1 ? uint8_t(reg | 0x80) : reg);
+    if (Wire.endTransmission(false) || Wire.requestFrom(uint16_t(board::kAccelerometerAddress), count, true) != count) {
+        ++errors; return false;
+    }
+    for (size_t i=0; i<count; ++i) values[i] = Wire.read();
+    return true;
+}
+bool MotionInput::write(uint8_t reg, uint8_t value) {
+    Wire.beginTransmission(board::kAccelerometerAddress); Wire.write(reg); Wire.write(value);
+    if (Wire.endTransmission()) { ++errors; return false; }
+    uint8_t actual = 0;
+    if (!read(reg, &actual, 1)) return false;
+    if (actual != value) { ++errors; return false; }
+    return true;
+}
+bool MotionInput::begin() {
+    uint8_t id=0, version=0, ctrl0=0;
+    // Same verified 50Hz normal +/-2g, BDU, no high-pass/interrupt setup as axes experiment.
+    available = read(0x0f,&id,1) && read(0x70,&version,1) && id==0x11 && version==0x28 &&
+        write(0x20,7) && read(0x1f,&ctrl0,1) && write(0x1f,ctrl0 & ~0x73) &&
+        write(0x21,0) && write(0x22,0) && write(0x23,0x80) && write(0x24,0) &&
+        write(0x25,0) && write(0x2e,0) && write(0x20,0x47);
+    reset(); return available;
+}
+void MotionInput::reset() {
+    sampled_=activity_=shake_=peak_=false; peaks_=0; axis=0; candidate=FaceId::Unknown;
+    stableSince=lastActivity_=peakWindow_=0;
+}
+bool MotionInput::poll(TimeMs now) {
+    if (!available || now-lastPoll_<5) return false;
+    lastPoll_=now;
+    uint8_t status=0, bytes[6];
+    if (!read(0x27,&status,1)) { axis=0; stableSince=now; return false; }
+    if (!(status & 8)) return false;
+    if (!read(0x28,bytes,6)) { axis=0; stableSince=now; return false; }
+    float v[3];
+    for (int i=0;i<3;++i) { raw[i]=int16_t(uint16_t(bytes[2*i]) | uint16_t(bytes[2*i+1])<<8); v[i]=raw[i]/16384.0f; }
+    sample(v,now); return true;
+}
+void MotionInput::inject(float x,float y,float z,TimeMs now) {
+    float v[3]={x,y,z}; for(int i=0;i<3;++i) raw[i]=lroundf(v[i]*16384);
+    sample(v,now);
+}
+void MotionInput::sample(const float* v, TimeMs now) {
+    const bool continuity = sampled_ && now-lastSample<300;
+    float delta=0, magnitude=0;
+    for(int i=0;i<3;++i) { delta+=(v[i]-g[i])*(v[i]-g[i]); magnitude+=v[i]*v[i]; }
+    magnitude=sqrtf(magnitude); delta=sqrtf(delta);
+    const float dt=continuity?float(now-lastSample):0;
+    const float alpha=continuity?dt/(150.0f+dt):1;
+    for(int i=0;i<3;++i) { g[i]=v[i]; filtered[i]+=alpha*(v[i]-filtered[i]); }
+    activity_=continuity && (delta>.12f || fabsf(magnitude-1)>.25f);
+    if(activity_) lastActivity_=now;
+    // Exploration thresholds, not final product calibration.
+    const bool peak=fabsf(magnitude-1)>.65f;
+    if(now-peakWindow_>900) { peaks_=0; peakWindow_=now; }
+    if(peak && !peak_ && ++peaks_>=3) { shake_=true; peaks_=0; peakWindow_=now; }
+    peak_=peak;
+    int next=0, strongest=0;
+    for(int i=1;i<3;++i) if(fabsf(filtered[i])>fabsf(filtered[strongest])) strongest=i;
+    float length=sqrtf(filtered[0]*filtered[0]+filtered[1]*filtered[1]+filtered[2]*filtered[2]);
+    if(magnitude>.65f && magnitude<1.35f && length>.1f && fabsf(filtered[strongest])/length>.88f && !activity_)
+        next=(strongest+1)*(filtered[strongest]>=0?1:-1);
+    if(!continuity || next!=axis) { axis=next; stableSince=now; }
+    lastSample=now; sampled_=true; ++samples;
+}
+int MotionInput::bindAxis(TimeMs now) const { return fresh(now) && axis && now-stableSince>=500 ? axis : 0; }
+InputFrame MotionInput::input(TimeMs now,int up,int reading) {
+    InputFrame result;
+    result.poseUnstable = !fresh(now) || !axis || now-stableSince<250;
+    candidate=FaceId::Unknown;
+    if(!fresh(now)) { axis=0; stableSince=now; return result; }
+    result.activity=activity_; result.shake=shake_;
+    activity_=shake_=false;
+    result.settled=axis && now-lastActivity_>=400;
+    if(!up || !reading || !axis) return result;
+    if(axis==up) candidate=FaceId::ScreenUp;
+    else if(axis==-up) candidate=FaceId::ScreenDown;
+    else {
+        int u[3]={},r[3]={}; u[abs(up)-1]=up>0?1:-1; r[abs(reading)-1]=reading>0?1:-1;
+        int cross[3]={u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]};
+        int side=0; for(int i=0;i<3;++i) if(cross[i]) side=(i+1)*cross[i];
+        const int sides[4]={reading,side,-reading,-side};
+        for(int i=0;i<4;++i) if(axis==sides[i]) { candidate=FaceId(i+1); if(now-stableSince>=250) result.rotation=DisplayRotation(i); }
+    }
+    if(now-stableSince>=250) result.stableFace=candidate;
+    return result;
+}
+}
+#endif

@@ -5,14 +5,16 @@ namespace fliptick {
 
 // One monotonic clock; calendar corrections must never affect these timestamps.
 using TimeMs = uint64_t;
-enum class AppState : uint8_t { Clock, Countdown, Paused, Alarm, Settings };
+enum class AppState : uint8_t { Clock, Ready, Countdown, Paused, Alarm, Settings };
+enum class DisplayRotation : uint8_t { Landscape, Portrait, LandscapeReverse, PortraitReverse, Unchanged = 255 };
 enum class FaceId : uint8_t { Unknown, Face1, Face2, Face3, Face4, ScreenUp, ScreenDown };
 enum class Change : uint8_t {
-    Boot, Start, SwitchFace, Pause, Resume, Cancel, Complete,
+    Boot, SelectDuration, Start, Pause, Resume, Cancel, Complete,
     PauseExpired, AlarmFinished, OpenSettings, CloseSettings
 };
 
 struct RuntimeConfig {
+    uint32_t startConfirmMs = 5000;
     uint32_t faceDurationMs[4] = {300000, 600000, 1500000, 3600000};
     uint32_t screenOffMs = 60000;
     uint32_t maxPauseMs = 300000;
@@ -27,8 +29,11 @@ struct RuntimeConfig {
 // An IRQ alone is not a shake. Coalesce one sampling interval into one frame.
 // Call from loop(), never ISR. settled must follow activity in a later frame.
 struct InputFrame {
+    // Explicit display orientation, independent of timer face numbering.
+    DisplayRotation rotation = DisplayRotation::Unchanged;
     FaceId stableFace = FaceId::Unknown; // Does not erase the last stable face.
     bool activity = false;
+    bool poseUnstable = false; // Inhibit Ready confirmation while moving/stale.
     bool shake = false;
     bool settled = false;
     bool settingsActivity = false;
@@ -37,6 +42,8 @@ struct InputFrame {
 };
 
 struct Snapshot {
+    DisplayRotation rotation = DisplayRotation::Landscape;
+    uint32_t readyRemainingMs = 0;
     AppState state = AppState::Clock;
     FaceId stableFace = FaceId::Unknown;
     FaceId activeFace = FaceId::Unknown;
@@ -65,6 +72,7 @@ private:
     bool advanceDeadlines(TimeMs now);
     void acceptFace(FaceId face, TimeMs now);
     void start(FaceId face, TimeMs now, Change change);
+    void selectDuration(FaceId face, TimeMs now);
     void returnToClock(TimeMs now, Change change);
     void touch(TimeMs now);
     void announce(Change change);
@@ -73,6 +81,8 @@ private:
 
     RuntimeConfig config_;
     AppState state_ = AppState::Clock;
+    DisplayRotation rotation_ = DisplayRotation::Landscape;
+    TimeMs readyStarted_ = 0;
     FaceId stableFace_ = FaceId::Unknown;
     FaceId handledFace_ = FaceId::Unknown;
     FaceId activeFace_ = FaceId::Unknown;

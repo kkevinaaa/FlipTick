@@ -6,6 +6,7 @@ namespace fliptick {
 namespace {
 const char* stateName(AppState state) {
     switch (state) {
+        case AppState::Ready: return "Ready";
         case AppState::Countdown: return "Countdown";
         case AppState::Paused: return "Paused";
         case AppState::Alarm: return "Alarm";
@@ -30,12 +31,13 @@ void SerialUiBackend::tick(TimeMs now) {
         const Snapshot& s = model_.device;
         const int n = snprintf(pending_, sizeof(pending_),
             "UI state=%s screen=%u face=%u active=%u remaining=%lu pause_ms=%lu "
-            "progress=%u alarm=%u armed=%u clock_valid=%u epoch=%lld rev=%lu anim=%u\n",
+            "progress=%u alarm=%u armed=%u clock_valid=%u epoch=%lld rev=%lu anim=%u rotation=%u ready_ms=%lu\n",
             stateName(s.state), unsigned(on_), unsigned(s.stableFace), unsigned(s.activeFace),
             static_cast<unsigned long>(model_.remainingSeconds), static_cast<unsigned long>(s.pauseElapsedMs),
             unsigned(model_.progressPermille), unsigned(s.alarmSoundActive), unsigned(s.shakeArmed),
             unsigned(model_.clock.valid), static_cast<long long>(model_.clock.epochSeconds),
-            static_cast<unsigned long>(s.revision), unsigned(animation_));
+            static_cast<unsigned long>(s.revision), unsigned(animation_), unsigned(s.rotation),
+            static_cast<unsigned long>(s.readyRemainingMs));
         length_ = n <= 0 ? 0 : (size_t(n) < sizeof(pending_) ? size_t(n) : sizeof(pending_) - 1);
         offset_ = 0;
         lastReportAt_ = now;

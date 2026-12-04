@@ -20,6 +20,7 @@ public:
     const Settings& settings() const { return settings_; }
     LoadResult settingsLoadResult() const { return loadResult_; }
     Snapshot snapshot(TimeMs now) const { return lifecycle_.snapshot(now); }
+    void resetSession(TimeMs now) { lifecycle_.begin(now); }
 private:
     Settings settings_;
     SettingsStore store_;

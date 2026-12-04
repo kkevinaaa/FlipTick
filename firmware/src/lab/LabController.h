@@ -1,0 +1,33 @@
+#pragma once
+#include "../config/BuildConfig.h"
+#if FLIPTICK_LAB
+#include <ArduinoJson.h>
+#include "MotionInput.h"
+#include "../app/Application.h"
+#include "../ui/OledUiBackend.h"
+namespace fliptick {
+class LabController {
+public:
+    LabController(Application& app,OledUiBackend& oled):app_(app),oled_(oled) {}
+    void begin(TimeMs now);
+    InputFrame poll(TimeMs now);
+    void publish(TimeMs now);
+private:
+    void command(const char* line,TimeMs now);
+    bool enqueue(JsonDocument& doc);
+    void flush();
+    Application& app_; OledUiBackend& oled_;
+    MotionInput physical_, simulated_;
+    bool real_=false;
+    int up_=0,reading_=0;
+    float vector_[3]={0,0,1};
+    InputFrame event_;
+    char line_[512]={}; size_t received_=0; bool overflow_=false;
+    String tx_; size_t sent_=0;
+    TimeMs nextSample_=0,lastState_=0,lastMirror_=0,rateSince_=0;
+    uint32_t lastSamples_=0,lastFrames_=0,seq_=0,dropped_=0;
+    float sampleHz_=0,frameHz_=0;
+    uint8_t oledHz_=5,mirrorHz_=2;
+};
+}
+#endif
