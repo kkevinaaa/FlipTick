@@ -4,6 +4,8 @@ import csv
 import hashlib
 import json
 import math
+import re
+import subprocess
 import statistics
 import sys
 import time
@@ -17,9 +19,20 @@ PLAN = [
     ("gentle_shake", "轻摇晃", "先保持平稳 2 秒；轻摇约 2–3 秒，恢复平稳 2 秒后停止。"),
     ("strong_shake", "大幅度摇晃", "先保持平稳 2 秒；较大幅度摇晃约 2–3 秒，恢复平稳 2 秒后停止。不要拉扯接线。"),
 ]
+SHAKE_PLAN = [
+    ("table_shake", "桌上滑动摇晃", "设备保持接触桌面：先静置2秒；水平往复滑动摇晃约3秒，不抬起、不敲桌；停稳2秒后按空格结束。"),
+    ("air_shake", "空中摇晃", "手持离开桌面：先尽量保持不动2秒；按自然习惯往复摇晃约3秒；保持空中不动2秒后按空格结束，不把落桌混进记录。"),
+]
+CALIBRATION_PATH = Path(__file__).resolve().parents[3] / "firmware/src/config/MotionCalibration.h"
+def read_calibration():
+    text = CALIBRATION_PATH.read_text(encoding="utf-8")
+    def values(name):
+        return [float(x.strip().rstrip("f")) for x in re.search(name+r"\[3\]\s*=\s*\{([^}]+)",text)[1].split(",")]
+    return dict(source=re.search(r'kSource = "([^"]+)"',text)[1],bias=values("kBias"),scale=values("kScale"))
+CALIBRATION = read_calibration()
 SAMPLE_FIELDS = ["device_trial", "seq", "t_us", "read_us", "raw_x", "raw_y", "raw_z",
                  "status", "aoi1_src", "int1", "int2", "irq1_rises", "irq2_rises", "edge_drops",
-                 "x_g", "y_g", "z_g", "magnitude_g", "step_g", "host_rx_ns"]
+                 "x_g", "y_g", "z_g", "magnitude_g", "step_g", "host_rx_ns", "cal_x_g", "cal_y_g", "cal_z_g", "cal_magnitude_g", "cal_step_g"]
 EDGE_FIELDS = ["device_trial", "t_us", "gpio", "level", "host_rx_ns"]
 
 
@@ -69,6 +82,10 @@ class Trial:
                 row["step_g"] = (math.sqrt(sum((row[k] - self.samples[-1][k]) ** 2
                                               for k in ("x_g", "y_g", "z_g")))
                                  if self.samples else "")
+                cal=[(v-CALIBRATION["bias"][i])/CALIBRATION["scale"][i] for i,v in enumerate(xyz)]
+                row.update(zip(("cal_x_g","cal_y_g","cal_z_g"),cal))
+                row["cal_magnitude_g"]=math.sqrt(sum(v*v for v in cal))
+                row["cal_step_g"]=math.sqrt(sum((row[k]-self.samples[-1][k])**2 for k in ("cal_x_g","cal_y_g","cal_z_g"))) if self.samples else ""
                 row["host_rx_ns"] = time.monotonic_ns()
                 self.samples.append(row); self.sw.writerow(row)
                 if len(self.samples) % 40 == 0: self.sf.flush(); self.ef.flush()
@@ -146,6 +163,9 @@ class Trial:
                    "near_clip_samples": clipped, "parse_errors": self.parse_errors,
                    "start_end_vector_angle_deg": angle,
                    "warnings": ";".join(warnings)}
+        calibrated_mag=[r["cal_magnitude_g"] for r in rows]
+        summary["cal_deviation_max_g"]=max((abs(v-1) for v in calibrated_mag),default=None)
+        summary["cal_step_max_g"]=max((r["cal_step_g"] for r in rows if r["cal_step_g"]!=""),default=None)
         for axis in ("x", "y", "z"):
             summary[f"{axis}_mean_g"] = statistics.mean(r[f"{axis}_g"] for r in rows) if rows else None
             summary[f"baseline_{axis}_g"] = statistics.mean(r[f"{axis}_g"] for r in baseline) if baseline else None
@@ -162,15 +182,15 @@ def save_reports(folder, summaries, metadata):
     with (folder / "summary.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, summaries[0].keys()); writer.writeheader(); writer.writerows(summaries)
     accepted = [s for s in summaries if s["accepted"]]
-    lines = ["# 双路 INT 动作采集汇总", "", f"已保留 {len(accepted)}/15 组；所有重采尝试仍保留原始文件。", "",
-             "|动作|组|样本|实际 Hz|合量最大 g|步间变化 P95 g|INT1/INT2 上升沿|检查标记|",
+    lines = ["# 双路 INT 动作采集汇总", "", f"已保留 {len(accepted)}/{len(PLAN)*3} 组；所有重采尝试仍保留原始文件。", "",
+             "|动作|组|样本|实际 Hz|校正合量偏离最大 g|校正步间变化最大 g|INT1/INT2 上升沿|检查标记|",
              "|---|---|---|---|---|---|---|---|"]
     def fmt(v): return "—" if v is None else f"{v:.3f}"
     for s in accepted:
         lines.append(f"|{s['action']}|{s['repetition']}|{s['samples']}|{fmt(s['observed_hz'])}|"
-                     f"{fmt(s['magnitude_max_g'])}|{fmt(s['step_p95_g'])}|"
+                     f"{fmt(s['cal_deviation_max_g'])}|{fmt(s['cal_step_max_g'])}|"
                      f"{s['irq1_rises']}/{s['irq2_rises']}|{s['warnings'] or '无记录异常'}|")
-    lines += ["", "XYZ 未校准；合量含重力，步间变化包含旋转，不等同于去重力线性加速度。",
+    lines += ["", "XYZ原值及cal_*校正值并存，识别分析使用cal_*；合量含重力，步间变化包含旋转，不等同于去重力线性加速度。",
               "200 Hz、±8g、AOI1 高通 1 Hz、探索阈值 0.256g；两路路由同一事件。",
               "中断阈值按每轴比较，会随动作方向改变；不把任一轴固定为静息方向。",
               "200 Hz 仍可能漏掉短促敲击峰值；状态位、丢样、近饱和应先审查，不能据此宣布最终阈值或深睡唤醒通过。",
@@ -207,7 +227,7 @@ def run(port, output):
     import msvcrt
     started = datetime.now(timezone(timedelta(hours=8))).strftime("%Y%m%d_%H%M%S_%f")
     folder = output / started; folder.mkdir(parents=True, exist_ok=False)
-    summaries, metadata = [], {"port": port, "started_beijing": started, "plan": PLAN}
+    summaries, metadata = [], {"port": port, "started_beijing": started, "plan": PLAN, "calibration":CALIBRATION, "calibration_header_sha256":hashlib.sha256(CALIBRATION_PATH.read_bytes()).hexdigest()}
     experiment = Path(__file__).resolve().parents[1]
     metadata["source_sha256"] = {p: hashlib.sha256((experiment / p).read_bytes()).hexdigest()
         for p in ("src/int_capture.cpp", "include/capture_config.h", "platformio.ini", "tools/capture.py")}
@@ -218,7 +238,7 @@ def run(port, output):
 
     def prompt():
         index, rep = divmod(position, 3)
-        print(f"\n[{position+1}/15] {PLAN[index][1]} 第 {rep+1}/3 组：{PLAN[index][2]}")
+        print(f"\n[{position+1}/{len(PLAN)*3}] {PLAN[index][1]} 第 {rep+1}/3 组：{PLAN[index][2]}")
         print("准备好后按空格开始。")
 
     with (folder / "serial_raw.log").open("xb", buffering=0) as raw:
@@ -266,7 +286,7 @@ def run(port, output):
                     if now - last_progress >= 2:
                         elapsed = now - capture_since
                         print(f"记录中 {elapsed:.0f}s，{len(active.samples)} 点。" +
-                              ("现在做动作，结束后静止 2 秒再按空格。" if elapsed < 4 and position//3 else "空格结束。"))
+                              ("现在做动作，结束后静止 2 秒再按空格。" if elapsed < 4 and PLAN[position//3][0]!="still" else "空格结束。"))
                         last_progress = now
                 if msvcrt.kbhit():
                     key = msvcrt.getwch().lower()
@@ -279,7 +299,7 @@ def run(port, output):
                     elif key == "n" and stage == "review":
                         summaries[-1]["accepted"] = True; position += 1
                         save_reports(folder, summaries, metadata)
-                        if position == 15: stage = "done"; print("\n15 组完成。CSV 与 report.md 已保存。"); break
+                        if position == len(PLAN)*3: stage = "done"; print(f"\n{len(PLAN)*3} 组完成。CSV 与 report.md 已保存。"); break
                         stage = "ready"; prompt()
                     elif key == "r" and stage == "review": stage = "ready"; prompt()
                 time.sleep(.003)
@@ -303,9 +323,13 @@ def run(port, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    global PLAN
+    parser.add_argument("--plan",choices=["original","shake"],default="original")
+    parser.add_argument("--prepare",action="store_true",help="临时烧录采集固件，退出后恢复lab_debug")
     parser.add_argument("--port")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "captures")
     args = parser.parse_args()
+    if args.plan=="shake": PLAN=SHAKE_PLAN
     from serial.tools import list_ports
     ports = list(list_ports.comports())
     port = args.port
@@ -316,7 +340,32 @@ def main():
             print("当前串口：" + ", ".join(f"{p.device} ({p.description})" for p in ports))
             port = input("请输入 ESP32-C3 的 COM 端口：").strip()
     if not port: raise SystemExit("没有选择端口")
-    run(port, args.output)
+    if not args.prepare:
+        run(port, args.output)
+        return
+    root=Path(__file__).resolve().parents[3]
+    experiment=Path(__file__).resolve().parents[1]
+    def pio(project,env,upload=False):
+        command=[sys.executable,"-m","platformio","run","-d",str(project),"-e",env]
+        if upload:command += ["-t","upload","--upload-port",port]
+        subprocess.run(command,check=True)
+    print("将临时使用200Hz ±8g采集固件，暂停网页；退出后恢复lab_debug。NVS参数和绑定保留。")
+    pio(root/"firmware","lab_debug")
+    pio(experiment,"dual_int_capture")
+    from urllib.request import Request,urlopen
+    from urllib.error import URLError
+    try:
+        with urlopen("http://localhost:8767/api/identity",timeout=2) as response: identity=json.load(response)
+        if identity.get("app")=="fliptick-lab-v1":
+            with urlopen(Request("http://localhost:8767/api/disconnect",data=b"{}",headers={"Content-Type":"application/json"}),timeout=3):pass
+    except URLError:pass
+    try:
+        pio(experiment,"dual_int_capture",True)
+        run(port,args.output)
+    finally:
+        print("正在恢复lab_debug……")
+        pio(root/"firmware","lab_debug",True)
+        print("已恢复产品测试固件，可在网页重新连接。")
 
 
 if __name__ == "__main__":

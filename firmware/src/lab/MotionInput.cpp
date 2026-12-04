@@ -1,6 +1,7 @@
 #include "MotionInput.h"
 #if FLIPTICK_LAB
 #include "../config/BoardConfig.h"
+#include "../config/MotionCalibration.h"
 #include <Wire.h>
 #include <math.h>
 namespace fliptick {
@@ -32,6 +33,7 @@ bool MotionInput::begin() {
 }
 void MotionInput::reset() {
     sampled_=activity_=shake_=peak_=false; peaks_=0; axis=0; candidate=FaceId::Unknown;
+    tap_=false; tapDetector_.reset();
     stableSince=lastActivity_=peakWindow_=0;
 }
 bool MotionInput::poll(TimeMs now) {
@@ -43,21 +45,29 @@ bool MotionInput::poll(TimeMs now) {
     if (!read(0x28,bytes,6)) { axis=0; stableSince=now; return false; }
     float v[3];
     for (int i=0;i<3;++i) { raw[i]=int16_t(uint16_t(bytes[2*i]) | uint16_t(bytes[2*i+1])<<8); v[i]=raw[i]/16384.0f; }
-    sample(v,now); return true;
+    sample(v,now,true);
+#if FLIPTICK_BUS_BENCH
+    trace[traceNext]=now;traceNext=(traceNext+1)%32;
+    if(traceCount<32)++traceCount;
+#endif
+    return true;
 }
 void MotionInput::inject(float x,float y,float z,TimeMs now) {
     float v[3]={x,y,z}; for(int i=0;i<3;++i) raw[i]=lroundf(v[i]*16384);
-    sample(v,now);
+    sample(v,now,false);
 }
-void MotionInput::sample(const float* v, TimeMs now) {
+void MotionInput::sample(const float* rawG, TimeMs now, bool applyCalibration) {
+    float v[3];
+    for(int i=0;i<3;++i) { g[i]=rawG[i]; v[i]=applyCalibration?motionCalibration::correct(rawG[i],i):rawG[i]; }
+    tap_ |= tapDetector_.sample(v,now);
     const bool continuity = sampled_ && now-lastSample<300;
     float delta=0, magnitude=0;
-    for(int i=0;i<3;++i) { delta+=(v[i]-g[i])*(v[i]-g[i]); magnitude+=v[i]*v[i]; }
+    for(int i=0;i<3;++i) { delta+=(v[i]-calibrated[i])*(v[i]-calibrated[i]); magnitude+=v[i]*v[i]; }
     magnitude=sqrtf(magnitude); delta=sqrtf(delta);
     const float dt=continuity?float(now-lastSample):0;
     const float alpha=continuity?dt/(150.0f+dt):1;
-    for(int i=0;i<3;++i) { g[i]=v[i]; filtered[i]+=alpha*(v[i]-filtered[i]); }
-    activity_=continuity && (delta>.12f || fabsf(magnitude-1)>.25f);
+    for(int i=0;i<3;++i) { calibrated[i]=v[i]; filtered[i]+=alpha*(v[i]-filtered[i]); }
+    activity_=continuity && (delta>.12f*activityScale_ || fabsf(magnitude-1)>.25f*activityScale_);
     if(activity_) lastActivity_=now;
     // Exploration thresholds, not final product calibration.
     const bool peak=fabsf(magnitude-1)>.65f;
@@ -75,11 +85,12 @@ void MotionInput::sample(const float* v, TimeMs now) {
 int MotionInput::bindAxis(TimeMs now) const { return fresh(now) && axis && now-stableSince>=500 ? axis : 0; }
 InputFrame MotionInput::input(TimeMs now,int up,int reading) {
     InputFrame result;
+    result.inputUnavailable = !fresh(now);
     result.poseUnstable = !fresh(now) || !axis || now-stableSince<250;
     candidate=FaceId::Unknown;
-    if(!fresh(now)) { axis=0; stableSince=now; return result; }
-    result.activity=activity_; result.shake=shake_;
-    activity_=shake_=false;
+    if(!fresh(now)) { axis=0; stableSince=now; tap_=false; tapDetector_.reset(); return result; }
+    result.activity=activity_ || tap_; result.shake=shake_; result.tap=tap_;
+    activity_=shake_=tap_=false;
     result.settled=axis && now-lastActivity_>=400;
     if(!up || !reading || !axis) return result;
     if(axis==up) candidate=FaceId::ScreenUp;
@@ -89,7 +100,9 @@ InputFrame MotionInput::input(TimeMs now,int up,int reading) {
         int cross[3]={u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]};
         int side=0; for(int i=0;i<3;++i) if(cross[i]) side=(i+1)*cross[i];
         const int sides[4]={reading,side,-reading,-side};
-        for(int i=0;i<4;++i) if(axis==sides[i]) { candidate=FaceId(i+1); if(now-stableSince>=250) result.rotation=DisplayRotation(i); }
+        // up x reading points to the screen's LEFT. When that edge is up,
+        // compensate with U8g2 R3 (counter-clockwise), not R1.
+        for(int i=0;i<4;++i) if(axis==sides[i]) { candidate=FaceId(i+1); if(now-stableSince>=250) result.rotation=DisplayRotation((4-i)%4); }
     }
     if(now-stableSince>=250) result.stableFace=candidate;
     return result;

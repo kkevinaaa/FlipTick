@@ -116,3 +116,17 @@ DRDY 检查状态寄存器全部为 0xFF，运动采集也含 overrun 标志；�
 新增 `shared_i2c` 环境，接线、屏幕候选模式与验收步骤见 [SHARED_I2C.md](SHARED_I2C.md)。本轮不加外部 SDA/SCL 上拉；SSD1306兼容128×64模式已试显通过。
 
 屏幕专项测速与灰阶试验见 [OLED_BENCHMARK.md](OLED_BENCHMARK.md)，环境 `oled_benchmark`。
+
+## 桌面/空中摇晃采集（2026-12-04）
+
+双击 `start_shake_capture.cmd`，自动选择唯一ESP32-C3端口（或附加 `--port COM7`）。启动器先构建当前lab_debug与dual_int_capture，断开本机FlipTick Lab串口连接，再临时烧录200Hz、±8g采集固件；退出后自动烧回lab_debug，保留NVS参数/绑定。此次不刷新OLED，避免111ms整屏发送阻断采样；OLED可能停留上一帧，采集提示以命令行窗口为准。无需为了本次动作分类新增INT2接线，未连接的中断通道不作识别依据；SDA/GPIO4、SCL/GPIO5和供电沿用既有验证接线。
+
+共6轮：桌上滑动摇晃3轮，空中摇晃3轮。每轮空格开始，前2秒静止，动作约3秒，结束后保持原位置不动约2秒，再空格停止；这些是人工动作引导，不是自动动作起止判定。桌面组始终接触桌面，不抬起/敲击；空中组始终悬空，结束静止段不落桌。按日常打算使用的动作重复，不刻意追求最大力；固定模块与活动导线。N保留下一轮、R重采、Q退出并恢复固件。请保持窗口焦点；不要直接关闭窗口或在烧录中拔线。
+
+数据在captures/<北京时间>/，table_shake和air_shake分开命名；重采不覆盖。CSV保留原始计数、原g与cal_*校正g，校正参数直接读取产品MotionCalibration.h并记录来源/哈希。报告展示校正合量偏离峰值与相邻向量变化峰值，保留I²C错误、样本间隔、缺失END、近饱和等异常；session.json的accepted才是最终保留选择，未完成尝试不自动接受。此200Hz数据用于研究动作特征，随后还要在产品50Hz和OLED负载下回放/实测，不能直接宣称识别率改善。
+
+若异常关闭导致未恢复，可从项目根运行：`firmware/run_ui.ps1 -Action Upload -Environment lab_debug -Port COM7`。常规Q退出会自动恢复，之后在网页重新连接。仅使用已烧录采集固件时，可运行 `tools/capture.py --plan shake --port COM7`；不带--plan仍保留原五类15轮流程。构建及合成数据检查已通过，尚未采集本轮用户真实摇晃数据。
+
+## 共享总线提速与摇晃回放（2026-12-04）
+
+完成100/400kHz、5/10/12/15Hz整帧与12/15Hz局部更新对照，真实传感器轮询与模拟驱动的实体OLED动画同时运行；采用400kHz、局部更新、15Hz上限。详见[LAB_BUS_PERFORMANCE.md](LAB_BUS_PERFORMANCE.md)，内含采样空档、重复方向测试、六组记录回放、MCU识别代码回放及其边界。诊断入口仅在firmware的lab_bus_bench环境启用，工具位于本实验tools目录，原采集数据未改。

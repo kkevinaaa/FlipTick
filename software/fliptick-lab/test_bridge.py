@@ -51,6 +51,22 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(self.bridge.snapshot(result['rows'][0]['id'])['rows'],[])
         self.bridge.last_rx=time.monotonic()-2
         self.assertTrue(self.bridge.snapshot()['stale'])
+    def test_motion_latest_bounded_and_independent_freshness(self):
+        for n in range(700):
+            packet=dict(protocol=server.PROTOCOL,type='motion',mode='real',ms=n*40,
+                        calibrated_g=[0,0,1],g=[0,0,1],raw=[0,0,16384])
+            self.fake.queue.put((json.dumps(packet)+'\n').encode())
+        deadline=time.monotonic()+2
+        while (self.bridge.motion or {}).get('ms')!=699*40 and time.monotonic()<deadline:time.sleep(.01)
+        result=self.bridge.motion_snapshot()
+        self.assertEqual(result['motion']['ms'],699*40)
+        self.assertEqual(len(self.bridge.rows),600)
+        self.assertFalse(result['stale'])
+        self.assertTrue(self.bridge.snapshot()['stale'])
+        self.bridge.motion_rx=time.monotonic()-1
+        self.assertTrue(self.bridge.motion_snapshot()['stale'])
+        self.assertTrue(self.bridge.send({'cmd':'clock','epoch':1796385900})['ok'])
+
     def test_board_rejection_and_disconnect(self):
         with self.assertRaisesRegex(ValueError,'放稳'):self.bridge.send({'cmd':'bind','value':'up'})
         self.bridge.disconnect()
@@ -68,7 +84,7 @@ class HttpTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.http.shutdown();cls.http.server_close();cls.worker.join()
     def test_assets_and_identity(self):
-        for path in ['/','/app.js','/style.css','/icons.svg','/api/identity','/api/state']:
+        for path in ['/','/app.js','/style.css','/icons.svg','/api/identity','/api/state','/api/motion']:
             with urlopen(self.url+path) as response:self.assertEqual(response.status,200)
     def test_cross_origin_rejected(self):
         request=Request(self.url+'/api/command',data=b'{"cmd":"reset"}',headers={'Content-Type':'application/json','Origin':'http://unrelated.test'})

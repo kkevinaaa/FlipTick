@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <esp_timer.h>
 
 namespace fliptick {
 namespace {
@@ -38,9 +39,8 @@ void OledUiBackend::begin() {
         Serial.println("OLED missing at 0x3C; serial diagnostics remain available.");
         return;
     }
-    // Set pins on the U8g2 HW-I2C adapter so begin() preserves verified wiring.
-    display_.getU8x8()->pins[U8X8_PIN_I2C_CLOCK] = board::kSclPin;
-    display_.getU8x8()->pins[U8X8_PIN_I2C_DATA] = board::kSdaPin;
+    // Wire owns these pins. With our byte callback, keep U8g2 GPIO pins unset:
+    // its generic GPIO init would otherwise replace the hardware I2C pin modes.
     display_.getU8x8()->byte_cb = checkedBytes;
     display_.begin();
     display_.setContrast(board::kOledContrast);
@@ -52,11 +52,8 @@ void OledUiBackend::setPower(bool on) {
     diagnostics_.setPower(on);
     powered_ = on;
     dirty_ = true;
-    if (!on && available_) {
-        display_.setPowerSave(1);
-        visible_ = false;
-    }
-    // tick() writes the current buffer before making it visible.
+    // tick() applies power commands too, so failures can be retried at a
+    // bounded rate without claiming the physical screen changed successfully.
 }
 void OledUiBackend::showPage(Page page, Animation animation) {
     diagnostics_.showPage(page, animation);
@@ -68,6 +65,26 @@ void OledUiBackend::updateModel(const UiModel& model) {
 }
 void OledUiBackend::centered(const char* text, int baseline) {
     display_.drawStr((int(display_.getDisplayWidth()) - display_.getStrWidth(text)) / 2, baseline, text);
+}
+void OledUiBackend::spacedText(const char* text, int baseline, int spacing) {
+    int width = 0;
+    for (const char* p = text; *p; ++p) {
+        const char glyph[2] = {*p, 0};
+        width += display_.getStrWidth(glyph) + (p[1] ? spacing : 0);
+    }
+    int x = (int(display_.getDisplayWidth()) - width) / 2;
+    for (const char* p = text; *p; ++p) {
+        display_.drawGlyph(x, baseline, *p);
+        const char glyph[2] = {*p, 0};
+        x += display_.getStrWidth(glyph) + spacing;
+    }
+}
+void OledUiBackend::thickLine(int x0, int y0, int x1, int y1) {
+    const int steps = max(abs(x1-x0), abs(y1-y0));
+    for (int i = 0; i <= steps; ++i) {
+        const float t = steps ? float(i)/steps : 0;
+        display_.drawDisc(lroundf(x0+(x1-x0)*t), lroundf(y0+(y1-y0)*t), 2);
+    }
 }
 void OledUiBackend::timeText(const char* first, const char* second, int baseline, bool colon) {
     const bool portrait = display_.getDisplayWidth() < display_.getDisplayHeight();
@@ -91,7 +108,7 @@ void OledUiBackend::timeText(const char* first, const char* second, int baseline
 }
 
 void OledUiBackend::progress() {
-    // Clockwise remaining arc, beginning at the top centre; 3px round-ended line.
+    // Clockwise remaining arc, beginning at the top centre; 5px round-ended line.
     const float r = 6.0f;
     const float horizontal = display_.getDisplayWidth() - 5.0f - 2 * r;
     const float vertical = display_.getDisplayHeight() - 5.0f - 2 * r;
@@ -112,7 +129,7 @@ void OledUiBackend::progress() {
         else if ((d -= horizontal) < arc) { const float a = d / r; x = 2+r-r*sinf(a); y = bottom-r+r*cosf(a); }
         else if ((d -= arc) < vertical) { x = 2; y = bottom-r-d; }
         else { d -= vertical; const float a = d / r; x = 2+r-r*cosf(a); y = 2+r-r*sinf(a); }
-        display_.drawDisc(uint8_t(lroundf(x)), uint8_t(lroundf(y)), 1);
+        display_.drawDisc(uint8_t(lroundf(x)), uint8_t(lroundf(y)), 2);
     }
 }
 
@@ -126,9 +143,10 @@ void OledUiBackend::render(TimeMs now) {
         char hours[8] = "--", minutes[8] = "--", date[16] = "--/--";
         const char* weekday = "---";
         if (model_.clock.valid) {
-            const time_t epoch = time_t(model_.clock.epochSeconds);
+            // Keep synchronization timestamps in UTC; convert only for display.
+            const time_t epoch = time_t(model_.clock.epochSeconds + 8 * 3600);
             struct tm calendar;
-            gmtime_r(&epoch, &calendar); // UTC until a product time-zone policy is chosen.
+            gmtime_r(&epoch, &calendar); // Beijing time, including date/weekday rollover.
             snprintf(hours, sizeof(hours), "%02d", calendar.tm_hour);
             snprintf(minutes, sizeof(minutes), "%02d", calendar.tm_min);
             snprintf(date, sizeof(date), "%02d/%02d", calendar.tm_mon + 1, calendar.tm_mday);
@@ -146,7 +164,10 @@ void OledUiBackend::render(TimeMs now) {
         snprintf(minutes, sizeof(minutes), "%02lu", static_cast<unsigned long>(model_.remainingSeconds / 60));
         snprintf(seconds, sizeof(seconds), "%02lu", static_cast<unsigned long>(model_.remainingSeconds % 60));
         const bool paused = model_.page == Page::Paused;
-        timeText(minutes, seconds, portrait ? (paused ? 45 : 53) : (paused ? 35 : 43), colon);
+        // Two 24px digit rows span y=baseline-24 through baseline+33.
+        // Baseline 59 centres their visible pixels at y=63.5 on 64x128.
+        const int portraitBaseline=paused?45:59;
+        timeText(minutes, seconds, portrait ? portraitBaseline : (paused ? 35 : 43), colon);
         if (paused) {
             const int cx = display_.getDisplayWidth() / 2;
             const int y = portrait ? 100 : 45;
@@ -159,10 +180,8 @@ void OledUiBackend::render(TimeMs now) {
     } else if (model_.page == Page::Complete) {
         const int cx = display_.getDisplayWidth() / 2;
         const int y = portrait ? 50 : 23;
-        for (int i = -1; i <= 1; ++i) {
-            display_.drawLine(cx-16, y+i, cx-5, y+11+i);
-            display_.drawLine(cx-5, y+11+i, cx+19, y-15+i);
-        }
+        thickLine(cx-16, y, cx-5, y+11);
+        thickLine(cx-5, y+11, cx+19, y-15);
         display_.setFont(u8g2_font_helvB12_tf);
         centered(portrait ? "FIN" : "FINISH", portrait ? 111 : 58);
     } else {
@@ -173,20 +192,58 @@ void OledUiBackend::render(TimeMs now) {
 
 void OledUiBackend::tick(TimeMs now) {
     if (!FLIPTICK_LAB) diagnostics_.tick(now);
-    if (!available_ || !powered_) return;
-    if (!dirty_ && now - lastFrame_ < framePeriod_) return;
-    lastFrame_ = now;
+    if (!available_) return;
+    if (now < nextFrameAt_) return;
+    if (!powered_) {
+        if (!visible_ && frameValid_) return;
+        const auto before = oledErrors;
+        display_.setPowerSave(1);
+        nextFrameAt_ = TimeMs(esp_timer_get_time() / 1000) + 200;
+        frameValid_ = oledErrors == before;
+        if (frameValid_) visible_ = false;
+        return;
+    }
     render(now);
     const auto* buffer = display_.getBufferPtr();
-    if (dirty_ || memcmp(previous_, buffer, sizeof(previous_)) != 0) {
+    if (dirty_ || !frameValid_ || memcmp(previous_, buffer, sizeof(previous_)) != 0) {
         const auto before = oledErrors;
-        display_.sendBuffer();
-        if (oledErrors != before) { dirty_ = false; return; }
+        const TimeMs started = esp_timer_get_time() / 1000;
+        payloadBytes_ = 0;
+        if(partialUpdates_ && frameValid_ && visible_ && frameRotation_==unsigned(model_.device.rotation)) {
+            // Compare physical buffer tiles, so this also works for R1/R2/R3.
+            // Each row is 16 tiles of 8 bytes, irrespective of logical rotation.
+            for(uint8_t row=0;row<8;++row) {
+                uint8_t first=16,last=0;
+                for(uint8_t col=0;col<16;++col) {
+                    const unsigned offset=row*128+col*8;
+                    if(memcmp(previous_+offset,buffer+offset,8)!=0) { first=min(first,col);last=col; }
+                }
+                if(first<16) {
+                    display_.updateDisplayArea(first,row,last-first+1,1);
+                    payloadBytes_+=(last-first+1)*8;
+                }
+            }
+        } else { display_.sendBuffer();payloadBytes_=1024; }
+        if (oledErrors == before && (!visible_ || !frameValid_)) display_.setPowerSave(0);
+        const TimeMs finished = esp_timer_get_time() / 1000;
+        writeMs_ = uint32_t(finished - started);
+        writeTotalMs_ += writeMs_;payloadTotalBytes_ += payloadBytes_;
+        // Even at 400kHz a full transition takes ~30ms. Leave sampling time
+        // after large writes; steady animations normally use small dirty areas.
+        nextFrameAt_ = max(now + framePeriod_, finished + (FLIPTICK_LAB ? 20 : 0));
+        if (oledErrors != before) {
+            // A partial transfer leaves unknown pixels on the physical OLED.
+            // Preserve the last successful mirror and force a full retry,
+            // even if the next model happens to equal the old buffer.
+            frameValid_ = false;dirty_ = true;
+            nextFrameAt_ = max(nextFrameAt_, finished + 200);
+            return;
+        }
         memcpy(previous_, buffer, sizeof(previous_));
         frameRotation_ = unsigned(model_.device.rotation);
+        frameValid_ = true;visible_ = true;
         ++frames_;
-    }
-    if (!visible_) { display_.setPowerSave(0); visible_ = true; }
+    } else nextFrameAt_ = now + framePeriod_;
     dirty_ = false;
 }
 }

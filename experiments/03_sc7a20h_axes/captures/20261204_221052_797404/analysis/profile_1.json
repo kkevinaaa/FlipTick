@@ -1,0 +1,1093 @@
+{
+  "analysis": {
+    "column_count": 25,
+    "columns": [
+      {
+        "column_id": "column_59210c43c7cfe9dd",
+        "column_index": 0,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_4b2dd5566bf1eea4"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 2.0,
+          "mean": 2.0,
+          "median": 2.0,
+          "minimum": 2.0,
+          "q1": 2.0,
+          "q3": 2.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_71da4b28da844079",
+        "column_index": 1,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1626,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1,
+            "value_token": "value_00058417a64dc70b"
+          },
+          {
+            "count": 1,
+            "value_token": "value_007d15a463ac3282"
+          },
+          {
+            "count": 1,
+            "value_token": "value_00835988ab01e794"
+          },
+          {
+            "count": 1,
+            "value_token": "value_00947d450ebcc695"
+          },
+          {
+            "count": 1,
+            "value_token": "value_0096993e05201f05"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 1625.0,
+          "mean": 812.5,
+          "median": 807.0,
+          "minimum": 0.0,
+          "q1": 407.5,
+          "q3": 1215.75,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 469.5300842331618
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_41d6f998c44838d4",
+        "column_index": 2,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1626,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1,
+            "value_token": "value_00963fa9b2a94c67"
+          },
+          {
+            "count": 1,
+            "value_token": "value_00aeabe9ba109ed9"
+          },
+          {
+            "count": 1,
+            "value_token": "value_00bbea425db88254"
+          },
+          {
+            "count": 1,
+            "value_token": "value_01236e156109a276"
+          },
+          {
+            "count": 1,
+            "value_token": "value_0160575f38e58885"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 8267809.0,
+          "mean": 4134764.369003687,
+          "median": 4270559.0,
+          "minimum": 3008.0,
+          "q1": 1944599.0,
+          "q3": 6434030.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 2388475.61880656
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_eb7ce30a2cae0086",
+        "column_index": 3,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 12,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 880,
+            "value_token": "value_1ace596f94fe2321"
+          },
+          {
+            "count": 385,
+            "value_token": "value_914b47b593f2cde8"
+          },
+          {
+            "count": 194,
+            "value_token": "value_0b0a61c9fd596d64"
+          },
+          {
+            "count": 67,
+            "value_token": "value_30d7f5e344a1affc"
+          },
+          {
+            "count": 40,
+            "value_token": "value_61c3c4e8bd7cbf69"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 1816.0,
+          "mean": 1808.7121771217717,
+          "median": 1808.0,
+          "minimum": 1804.0,
+          "q1": 1807.0,
+          "q3": 1808.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 2.4088680894994132
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_58b27449afa80a9a",
+        "column_index": 4,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 466,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 140,
+            "value_token": "value_47dcd5e3217a9d00"
+          },
+          {
+            "count": 134,
+            "value_token": "value_f417451aec4e037c"
+          },
+          {
+            "count": 130,
+            "value_token": "value_5d5e8709fca27bc2"
+          },
+          {
+            "count": 108,
+            "value_token": "value_efb71183de0ca702"
+          },
+          {
+            "count": 105,
+            "value_token": "value_4304d15aa400af9b"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 8336.0,
+          "mean": -634.3911439114393,
+          "median": -688.0,
+          "minimum": -9680.0,
+          "q1": -768.0,
+          "q3": -624.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 2640.9813056435005
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_3c130e51d2e49647",
+        "column_index": 5,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 276,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 175,
+            "value_token": "value_f2b9814a455ebd20"
+          },
+          {
+            "count": 158,
+            "value_token": "value_e2b094655612a940"
+          },
+          {
+            "count": 143,
+            "value_token": "value_613d46d4e97c06e5"
+          },
+          {
+            "count": 126,
+            "value_token": "value_5b85b4f341b54a6e"
+          },
+          {
+            "count": 119,
+            "value_token": "value_6a3b247dcafc9a0d"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 5392.0,
+          "mean": 741.5596555965544,
+          "median": 544.0,
+          "minimum": -4080.0,
+          "q1": 512.0,
+          "q3": 624.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 846.8631845594048
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_cf50eb102516363e",
+        "column_index": 6,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 202,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 129,
+            "value_token": "value_abd965a9c35aca91"
+          },
+          {
+            "count": 126,
+            "value_token": "value_4584555e97afcba8"
+          },
+          {
+            "count": 118,
+            "value_token": "value_cc0786121d4364ad"
+          },
+          {
+            "count": 113,
+            "value_token": "value_4d9a3626f27edaae"
+          },
+          {
+            "count": 108,
+            "value_token": "value_fefc52610e649d14"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 20048.0,
+          "mean": 4669.333333333339,
+          "median": 4656.0,
+          "minimum": -2576.0,
+          "q1": 4592.0,
+          "q3": 4736.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 690.6392977450269
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_31554c312bdda5b0",
+        "column_index": 7,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 5,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1560,
+            "value_token": "value_a8eb7334bcfc1788"
+          },
+          {
+            "count": 23,
+            "value_token": "value_998ddad1ccc1fa00"
+          },
+          {
+            "count": 20,
+            "value_token": "value_98646c9064952b0d"
+          },
+          {
+            "count": 14,
+            "value_token": "value_880c4af68c1f4ebe"
+          },
+          {
+            "count": 9,
+            "value_token": "value_1821ac901acdbf6d"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 255.0,
+          "mean": 246.71463714637184,
+          "median": 255.0,
+          "minimum": 15.0,
+          "q1": 255.0,
+          "q3": 255.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 41.17937939261063
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_aab181e11600c4aa",
+        "column_index": 8,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 8,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1129,
+            "value_token": "value_57285e6189a1546e"
+          },
+          {
+            "count": 296,
+            "value_token": "value_975a0f621f17d127"
+          },
+          {
+            "count": 129,
+            "value_token": "value_db6521240cce8c1b"
+          },
+          {
+            "count": 30,
+            "value_token": "value_e97fc9292a2707ca"
+          },
+          {
+            "count": 25,
+            "value_token": "value_c37a486b1c3d851b"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 106.0,
+          "mean": 41.900369003690045,
+          "median": 21.0,
+          "minimum": 21.0,
+          "q1": 21.0,
+          "q3": 86.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 31.678246452815067
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_38dee3f97fb2bb22",
+        "column_index": 9,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_db52dffbaffbaf49"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_cd8a3cce9c8d7402",
+        "column_index": 10,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_db52dffbaffbaf49"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_bb4624f80e1f9c1a",
+        "column_index": 11,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_db52dffbaffbaf49"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_b9c4bac2961a05b2",
+        "column_index": 12,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_db52dffbaffbaf49"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_4aefded0474d52b3",
+        "column_index": 13,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 1626,
+            "value_token": "value_db52dffbaffbaf49"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "minimum": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.0
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_44759fd75dbf5d9b",
+        "column_index": 14,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 466,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 140,
+            "value_token": "value_8c685a14d42a6dea"
+          },
+          {
+            "count": 134,
+            "value_token": "value_c31a9725c92b535c"
+          },
+          {
+            "count": 130,
+            "value_token": "value_7116e9161acba0d4"
+          },
+          {
+            "count": 108,
+            "value_token": "value_374ce749e852315a"
+          },
+          {
+            "count": 105,
+            "value_token": "value_af5bd1336b6da500"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 2.03515625,
+          "mean": -0.15488065036900373,
+          "median": -0.16796875,
+          "minimum": -2.36328125,
+          "q1": -0.18359375,
+          "q3": -0.1484375,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.6447708265731202
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_c732c02b16f1383c",
+        "column_index": 15,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 276,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 175,
+            "value_token": "value_f736063c4f30a537"
+          },
+          {
+            "count": 158,
+            "value_token": "value_8a4edf2c04039d80"
+          },
+          {
+            "count": 143,
+            "value_token": "value_4b49b42933c50177"
+          },
+          {
+            "count": 126,
+            "value_token": "value_682c68131f38c74f"
+          },
+          {
+            "count": 119,
+            "value_token": "value_cfcdf0adfb37b85b"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 1.31640625,
+          "mean": 0.18104483779212754,
+          "median": 0.1328125,
+          "minimum": -0.99609375,
+          "q1": 0.125,
+          "q3": 0.1494140625,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.20675370716782343
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_e73df97c8906a41e",
+        "column_index": 16,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 202,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 129,
+            "value_token": "value_6f244780d83214db"
+          },
+          {
+            "count": 126,
+            "value_token": "value_57c575d8fab94487"
+          },
+          {
+            "count": 118,
+            "value_token": "value_f1b099ff6bac193a"
+          },
+          {
+            "count": 113,
+            "value_token": "value_b02d3c07370d2584"
+          },
+          {
+            "count": 108,
+            "value_token": "value_599cf776c89bea58"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 4.89453125,
+          "mean": 1.1399739583333348,
+          "median": 1.140625,
+          "minimum": -0.62890625,
+          "q1": 1.125,
+          "q3": 1.15625,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.16861310980103195
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_9ac16e3525142135",
+        "column_index": 17,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1283,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 6,
+            "value_token": "value_67efd29772760c48"
+          },
+          {
+            "count": 6,
+            "value_token": "value_70c6a3e95cddbdd9"
+          },
+          {
+            "count": 6,
+            "value_token": "value_c54809937c006f18"
+          },
+          {
+            "count": 5,
+            "value_token": "value_2447a9278c11dcfb"
+          },
+          {
+            "count": 5,
+            "value_token": "value_3389cdb22714ec60"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 5.4782423199431065,
+          "mean": 1.319167880225257,
+          "median": 1.1682724573369057,
+          "minimum": 0.33941693744106965,
+          "q1": 1.15387874368497,
+          "q3": 1.3685439590114745,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.3205817036233263
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_601565118eca31fc",
+        "column_index": 18,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 705,
+        "inferred_kind": "numeric",
+        "missing_count": 1,
+        "missing_fraction": 0.0006150061500615006,
+        "most_frequent_value_tokens": [
+          {
+            "count": 37,
+            "value_token": "value_882bf4e10c018c13"
+          },
+          {
+            "count": 35,
+            "value_token": "value_d000a256bba38cb9"
+          },
+          {
+            "count": 26,
+            "value_token": "value_f2af325504e62ee5"
+          },
+          {
+            "count": 25,
+            "value_token": "value_39368fe6c2d88f51"
+          },
+          {
+            "count": 24,
+            "value_token": "value_6619e980f5c0c7e0"
+          }
+        ],
+        "non_missing_count": 1625,
+        "numeric_aggregates": {
+          "count": 1625,
+          "maximum": 6.303518420883838,
+          "mean": 0.1194684795966553,
+          "median": 0.03515625,
+          "minimum": 0.0,
+          "q1": 0.019918044974971814,
+          "q3": 0.15875737641508444,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.2661287859229554
+        },
+        "numeric_parse_count": 1625,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_c922374ffafc0b10",
+        "column_index": 19,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 530,
+        "inferred_kind": "integer",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 5,
+            "value_token": "value_79a788958d42908c"
+          },
+          {
+            "count": 4,
+            "value_token": "value_041722af4995ddcb"
+          },
+          {
+            "count": 4,
+            "value_token": "value_0b453d2fea5f3b38"
+          },
+          {
+            "count": 4,
+            "value_token": "value_0c4dd2221f710da7"
+          },
+          {
+            "count": 4,
+            "value_token": "value_0d051a828fc9fd32"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 184014203000000.0,
+          "mean": 184010068943419.56,
+          "median": 184010171500000.0,
+          "minimum": 184005937000000.0,
+          "q1": 184007953000000.0,
+          "q3": 184012397750000.0,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 2388169466.349788
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_9cdb446c3d3c0b71",
+        "column_index": 20,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 466,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 140,
+            "value_token": "value_a4e71ddc1407c2ce"
+          },
+          {
+            "count": 134,
+            "value_token": "value_af5bd1336b6da500"
+          },
+          {
+            "count": 130,
+            "value_token": "value_d930b362f478b739"
+          },
+          {
+            "count": 108,
+            "value_token": "value_7116e9161acba0d4"
+          },
+          {
+            "count": 105,
+            "value_token": "value_216dc6459fc2573f"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 2.046875,
+          "mean": -0.14316190036900378,
+          "median": -0.15625,
+          "minimum": -2.3515625,
+          "q1": -0.171875,
+          "q3": -0.14453125,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.6447708265731202
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_0c873b565c1f44cf",
+        "column_index": 21,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 276,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 175,
+            "value_token": "value_00aed951b8a2b1cb"
+          },
+          {
+            "count": 158,
+            "value_token": "value_5362b22bb1798e67"
+          },
+          {
+            "count": 143,
+            "value_token": "value_02ba9d6511ebe67b"
+          },
+          {
+            "count": 126,
+            "value_token": "value_edf4e55ad5547fb4"
+          },
+          {
+            "count": 119,
+            "value_token": "value_3a2ca5e9f971dd69"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 1.1964636542239686,
+          "mean": 0.05441052445887916,
+          "median": 0.009823182711198428,
+          "minimum": -1.1296660117878192,
+          "q1": -0.0019646365422396855,
+          "q3": 0.03045186640471513,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.20797229483285953
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_c19455e6f33bee9a",
+        "column_index": 22,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 202,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 129,
+            "value_token": "value_f26ce360281a2212"
+          },
+          {
+            "count": 126,
+            "value_token": "value_d00d89f9f4c05819"
+          },
+          {
+            "count": 118,
+            "value_token": "value_4194d69f8b19bbcf"
+          },
+          {
+            "count": 113,
+            "value_token": "value_95f6e1c1bee6fa63"
+          },
+          {
+            "count": 108,
+            "value_token": "value_bf9fee2d211f84c4"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 4.783889980353635,
+          "mean": 1.0072036673215463,
+          "median": 1.0039292730844793,
+          "minimum": -0.7721021611001965,
+          "q1": 0.9921414538310412,
+          "q3": 1.0206286836935166,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.16960690023207914
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_982b2a2ab741bb95",
+        "column_index": 23,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1183,
+        "inferred_kind": "numeric",
+        "missing_count": 0,
+        "missing_fraction": 0.0,
+        "most_frequent_value_tokens": [
+          {
+            "count": 9,
+            "value_token": "value_231d9f0854a26cca"
+          },
+          {
+            "count": 7,
+            "value_token": "value_2d329170bb0f0989"
+          },
+          {
+            "count": 7,
+            "value_token": "value_f7aeea342ceaedf0"
+          },
+          {
+            "count": 6,
+            "value_token": "value_05e7c6d12e1796d4"
+          },
+          {
+            "count": 6,
+            "value_token": "value_0dadda158eb696e7"
+          }
+        ],
+        "non_missing_count": 1626,
+        "numeric_aggregates": {
+          "count": 1626,
+          "maximum": 5.40107874377129,
+          "mean": 1.187883451286521,
+          "median": 1.0278170643181523,
+          "minimum": 0.3553399840819065,
+          "q1": 1.0141018839431146,
+          "q3": 1.2864256721816965,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.33818150647180234
+        },
+        "numeric_parse_count": 1626,
+        "text_parse_count": 0
+      },
+      {
+        "column_id": "column_111547e247f3f278",
+        "column_index": 24,
+        "distinct_count_is_lower_bound": false,
+        "distinct_value_count_or_lower_bound": 1304,
+        "inferred_kind": "numeric",
+        "missing_count": 1,
+        "missing_fraction": 0.0006150061500615006,
+        "most_frequent_value_tokens": [
+          {
+            "count": 7,
+            "value_token": "value_1956f37df1a96bbb"
+          },
+          {
+            "count": 7,
+            "value_token": "value_3947715603ee91f9"
+          },
+          {
+            "count": 6,
+            "value_token": "value_0bebf1f1321c9a37"
+          },
+          {
+            "count": 6,
+            "value_token": "value_889ac90d335a7112"
+          },
+          {
+            "count": 6,
+            "value_token": "value_ca7ac651cbcd90a0"
+          }
+        ],
+        "non_missing_count": 1625,
+        "numeric_aggregates": {
+          "count": 1625,
+          "maximum": 6.3343768111838425,
+          "mean": 0.11987549629803561,
+          "median": 0.0346646804066241,
+          "minimum": 0.0,
+          "q1": 0.021416481070067734,
+          "q3": 0.16533607224516542,
+          "quantile_sample_count": 512,
+          "quantiles_from_bounded_sample": true,
+          "sample_standard_deviation": 0.26734331879330775
+        },
+        "numeric_parse_count": 1625,
+        "text_parse_count": 0
+      }
+    ],
+    "duplicate_row_count_in_scanned_rows": 0,
+    "duplicate_tracking_truncated": false,
+    "identifier_redaction": "tokenized",
+    "limitations": [
+      "Dtypes are inferred from scanned text and are not a data dictionary.",
+      "Quantiles use a deterministic bounded sample when numeric counts exceed the sample limit.",
+      "Duplicate counts use exact hashes only until the documented tracking cap."
+    ],
+    "missing_code_policy": {
+      "additional_token_count": 0,
+      "empty_or_whitespace_is_missing": true,
+      "tokens_are_not_emitted": true
+    },
+    "profile_type": "tabular_schema_and_aggregate_profile",
+    "raw_values_emitted": false,
+    "row_limit_reached": false,
+    "rows_scanned": 1626
+  },
+  "capability": {
+    "dependency": "Python standard library",
+    "depth": "bounded schema, aggregate profile, missingness, and sensitivity audit",
+    "format": "CSV",
+    "reference": "references/general_scientific_formats.md",
+    "suffix": ".csv",
+    "tier": "automated_core"
+  },
+  "schema_version": "1.1",
+  "security": {
+    "embedded_instructions_followed": false,
+    "file_text_is_untrusted_data": true,
+    "local_only": true,
+    "raw_values_and_full_paths_emitted": false
+  }
+}

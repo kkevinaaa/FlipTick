@@ -8,7 +8,8 @@ constexpr uint8_t kSdaPin = 4;
 constexpr uint8_t kSclPin = 5;
 constexpr uint8_t kAccelerometerAddress = 0x18;
 constexpr uint8_t kAccelerometerIntPin = 1;
-constexpr uint32_t kI2cHz = 100000;
+// Shared SC7A20H + OLED: 2026-12-04 lab_bus comparison, see experiment log.
+constexpr uint32_t kI2cHz = 400000;
 constexpr uint8_t kBuzzerPin = 6;
 constexpr uint8_t kBuzzerChannel = 0;
 constexpr uint8_t kBuzzerResolution = 8;
@@ -18,7 +19,7 @@ constexpr uint32_t kBuzzerHz = 2000;
 constexpr uint8_t kOledAddress = 0x3C;
 constexpr uint16_t kOledWidth = 128;
 constexpr uint16_t kOledHeight = 64;
-// Display-only 400kHz validated in the experiment; shared motion polling pending.
+// Display-only benchmark also validated at 400kHz.
 constexpr uint32_t kOledOnlyI2cHz = 400000;
 constexpr uint8_t kOledContrast = 64; // Same as the display benchmark.
 }

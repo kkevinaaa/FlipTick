@@ -19,9 +19,11 @@ struct RuntimeConfig {
     uint32_t screenOffMs = 60000;
     uint32_t maxPauseMs = 300000;
     uint32_t alarmMs = 5000;
-    uint32_t completionMs = 10000;
+    uint32_t completionMs = 5000;
     uint32_t settingsTimeoutMs = 60000;
     uint32_t shakeCooldownMs = 1000;
+    uint32_t doubleTapMinMs = 180;
+    uint32_t doubleTapMaxMs = 600;
     bool alarmEnabled = true;
 };
 
@@ -33,7 +35,9 @@ struct InputFrame {
     DisplayRotation rotation = DisplayRotation::Unchanged;
     FaceId stableFace = FaceId::Unknown; // Does not erase the last stable face.
     bool activity = false;
-    bool poseUnstable = false; // Inhibit Ready confirmation while moving/stale.
+    bool tap = false; // One recognized pulse, never a sustained activity level.
+    bool poseUnstable = false; // Delay Ready confirmation until the face is stable.
+    bool inputUnavailable = false; // Restart Ready after loss of fresh input.
     bool shake = false;
     bool settled = false;
     bool settingsActivity = false;
@@ -67,6 +71,12 @@ public:
     Snapshot snapshot(TimeMs now) const;
     // New durations apply only to future starts. Caller validates values.
     void configure(const RuntimeConfig& config) { config_ = config; }
+    uint32_t screenOffMs() const { return config_.screenOffMs; }
+    uint32_t completionMs() const { return config_.completionMs; }
+    void setScreenOffMs(uint32_t milliseconds, TimeMs now) {
+        config_.screenOffMs = milliseconds;
+        touch(now);
+    }
 
 private:
     bool advanceDeadlines(TimeMs now);
@@ -76,6 +86,8 @@ private:
     void returnToClock(TimeMs now, Change change);
     void touch(TimeMs now);
     void announce(Change change);
+    void clearRepeat();
+    bool acceptRepeatTap(TimeMs now, const InputFrame& input);
     uint32_t remaining(TimeMs now) const;
     static bool isTimerFace(FaceId face);
 
@@ -86,6 +98,10 @@ private:
     FaceId stableFace_ = FaceId::Unknown;
     FaceId handledFace_ = FaceId::Unknown;
     FaceId activeFace_ = FaceId::Unknown;
+    FaceId completedFace_ = FaceId::Unknown;
+    uint32_t completedDurationMs_ = 0;
+    TimeMs firstTapAt_ = 0;
+    bool waitingSecondTap_ = false;
     bool displayOn_ = true;
     bool shakeArmed_ = false;
     bool hasAcceptedShake_ = false;

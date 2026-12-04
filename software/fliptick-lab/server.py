@@ -36,6 +36,7 @@ class Bridge:
         self.error = ''
         self.generation = 0
         self.last_transition = None
+        self.motion = self.motion_rx = None
 
     def event(self, kind, text):
         with self.lock:
@@ -74,6 +75,7 @@ class Bridge:
                 self.port = port
                 self.error = ''
                 self.state = self.frame = self.last_rx = self.last_transition = None
+                self.motion = self.motion_rx = None
                 self.acks.clear()
                 self.rows.clear()
                 self.generation += 1
@@ -109,6 +111,13 @@ class Bridge:
                         if len(self.acks) > 64:
                             self.acks.pop(next(iter(self.acks)))
                         self.condition.notify_all()
+                    elif value.get('type') == 'motion':
+                        if self.motion and (value.get('mode') != self.motion.get('mode') or value.get('ms',0)<self.motion.get('ms',0)):
+                            self.rows.clear()
+                        self.motion=value
+                        self.motion_rx=time.monotonic()
+                        self.row_id+=1
+                        self.rows.append(dict(value,id=self.row_id))
                     elif value.get('type') == 'state':
                         if self.state and (value.get('mode') != self.state.get('mode') or value.get('ms',0) < self.state.get('ms',0)):
                             self.rows.clear()
@@ -124,8 +133,9 @@ class Bridge:
                                 pass
                         self.state = value
                         self.last_rx = time.monotonic()
-                        self.row_id += 1
-                        self.rows.append(dict(id=self.row_id, ms=value.get('ms',0), g=value.get('g',[0,0,0]), raw=value.get('raw',[0,0,0]), mode=value.get('mode')))
+                        if self.motion is None:
+                            self.row_id += 1
+                            self.rows.append(dict(id=self.row_id, ms=value.get('ms',0), g=value.get('g',[0,0,0]), raw=value.get('raw',[0,0,0]), mode=value.get('mode')))
                         transition = (value.get('mode'), value.get('state'), value.get('revision'))
                         if transition != self.last_transition:
                             self.event('state', f"{value.get('mode')} · {value.get('state')}")
@@ -163,7 +173,7 @@ class Bridge:
             if not ack.get('ok'):
                 errors = {'hold_still':'请放稳至少半秒后重试','place_on_side':'先绑定朝上，再将设备侧放',
                           'simulation_only':'此操作仅用于模拟模式','real_only':'请切换到实物模式',
-                          'storage_failed':'绑定保存失败'}
+                          'storage_failed':'参数保存失败'}
                 raise ValueError(errors.get(ack.get('error'), str(ack.get('error'))))
             return ack
 
@@ -175,6 +185,12 @@ class Bridge:
             raise ValueError('操作数据过长')
         with self.operation:
             return self._send(body)
+
+    def motion_snapshot(self):
+        with self.lock:
+            age=None if self.motion_rx is None else time.monotonic()-self.motion_rx
+            return dict(connected=self.connected,generation=self.generation,age=age,
+                        stale=age is None or age>.3,motion=self.motion)
 
     def snapshot(self, after=0):
         with self.lock:
@@ -212,6 +228,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200,dict(app=PROTOCOL))
         if url.path == '/api/ports':
             return self.send(200,dict(ports=[p.device for p in list_ports.comports()]))
+        if url.path == '/api/motion':
+            return self.send(200,bridge.motion_snapshot())
         if url.path == '/api/state':
             try:
                 after = max(0,int(parse_qs(url.query).get('after',['0'])[0]))

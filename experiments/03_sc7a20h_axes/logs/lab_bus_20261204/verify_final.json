@@ -1,0 +1,46 @@
+[
+  {
+    "rotation": 1,
+    "ready_ms": 19884,
+    "countdown_ms": 25298,
+    "duration_ms": 30000
+  },
+  {
+    "rotation": 3,
+    "ready_ms": 27698,
+    "countdown_ms": 32512,
+    "duration_ms": 15000
+  },
+  {
+    "rotation": 2,
+    "ready_ms": 34927,
+    "countdown_ms": 39727,
+    "duration_ms": 20000
+  },
+  {
+    "rotation": 0,
+    "ready_ms": 42142,
+    "countdown_ms": 46942,
+    "duration_ms": 10000
+  },
+  {
+    "completion_ms": 4800,
+    "clock_lit": true
+  },
+  {
+    "final": {
+      "mode": "real",
+      "oled_hz": 15,
+      "mirror_hz": 2,
+      "bus_hz": 400000,
+      "sample_hz": 49,
+      "i2c_errors": 0,
+      "bound_up": 3,
+      "bound_reading": -1,
+      "screen_off_seconds": 10,
+      "tap_threshold_mg": 370,
+      "activity_sensitivity": 100,
+      "parameters_saved": true
+    }
+  }
+]

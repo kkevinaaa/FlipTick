@@ -3,6 +3,9 @@
 #ifndef FLIPTICK_LAB
 #define FLIPTICK_LAB 0
 #endif
+#ifndef FLIPTICK_BUS_BENCH
+#define FLIPTICK_BUS_BENCH 0
+#endif
 
 #ifndef FLIPTICK_OLED
 #define FLIPTICK_OLED 0

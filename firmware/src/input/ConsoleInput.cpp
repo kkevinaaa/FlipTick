@@ -17,7 +17,7 @@ InputFrame ConsoleInput::poll() {
             case 'n': clockClear_ = true; input.activity = true; break;
             case 'u': input.stableFace = FaceId::ScreenUp; break;
             case 'd': input.stableFace = FaceId::ScreenDown; break;
-            case 'w': input.activity = true; break;
+            case 'w': input.activity = input.tap = true; break;
             case 's': input.shake = true; break;
             case 'z': input.settled = true; break;
             case 'a': input.settingsActivity = true; break;

@@ -15,6 +15,7 @@ void Lifecycle::begin(TimeMs now) {
     rotation_ = DisplayRotation::Landscape;
     readyStarted_ = now;
     stableFace_ = handledFace_ = activeFace_ = FaceId::Unknown;
+    clearRepeat();
     displayOn_ = true;
     shakeArmed_ = hasAcceptedShake_ = false;
     durationMs_ = frozenRemainingMs_ = 0;
@@ -46,6 +47,7 @@ uint32_t Lifecycle::remaining(TimeMs now) const {
 }
 
 void Lifecycle::selectDuration(FaceId face, TimeMs now) {
+    clearRepeat();
     state_ = AppState::Ready;
     activeFace_ = face;
     durationMs_ = frozenRemainingMs_ = config_.faceDurationMs[static_cast<uint8_t>(face) - 1];
@@ -55,7 +57,8 @@ void Lifecycle::selectDuration(FaceId face, TimeMs now) {
 }
 
 void Lifecycle::start(FaceId face, TimeMs now, Change change) {
-    const uint32_t duration = config_.faceDurationMs[static_cast<uint8_t>(face) - 1];
+    // Ready owns the selected duration, including a completed round's duration.
+    const uint32_t duration = durationMs_;
     if (duration == 0) return;
     activeFace_ = face;
     durationMs_ = frozenRemainingMs_ = duration;
@@ -66,6 +69,7 @@ void Lifecycle::start(FaceId face, TimeMs now, Change change) {
 }
 
 void Lifecycle::returnToClock(TimeMs now, Change change) {
+    if (change != Change::AlarmFinished) clearRepeat();
     state_ = AppState::Clock;
     activeFace_ = FaceId::Unknown;
     durationMs_ = frozenRemainingMs_ = 0;
@@ -79,6 +83,9 @@ bool Lifecycle::advanceDeadlines(TimeMs now) {
     bool changed = false;
     if (state_ == AppState::Countdown && now >= countdownDeadline_) {
         state_ = AppState::Alarm;
+        completedFace_ = activeFace_;
+        completedDurationMs_ = durationMs_;
+        waitingSecondTap_ = false;
         // Preserve the deadline even if the loop was delayed or asleep.
         alarmStarted_ = countdownDeadline_;
         frozenRemainingMs_ = 0;
@@ -130,6 +137,41 @@ void Lifecycle::acceptFace(FaceId face, TimeMs now) {
     // Interim policy: ScreenDown cancels Ready, but preserves active sessions.
 }
 
+void Lifecycle::clearRepeat() {
+    completedFace_ = FaceId::Unknown;
+    completedDurationMs_ = 0;
+    waitingSecondTap_ = false;
+}
+
+bool Lifecycle::acceptRepeatTap(TimeMs now, const InputFrame& input) {
+    if (completedFace_ == FaceId::Unknown) return false;
+    if (stableFace_ != completedFace_ || input.shake || state_ == AppState::Settings) {
+        clearRepeat();
+        return false;
+    }
+    if (input.inputUnavailable) {
+        waitingSecondTap_ = false;
+        return false;
+    }
+    if (state_ != AppState::Alarm && state_ != AppState::Clock) return false;
+    if (waitingSecondTap_ && now - firstTapAt_ > config_.doubleTapMaxMs)
+        waitingSecondTap_ = false;
+    if (!input.tap) return false;
+    if (!waitingSecondTap_) {
+        firstTapAt_ = now;
+        waitingSecondTap_ = true;
+        return false;
+    }
+    // Ignore rebound edges without moving the first tap's timestamp.
+    if (now - firstTapAt_ < config_.doubleTapMinMs) return false;
+    const FaceId face = completedFace_;
+    const uint32_t duration = completedDurationMs_;
+    selectDuration(face, now);
+    durationMs_ = frozenRemainingMs_ = duration;
+    handledFace_ = stableFace_;
+    return true;
+}
+
 void Lifecycle::step(TimeMs now, const InputFrame& input) {
     const bool offAtEntry = !displayOn_;
     if (input.rotation <= DisplayRotation::PortraitReverse && input.rotation != rotation_) {
@@ -137,6 +179,7 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         touch(now);
     }
     // Due business deadlines win over gestures in the same frame.
+    const bool countdownExpired = state_ == AppState::Countdown && now >= countdownDeadline_;
     bool deadlineChanged = advanceDeadlines(now);
     if (state_ == AppState::Settings) {
         // Connection keeps the session alive, but does not keep OLED on.
@@ -146,7 +189,10 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
             deadlineChanged = true;
         }
     }
-    if (displayOn_ && now - lastActivity_ >= config_.screenOffMs) {
+    // Keep FINISH visible; returnToClock() starts a fresh idle timeout.
+    const bool showingCompletion = state_ == AppState::Alarm &&
+        now - alarmStarted_ < config_.completionMs;
+    if (displayOn_ && !showingCompletion && now - lastActivity_ >= config_.screenOffMs) {
         displayOn_ = false;
         shakeArmed_ = false;
     }
@@ -154,7 +200,7 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
     if (input.stableFace != FaceId::Unknown && input.stableFace <= FaceId::ScreenDown) {
         stableFace_ = input.stableFace;
     }
-    if (input.activity || input.shake) touch(now);
+    if (input.activity || input.tap || input.shake) touch(now);
     const bool canShake = !wasOff && shakeArmed_ &&
         (!hasAcceptedShake_ || now - lastShake_ >= config_.shakeCooldownMs);
     bool consumedShake = false;
@@ -163,6 +209,7 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
             returnToClock(now, Change::Cancel);
             consumedShake = true;
         } else if (state_ == AppState::Clock) {
+            clearRepeat();
             state_ = AppState::Settings;
             lastSettingsActivity_ = now;
             handledFace_ = stableFace_;
@@ -176,6 +223,9 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         }
     }
     if (input.shake) shakeArmed_ = false;
+    // Do not borrow an event from Countdown at the completion boundary. The
+    // Alarm -> Clock boundary can carry the second tap of an existing pair.
+    const bool repeated = acceptRepeatTap(now, countdownExpired ? InputFrame{} : input);
     if (state_ == AppState::Settings) {
         if (input.settingsActivity) {
             lastSettingsActivity_ = now;
@@ -183,20 +233,23 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         }
         if (input.closeSettings) returnToClock(now, Change::CloseSettings);
         handledFace_ = stableFace_;
-    } else if (state_ == AppState::Alarm || deadlineChanged || consumedShake) {
+    } else if (state_ == AppState::Alarm || deadlineChanged || consumedShake || repeated) {
         handledFace_ = stableFace_;
     } else {
         acceptFace(stableFace_, now);
     }
-    if (state_ == AppState::Ready && (input.poseUnstable || input.activity)) readyStarted_ = now;
+    // Activity only wakes the display. A brief knock must not restart selection.
+    // Unstable pose postpones confirmation; lost input requires a fresh wait.
+    if (state_ == AppState::Ready && input.inputUnavailable) readyStarted_ = now;
     // Process a new face/cancel before confirming, including at the 5s boundary.
-    if (state_ == AppState::Ready && now - readyStarted_ >= config_.startConfirmMs) {
-        const TimeMs confirmedAt = readyStarted_ + config_.startConfirmMs;
-        start(activeFace_, confirmedAt, Change::Start);
+    if (state_ == AppState::Ready && !input.poseUnstable && !input.inputUnavailable &&
+        now - readyStarted_ >= config_.startConfirmMs) {
+        // If stability delayed confirmation, begin the FULL duration now.
+        start(activeFace_, now, Change::Start);
         touch(now);
         advanceDeadlines(now);
     }
-    if (input.settled && !input.activity && !input.shake && displayOn_) shakeArmed_ = true;
+    if (input.settled && !input.activity && !input.tap && !input.shake && displayOn_) shakeArmed_ = true;
 }
 
 Snapshot Lifecycle::snapshot(TimeMs now) const {

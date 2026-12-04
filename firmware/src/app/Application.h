@@ -21,6 +21,14 @@ public:
     LoadResult settingsLoadResult() const { return loadResult_; }
     Snapshot snapshot(TimeMs now) const { return lifecycle_.snapshot(now); }
     void resetSession(TimeMs now) { lifecycle_.begin(now); }
+    // Lab display override: applies immediately, without changing persisted settings.
+    bool setScreenOffSeconds(uint32_t seconds, TimeMs now) {
+        if (seconds < 5 || seconds > 60) return false;
+        lifecycle_.setScreenOffMs(seconds * 1000, now);
+        return true;
+    }
+    uint32_t screenOffSeconds() const { return lifecycle_.screenOffMs() / 1000; }
+    uint32_t completionSeconds() const { return lifecycle_.completionMs() / 1000; }
 private:
     Settings settings_;
     SettingsStore store_;

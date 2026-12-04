@@ -1,0 +1,24 @@
+{
+  "capability": {
+    "dependency": "Python standard library",
+    "depth": "bounded schema, aggregate profile, missingness, and sensitivity audit",
+    "format": "CSV",
+    "reference": "references/general_scientific_formats.md",
+    "suffix": ".csv",
+    "tier": "automated_core"
+  },
+  "file": {
+    "basename": "filename_683b80c8e549e2bf",
+    "file_id": "file_0fab46eea3a02da6",
+    "full_path_emitted": false,
+    "regular_file": true,
+    "size_bytes": 398095,
+    "symlink": false
+  },
+  "inspection": {
+    "content_values_read": false,
+    "format_signature_checked": false,
+    "reference_only": false
+  },
+  "schema_version": "1.1"
+}

@@ -9,7 +9,7 @@ struct Settings {
     uint32_t screenOffSeconds = 60;
     uint32_t maxPauseSeconds = 300;
     uint16_t alarmSeconds = 5;
-    uint16_t completionSeconds = 10;
+    uint16_t completionSeconds = 5;
     bool alarmEnabled = true;
 };
 

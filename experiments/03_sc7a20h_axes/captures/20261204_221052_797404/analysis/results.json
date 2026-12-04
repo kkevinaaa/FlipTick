@@ -1,0 +1,296 @@
+[
+  {
+    "group": "table_shake",
+    "round": 1,
+    "samples": 1626,
+    "hz": 196.61695423761563,
+    "max_gap_ms": 9.537,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 5.4782423199431065,
+    "cal_deviation_max": 4.40107874377129,
+    "cal_deviation_median": 0.02779817740863133,
+    "cal_deviation_p95": 0.9526789392370678,
+    "middle_p95": 1.1037985706518962,
+    "crossings": 32,
+    "median_crossing_interval_ms": 131.6678057100816,
+    "clip2g_pct": 0.984009840098401,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 10,
+        "events_max": 10
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 5,
+        "events_max": 5
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 5,
+        "events_max": 5
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 74,
+        "runs": 80,
+        "events_min": 0,
+        "events_max": 2
+      }
+    },
+    "sha256": "0c3543f34cd989b3ec6e4c5f9dca162e4557bfbf3541ec65183415b97f16cf39",
+    "main_frequency_hz": 3.1500000000000004,
+    "centered_vector_rms_g": 0.9693267348705765,
+    "middle_duration_s": 4.263892
+  },
+  {
+    "group": "table_shake",
+    "round": 2,
+    "samples": 1360,
+    "hz": 196.6252509359232,
+    "max_gap_ms": 9.428,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 3.216608909391467,
+    "cal_deviation_max": 2.0917932751232042,
+    "cal_deviation_median": 0.03816775157329322,
+    "cal_deviation_p95": 0.9296227530087007,
+    "middle_p95": 1.0256914972804374,
+    "crossings": 46,
+    "median_crossing_interval_ms": 127.42665786696044,
+    "clip2g_pct": 0.8088235294117647,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 15,
+        "events_max": 15
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 1,
+        "events_max": 4
+      }
+    },
+    "sha256": "97f3145e693fe088a6c4bfbf8064905d8a48e968cdeac67e4b774a925c4a242c",
+    "main_frequency_hz": 3.0500000000000003,
+    "centered_vector_rms_g": 0.8823545987368447,
+    "middle_duration_s": 2.9074299999999997
+  },
+  {
+    "group": "table_shake",
+    "round": 3,
+    "samples": 1399,
+    "hz": 196.60467384719064,
+    "max_gap_ms": 9.503,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 4.413524925782998,
+    "cal_deviation_max": 3.3780083629494406,
+    "cal_deviation_median": 0.025787860964625597,
+    "cal_deviation_p95": 2.1754835108211608,
+    "middle_p95": 2.6463621756725457,
+    "crossings": 24,
+    "median_crossing_interval_ms": 102.10799999999972,
+    "clip2g_pct": 12.365975696926377,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 7,
+        "events_max": 8
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 4,
+        "events_max": 4
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 4,
+        "events_max": 4
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 57,
+        "runs": 80,
+        "events_min": 0,
+        "events_max": 2
+      }
+    },
+    "sha256": "25f449e211f3326d083fea38d3dea89ed6a494f65d8650621c45136f33271234",
+    "main_frequency_hz": 4.9,
+    "centered_vector_rms_g": 1.751462273681216,
+    "middle_duration_s": 3.1100840000000005
+  },
+  {
+    "group": "air_shake",
+    "round": 1,
+    "samples": 1753,
+    "hz": 196.6291567370065,
+    "max_gap_ms": 9.556,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 5.642704884025314,
+    "cal_deviation_max": 4.652100499667991,
+    "cal_deviation_median": 0.03428460248992993,
+    "cal_deviation_p95": 2.4358775951987344,
+    "middle_p95": 2.7045619753458814,
+    "crossings": 21,
+    "median_crossing_interval_ms": 106.16299999999954,
+    "clip2g_pct": 11.751283513976041,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 5,
+        "events_max": 5
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 5,
+        "events_max": 5
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 72,
+        "runs": 80,
+        "events_min": 0,
+        "events_max": 3
+      }
+    },
+    "sha256": "49e7569786c86c3116f04846bc620712fceacb3546776536d835be73fa817707",
+    "main_frequency_hz": 4.95,
+    "centered_vector_rms_g": 1.5958117584919023,
+    "middle_duration_s": 4.910585
+  },
+  {
+    "group": "air_shake",
+    "round": 2,
+    "samples": 1251,
+    "hz": 196.3620243385231,
+    "max_gap_ms": 10.655,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 3.030920266376668,
+    "cal_deviation_max": 1.883521240673247,
+    "cal_deviation_median": 0.07524041424535088,
+    "cal_deviation_p95": 1.379251394275124,
+    "middle_p95": 1.5094819531531214,
+    "crossings": 19,
+    "median_crossing_interval_ms": 139.69386872410016,
+    "clip2g_pct": 6.155075939248601,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 6,
+        "events_max": 6
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 2,
+        "events_max": 3
+      }
+    },
+    "sha256": "6cfea3a2488584ed7fded6fb36e2a31d04ac886e31e489949292a26bd4f8b346",
+    "main_frequency_hz": 4.55,
+    "centered_vector_rms_g": 1.2576744863852576,
+    "middle_duration_s": 2.3640829999999995
+  },
+  {
+    "group": "air_shake",
+    "round": 3,
+    "samples": 1242,
+    "hz": 196.50702041519511,
+    "max_gap_ms": 10.053,
+    "i2c_errors": 0,
+    "sequence_gaps": 0,
+    "count_matches_END": true,
+    "near8g": 0,
+    "raw_magnitude_max": 4.753073250252474,
+    "cal_deviation_max": 3.699558316875607,
+    "cal_deviation_median": 0.0726792393514446,
+    "cal_deviation_p95": 2.3621499082543167,
+    "middle_p95": 2.531161466703724,
+    "crossings": 29,
+    "median_crossing_interval_ms": 112.11700000000019,
+    "clip2g_pct": 15.217391304347826,
+    "replay": {
+      "native": {
+        "hit_runs": 4,
+        "runs": 4,
+        "events_min": 9,
+        "events_max": 9
+      },
+      "50Hz": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 8,
+        "events_max": 9
+      },
+      "50Hz_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 8,
+        "events_max": 9
+      },
+      "oled_gaps_clip2g": {
+        "hit_runs": 80,
+        "runs": 80,
+        "events_min": 3,
+        "events_max": 4
+      }
+    },
+    "sha256": "9805b3d23a16df6570890ee8dda76e71ee3bec6f6ef5b09033e0c96d3f3c0eb5",
+    "main_frequency_hz": 4.8,
+    "centered_vector_rms_g": 1.9118373409693747,
+    "middle_duration_s": 2.3127860000000005
+  }
+]
