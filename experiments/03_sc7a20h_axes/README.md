@@ -105,7 +105,7 @@ DRDY 检查状态寄存器全部为 0xFF，运动采集也含 overrun 标志；�
 
 ## 本地实时姿态面板
 
-双击 `start_viewer.cmd` 打开本机 [Motion Lab](http://127.0.0.1:8766)。左侧立方体、右侧未校准XYZ与INT1、可勾选/分轴曲线和CSV导出；接线、固件与限制见 [使用说明](viewer/README.md)。SC7的1/3ms轮询复测与网页实测见 [结果](logs/sc7_viewer_retest_20261201/README.md)。运行面板时烧录bus_diagnostic固件，INT1接GPIO1。
+双击 [start_viewer.cmd](../../software/sc7-motion-lab/start_viewer.cmd) 打开本机 [Motion Lab](http://127.0.0.1:8766)。左侧立方体、右侧未校准XYZ与INT1、可勾选/分轴曲线和CSV导出；接线、固件与限制见 [使用说明](../../software/sc7-motion-lab/README.md)。SC7的1/3ms轮询复测与网页实测见 [结果](logs/sc7_viewer_retest_20261201/README.md)。运行面板时烧录bus_diagnostic固件，INT1接GPIO1。
 
 ## SC7 INT1 浅睡唤醒
 

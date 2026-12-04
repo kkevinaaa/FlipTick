@@ -12,7 +12,7 @@ from serial.tools import list_ports
 from recording import Recordings
 
 ROOT=Path(__file__).resolve().parent
-recordings=Recordings(ROOT.parent / 'captures' / 'viewer')
+recordings=Recordings(ROOT / 'captures')
 
 class Bridge:
     def __init__(self):

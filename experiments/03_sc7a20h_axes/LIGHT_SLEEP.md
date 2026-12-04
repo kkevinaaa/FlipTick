@@ -2,7 +2,7 @@
 
 目标：在当前 ESP32-C3 SuperMini + SC7A20H 接线上，验证 GPIO1 运动唤醒、5 秒定时唤醒以及提前醒来后 8 秒期限不重启。只验证这一块板的重复行为，不估计总体检出率，不测功耗，也不代表外部 PCF8523 或深睡通过。
 
-接线沿用 [Motion Lab](viewer/README.md)：VCC/CSB→3V3，GND→GND，SDO/SDI→GPIO4，SCK/SCL→GPIO5，INT1→GPIO1，SDI/INT2 不接。保持 100kHz I²C、200Hz 正常模式、±8g、BDU，以及 AOI1 三轴高通 OR、0.256g 探索阈值、高电平有效、不锁存。GPIO1 使用高电平浅睡唤醒，不使用普通 ISR 代替唤醒原因。
+接线沿用 [Motion Lab](../../software/sc7-motion-lab/README.md)：VCC/CSB→3V3，GND→GND，SDO/SDI→GPIO4，SCK/SCL→GPIO5，INT1→GPIO1，SDI/INT2 不接。保持 100kHz I²C、200Hz 正常模式、±8g、BDU，以及 AOI1 三轴高通 OR、0.256g 探索阈值、高电平有效、不锁存。GPIO1 使用高电平浅睡唤醒，不使用普通 ISR 代替唤醒原因。
 
 ## 固件与记录
 
