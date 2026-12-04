@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "E",
+    "H",
+    "F",
+    "G",
+    "G",
+    "F",
+    "H",
+    "E"
+  ],
+  "port": "COM7",
+  "device": "mpu6050",
+  "sources": {
+    "src\\mpu6050_compare.cpp": "7a42ea8494613a559ce6e345da977f6bce790315cb9efb51b13151ace0a7387e",
+    "include\\mpu6050_config.h": "f5ba0cbaf1e522877f1a184ad807b9b483927eea92d0f0ef4041b6fde9f6259f",
+    "platformio.ini": "c12f22ff01c25f5578db71d7840b46d81187a372085f2104456f8d0ecbc143d4",
+    "tools\\run_bus_diagnostic.py": "89a44c3661a0e10708afa5d3e5a6589358f83c8fcd2438fb9f4983cba2669564"
+  }
+}

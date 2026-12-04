@@ -1,0 +1,61 @@
+Upload hash verification passed. COM7 / 44:b1:76:15:c3:38.
+Read 5 seconds; pose not specified by user; not a six-face test.
+t=12625 X=+0.184g Y=-0.849g Z=+0.101g |a|=0.874g raw=(3008,-13904,1648) status=0xFF
+t=12725 X=+0.178g Y=-0.819g Z=+0.087g |a|=0.843g raw=(2912,-13424,1424) status=0xFF
+t=12825 X=+0.174g Y=-0.842g Z=+0.082g |a|=0.863g raw=(2848,-13792,1344) status=0xFF
+t=12930 X=+0.180g Y=-0.842g Z=+0.107g |a|=0.867g raw=(2944,-13792,1760) status=0xFF
+t=13030 X=+0.176g Y=-0.846g Z=+0.088g |a|=0.868g raw=(2880,-13856,1440) status=0xFF
+FlipTick SC7A20H XYZ: ready=1 streaming=1 addr=0x18
+SDA GPIO4 -> module SDO/SDI; SCL GPIO5 -> SCK/SCL
+50Hz normal mode, +/-2g; display 10Hz in g. INT not tested.
+s=start output, x=pause output, ?=help; reset retries init.
+t=13130 X=+0.170g Y=-0.834g Z=+0.091g |a|=0.856g raw=(2784,-13664,1488) status=0xFF
+t=13235 X=+0.173g Y=-0.848g Z=+0.109g |a|=0.872g raw=(2832,-13888,1792) status=0xFF
+t=13335 X=+0.186g Y=-0.833g Z=+0.106g |a|=0.860g raw=(3040,-13648,1744) status=0xFF
+t=13435 X=+0.183g Y=-0.828g Z=+0.108g |a|=0.855g raw=(2992,-13568,1776) status=0xFF
+t=13540 X=+0.163g Y=-0.854g Z=+0.098g |a|=0.875g raw=(2672,-14000,1600) status=0xFF
+t=13640 X=+0.170g Y=-0.836g Z=+0.104g |a|=0.859g raw=(2784,-13696,1696) status=0xFF
+t=13740 X=+0.187g Y=-0.838g Z=+0.102g |a|=0.864g raw=(3056,-13728,1664) status=0xFF
+t=13845 X=+0.186g Y=-0.826g Z=+0.114g |a|=0.854g raw=(3040,-13536,1872) status=0xFF
+t=13945 X=+0.186g Y=-0.846g Z=+0.096g |a|=0.871g raw=(3040,-13856,1568) status=0xFF
+t=14046 X=+0.180g Y=-0.841g Z=+0.103g |a|=0.866g raw=(2944,-13776,1680) status=0xFF
+t=14151 X=+0.160g Y=-0.843g Z=+0.076g |a|=0.861g raw=(2624,-13808,1248) status=0xFF
+t=14251 X=+0.167g Y=-0.824g Z=+0.108g |a|=0.848g raw=(2736,-13504,1776) status=0xFF
+t=14351 X=+0.184g Y=-0.842g Z=+0.104g |a|=0.868g raw=(3008,-13792,1696) status=0xFF
+t=14456 X=+0.160g Y=-0.842g Z=+0.097g |a|=0.862g raw=(2624,-13792,1584) status=0xFF
+t=14556 X=+0.185g Y=-0.842g Z=+0.110g |a|=0.869g raw=(3024,-13792,1808) status=0xFF
+t=14656 X=+0.187g Y=-0.839g Z=+0.104g |a|=0.866g raw=(3056,-13744,1712) status=0xFF
+t=14761 X=+0.170g Y=-0.846g Z=+0.108g |a|=0.869g raw=(2784,-13856,1776) status=0xFF
+t=14861 X=+0.177g Y=-0.832g Z=+0.103g |a|=0.857g raw=(2896,-13632,1680) status=0xFF
+t=14961 X=+0.181g Y=-0.837g Z=+0.092g |a|=0.861g raw=(2960,-13712,1504) status=0xFF
+t=15066 X=+0.174g Y=-0.837g Z=+0.097g |a|=0.860g raw=(2848,-13712,1584) status=0xFF
+t=15166 X=+0.197g Y=-0.837g Z=+0.099g |a|=0.865g raw=(3232,-13712,1616) status=0xFF
+t=15266 X=+0.179g Y=-0.847g Z=+0.099g |a|=0.871g raw=(2928,-13872,1616) status=0xFF
+t=15371 X=+0.176g Y=-0.848g Z=+0.083g |a|=0.870g raw=(2880,-13888,1360) status=0xFF
+t=15471 X=+0.178g Y=-0.850g Z=+0.102g |a|=0.874g raw=(2912,-13920,1664) status=0xFF
+t=15576 X=+0.180g Y=-0.843g Z=+0.111g |a|=0.869g raw=(2944,-13808,1824) status=0xFF
+t=15676 X=+0.174g Y=-0.825g Z=+0.100g |a|=0.849g raw=(2848,-13520,1632) status=0xFF
+t=15776 X=+0.159g Y=-0.829g Z=+0.087g |a|=0.849g raw=(2608,-13584,1424) status=0xFF
+t=15881 X=+0.174g Y=-0.840g Z=+0.095g |a|=0.863g raw=(2848,-13760,1552) status=0xFF
+t=15981 X=+0.159g Y=-0.854g Z=+0.109g |a|=0.876g raw=(2608,-14000,1792) status=0xFF
+t=16082 X=+0.156g Y=-0.842g Z=+0.098g |a|=0.862g raw=(2560,-13792,1600) status=0xFF
+t=16182 X=+0.187g Y=-0.841g Z=+0.098g |a|=0.867g raw=(3056,-13776,1600) status=0xFF
+t=16287 X=+0.173g Y=-0.842g Z=+0.093g |a|=0.864g raw=(2832,-13792,1520) status=0xFF
+t=16387 X=+0.174g Y=-0.834g Z=+0.101g |a|=0.858g raw=(2848,-13664,1648) status=0xFF
+t=16487 X=+0.177g Y=-0.832g Z=+0.111g |a|=0.858g raw=(2896,-13632,1824) status=0xFF
+t=16592 X=+0.165g Y=-0.852g Z=+0.105g |a|=0.874g raw=(2704,-13952,1728) status=0xFF
+t=16692 X=+0.187g Y=-0.834g Z=+0.079g |a|=0.858g raw=(3056,-13664,1296) status=0xFF
+t=16797 X=+0.174g Y=-0.851g Z=+0.108g |a|=0.875g raw=(2848,-13936,1776) status=0xFF
+t=16897 X=+0.173g Y=-0.844g Z=+0.112g |a|=0.869g raw=(2832,-13824,1840) status=0xFF
+t=16997 X=+0.165g Y=-0.826g Z=+0.088g |a|=0.847g raw=(2704,-13536,1440) status=0xFF
+t=17102 X=+0.180g Y=-0.827g Z=+0.091g |a|=0.851g raw=(2944,-13552,1488) status=0xFF
+t=17202 X=+0.172g Y=-0.843g Z=+0.098g |a|=0.866g raw=(2816,-13808,1600) status=0xFF
+t=17302 X=+0.175g Y=-0.841g Z=+0.089g |a|=0.863g raw=(2864,-13776,1456) status=0xFF
+t=17407 X=+0.171g Y=-0.831g Z=+0.103g |a|=0.855g raw=(2800,-13616,1680) status=0xFF
+t=17507 X=+0.168g Y=-0.833g Z=+0.099g |a|=0.855g raw=(2752,-13648,1616) status=0xFF
+t=17607 X=+0.182g Y=-0.836g Z=+0.098g |a|=0.861g raw=(2976,-13696,1600) status=0xFF
+t=17712 X=+0.173g Y=-0.844g Z=+0.090g |a|=0.866g raw=(2832,-13824,1472) status=0xFF
+t=17812 X=+0.191g Y=-0.844g Z=+0.093g |a|=0.870g raw=(3136,-13824,1520) status=0xFF
+t=17912 X=+0.177g Y=-0.841g Z=+0.110g |a|=0.866g raw=(2896,-13776,1808) status=0xFF
+t=18013 X=+0.177g Y=-0.829g Z=+0.106g |a|=0.854g raw=(2896,-13584,1744) status=0xFF
+t=18118 X=+0.172g Y=-0.834g Z=+0.100g |a|=0.857g raw=(2816,-13664,1632) status=0xFF

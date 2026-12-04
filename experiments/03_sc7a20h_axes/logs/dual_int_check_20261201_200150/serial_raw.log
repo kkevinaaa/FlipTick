@@ -1,0 +1,7 @@
+#IDLE
+#META,{"schema":1,"ready":1,"odr_hz":200,"range_g":8,"counts_per_g":4096,"hpf_hz":1,"threshold_g":0.256,"aoi_cfg":42,"duration":0,"int1_gpio":1,"int2_gpio":10,"routing":"AOI1_to_both","latched":false,"active_high":true}
+#STATUS,1,0,0,0
+#REG,34,16,16
+[ 43371][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+#REG_FAIL,37,read
+#ERROR,route_test_config

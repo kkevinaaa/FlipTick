@@ -1,0 +1,32 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403868ee
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5810,len:0x438
+load:0x403cc710,len:0x90c
+load:0x403ce710,len:0x2624
+entry 0x403cc710
+E (95) esp_core_dump_flash: Core dump data check failed:
+Calculated checksum='0a62cfa9'
+Image checksum='ba1865cb'
+#BUS,1,1
+#IDENTITY,17,40
+#REG,32,7,7
+#REG,31,0,0
+#REG,34,0,0
+#REG,37,0,0
+#REG,35,160,160
+#REG,36,0,0
+#REG,46,0,0
+#REG,52,0,0
+#REG,56,0,0
+#REG,33,33,33
+#REG,48,42,42
+#REG,50,4,4
+#REG,51,0,0
+#REG,34,64,64
+#REG,37,64,64
+#REG,32,103,103
+#META,{"schema":1,"ready":1,"odr_hz":200,"range_g":8,"counts_per_g":4096,"hpf_hz":1,"threshold_g":0.256,"aoi_cfg":42,"duration":0,"int1_gpio":1,"int2_gpio":10,"routing":"AOI1_to_both","latched":false,"active_high":true}

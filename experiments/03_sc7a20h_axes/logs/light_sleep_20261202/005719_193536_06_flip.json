@@ -1,0 +1,93 @@
+{
+  "label": "06_flip",
+  "command": "b",
+  "complete": true,
+  "replay": [
+    "BEGIN,12,b",
+    "BEFORE,1,-672,544,4560",
+    "ARM,12,b,5000",
+    "WAKE,12,1,0,7,986489,986499,0,1",
+    "AFTER,1,848,848,5248",
+    "SOURCE,1,86",
+    "FRESH,1,-832,656,4416",
+    "END,12,0"
+  ],
+  "events": [
+    {
+      "host_s": 0.031,
+      "line": "BEGIN,12,b"
+    },
+    {
+      "host_s": 0.234,
+      "line": "BEFORE,1,-672,544,4560"
+    },
+    {
+      "host_s": 0.234,
+      "line": "ARM,12,b,5000"
+    },
+    {
+      "host_s": 0.531,
+      "serial_error": "ClearCommError failed (PermissionError(13, '设备不识别此命令。', None, 22))"
+    },
+    {
+      "host_s": 0.828,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.14,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.437,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.734,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 2.031,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 12.14,
+      "line": "REPORT_BEGIN"
+    },
+    {
+      "host_s": 12.14,
+      "line": "BEGIN,12,b"
+    },
+    {
+      "host_s": 12.14,
+      "line": "BEFORE,1,-672,544,4560"
+    },
+    {
+      "host_s": 12.14,
+      "line": "ARM,12,b,5000"
+    },
+    {
+      "host_s": 12.14,
+      "line": "WAKE,12,1,0,7,986489,986499,0,1"
+    },
+    {
+      "host_s": 12.14,
+      "line": "AFTER,1,848,848,5248"
+    },
+    {
+      "host_s": 12.14,
+      "line": "SOURCE,1,86"
+    },
+    {
+      "host_s": 12.14,
+      "line": "FRESH,1,-832,656,4416"
+    },
+    {
+      "host_s": 12.14,
+      "line": "END,12,0"
+    },
+    {
+      "host_s": 12.14,
+      "line": "REPORT_END"
+    }
+  ]
+}

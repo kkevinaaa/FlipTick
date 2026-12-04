@@ -1,0 +1,290 @@
+[
+  {
+    "file": "004029_694505_timer_1.json",
+    "label": "timer_1",
+    "action": "timer_1",
+    "outcome": "INCOMPLETE",
+    "wakes": [],
+    "i2c_errors": null,
+    "operator_note": null
+  },
+  {
+    "file": "004214_928454_timer_reconnect_1.json",
+    "label": "timer_reconnect_1",
+    "action": "timer_reconnect_1",
+    "outcome": "INCOMPLETE",
+    "wakes": [],
+    "i2c_errors": null,
+    "operator_note": null
+  },
+  {
+    "file": "005230_571291_timer_detach_1.json",
+    "label": "timer_detach_1",
+    "action": "timer_detach_1",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 1,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000064,
+        "elapsed_us": 5000075,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005251_212205_timer_repeat_1.json",
+    "label": "timer_repeat_1",
+    "action": "timer_repeat_1",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 2,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000113,
+        "elapsed_us": 5000120,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005303_804264_timer_repeat_2.json",
+    "label": "timer_repeat_2",
+    "action": "timer_repeat_2",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 3,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000108,
+        "elapsed_us": 5000115,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005316_542242_stationary_1.json",
+    "label": "stationary_1",
+    "action": "stationary_1",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 4,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000106,
+        "elapsed_us": 5000117,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005329_114261_stationary_2.json",
+    "label": "stationary_2",
+    "action": "stationary_2",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 5,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000108,
+        "elapsed_us": 5000114,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005341_688566_stationary_3.json",
+    "label": "stationary_3",
+    "action": "stationary_3",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 6,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000110,
+        "elapsed_us": 5000120,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": null
+  },
+  {
+    "file": "005405_488471_01_tap.json",
+    "label": "01_tap",
+    "action": "01_tap",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 7,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 2382355,
+        "elapsed_us": 2382360,
+        "pin_before": 0,
+        "pin_after": 1
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005609_964639_02_flip.json",
+    "label": "02_flip",
+    "action": "02_tilt",
+    "outcome": "REVIEW",
+    "wakes": [
+      {
+        "trial": 8,
+        "index": 1,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5000108,
+        "elapsed_us": 5000119,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005627_200523_03_tap.json",
+    "label": "03_tap",
+    "action": "03_tap",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 9,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 3764413,
+        "elapsed_us": 3764419,
+        "pin_before": 0,
+        "pin_after": 1
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005644_332172_04_flip.json",
+    "label": "04_flip",
+    "action": "04_tilt",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 10,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 3730163,
+        "elapsed_us": 3730171,
+        "pin_before": 0,
+        "pin_after": 1
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005702_721496_05_tap.json",
+    "label": "05_tap",
+    "action": "05_tap",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 11,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 2820295,
+        "elapsed_us": 2820302,
+        "pin_before": 0,
+        "pin_after": 1
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005719_193536_06_flip.json",
+    "label": "06_flip",
+    "action": "06_tilt",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 12,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 986489,
+        "elapsed_us": 986499,
+        "pin_before": 0,
+        "pin_after": 1
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  },
+  {
+    "file": "005739_097148_07_deadline_tap.json",
+    "label": "07_deadline_tap",
+    "action": "07_deadline_tap",
+    "outcome": "PASS",
+    "wakes": [
+      {
+        "trial": 13,
+        "index": 1,
+        "result": 0,
+        "cause": 7,
+        "sleep_us": 2144022,
+        "elapsed_us": 2144028,
+        "pin_before": 0,
+        "pin_after": 1
+      },
+      {
+        "trial": 13,
+        "index": 2,
+        "result": 0,
+        "cause": 4,
+        "sleep_us": 5354639,
+        "elapsed_us": 8000098,
+        "pin_before": 0,
+        "pin_after": 0
+      }
+    ],
+    "i2c_errors": 0,
+    "operator_note": "用户确认已完成动作"
+  }
+]

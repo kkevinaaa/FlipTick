@@ -1,0 +1,9 @@
+{
+  "firmware_sha256": "f7fb7ae37d576700add72d13b0099892296e428eeef1007b18490d0bbd9a84da",
+  "board": "ESP32-C3",
+  "port": "COM7",
+  "mac": "44:b1:76:15:c3:38",
+  "framework": "Arduino-ESP32 2.0.17",
+  "RAM_bytes": 16940,
+  "Flash_bytes": 263362
+}

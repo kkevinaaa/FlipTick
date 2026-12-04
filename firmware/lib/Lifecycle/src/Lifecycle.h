@@ -1,49 +1,94 @@
 #pragma once
-
 #include <stdint.h>
 
-enum class AppState : uint8_t {
-	Clock,
-	Countdown,
+namespace fliptick {
+
+// One monotonic clock; calendar corrections must never affect these timestamps.
+using TimeMs = uint64_t;
+enum class AppState : uint8_t { Clock, Countdown, Paused, Alarm, Settings };
+enum class FaceId : uint8_t { Unknown, Face1, Face2, Face3, Face4, ScreenUp, ScreenDown };
+enum class Change : uint8_t {
+    Boot, Start, SwitchFace, Pause, Resume, Cancel, Complete,
+    PauseExpired, AlarmFinished, OpenSettings, CloseSettings
 };
 
-enum class FaceId : uint8_t {
-	None = 0,
-	Face1 = 1,
-	Face2 = 2,
-	Face3 = 3,
-	Face4 = 4,
+struct RuntimeConfig {
+    uint32_t faceDurationMs[4] = {300000, 600000, 1500000, 3600000};
+    uint32_t screenOffMs = 60000;
+    uint32_t maxPauseMs = 300000;
+    uint32_t alarmMs = 5000;
+    uint32_t completionMs = 10000;
+    uint32_t settingsTimeoutMs = 60000;
+    uint32_t shakeCooldownMs = 1000;
+    bool alarmEnabled = true;
 };
 
-struct DeviceConfig {
-	uint32_t faceDurationMs[4] = {
-		5UL * 60UL * 1000UL,
-		10UL * 60UL * 1000UL,
-		25UL * 60UL * 1000UL,
-		60UL * 60UL * 1000UL,
-	};
+// A stable face has ALREADY passed calibration/mapping/stability checks.
+// An IRQ alone is not a shake. Coalesce one sampling interval into one frame.
+// Call from loop(), never ISR. settled must follow activity in a later frame.
+struct InputFrame {
+    FaceId stableFace = FaceId::Unknown; // Does not erase the last stable face.
+    bool activity = false;
+    bool shake = false;
+    bool settled = false;
+    bool settingsActivity = false;
+    bool settingsConnected = false; // Current level, not an edge.
+    bool closeSettings = false;
 };
 
-struct Effects {
-	bool countdownStarted = false;
-	uint32_t durationMs = 0;
+struct Snapshot {
+    AppState state = AppState::Clock;
+    FaceId stableFace = FaceId::Unknown;
+    FaceId activeFace = FaceId::Unknown;
+    bool displayOn = true;
+    bool shakeArmed = false;
+    bool alarmSoundActive = false;
+    bool completionVisible = false;
+    uint32_t durationMs = 0;
+    uint32_t remainingMs = 0;
+    uint32_t pauseElapsedMs = 0;
+    uint32_t alarmElapsedMs = 0;
+    uint32_t revision = 0;
+    Change change = Change::Boot;
 };
 
 class Lifecycle {
 public:
-	explicit Lifecycle(DeviceConfig config);
-
-	Effects onStableFace(FaceId face);
-
-	AppState state() const;
-	FaceId activeFace() const;
-	uint32_t remainingMs() const;
+    explicit Lifecycle(RuntimeConfig config = RuntimeConfig{});
+    void begin(TimeMs now);
+    void step(TimeMs now, const InputFrame& input = InputFrame{});
+    Snapshot snapshot(TimeMs now) const;
+    // New durations apply only to future starts. Caller validates values.
+    void configure(const RuntimeConfig& config) { config_ = config; }
 
 private:
-	uint32_t durationFor(FaceId face) const;
+    bool advanceDeadlines(TimeMs now);
+    void acceptFace(FaceId face, TimeMs now);
+    void start(FaceId face, TimeMs now, Change change);
+    void returnToClock(TimeMs now, Change change);
+    void touch(TimeMs now);
+    void announce(Change change);
+    uint32_t remaining(TimeMs now) const;
+    static bool isTimerFace(FaceId face);
 
-	DeviceConfig config_;
-	AppState state_ = AppState::Clock;
-	FaceId activeFace_ = FaceId::None;
-	uint32_t remainingMs_ = 0;
+    RuntimeConfig config_;
+    AppState state_ = AppState::Clock;
+    FaceId stableFace_ = FaceId::Unknown;
+    FaceId handledFace_ = FaceId::Unknown;
+    FaceId activeFace_ = FaceId::Unknown;
+    bool displayOn_ = true;
+    bool shakeArmed_ = false;
+    bool hasAcceptedShake_ = false;
+    TimeMs countdownDeadline_ = 0;
+    TimeMs pauseStarted_ = 0;
+    TimeMs alarmStarted_ = 0;
+    TimeMs lastActivity_ = 0;
+    TimeMs lastSettingsActivity_ = 0;
+    TimeMs lastShake_ = 0;
+    uint32_t durationMs_ = 0;
+    uint32_t frozenRemainingMs_ = 0;
+    uint32_t revision_ = 0;
+    Change change_ = Change::Boot;
 };
+
+} // namespace fliptick

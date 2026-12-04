@@ -1,0 +1,15 @@
+{
+  "commands": [
+    "r",
+    "s",
+    "q",
+    "p"
+  ],
+  "port": "COM7",
+  "sources": {
+    "src\\bus_diagnostic.cpp": "754a52d95e3323ba58227829098e05aec625a0ed6b1cb0bf894907593b4e9db1",
+    "include\\capture_config.h": "1cee15fec9d39d7fc606c5b5a424d04dd8ebfa2b12108c8ce90d0497b27a3091",
+    "platformio.ini": "1ab882566271fc7e598ca0501d1ec1568112e2ce90683d3c4b37f9797b5fa600",
+    "tools\\run_bus_diagnostic.py": "e073b20c807a0eb7ca20816c1236621ed9424ccf1404298e16173c8d72ba4ed9"
+  }
+}

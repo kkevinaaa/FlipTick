@@ -1,0 +1,17 @@
+{
+  "id": "20261201_214828_12683fad",
+  "state": "stopped",
+  "reason": "user",
+  "samples": 6584,
+  "duration": 33.475,
+  "started_utc": "2026-12-01T13:48:28.616+00:00",
+  "ended_utc": "2026-12-01T13:49:02.091+00:00",
+  "note": "功能验证：静置，暂停画面与刷新连续录制",
+  "port": "COM7",
+  "sensor": "SC7A20H",
+  "odr_hz": 200,
+  "poll_us": 3000,
+  "range_g": 8,
+  "raw_per_g": 4096,
+  "calibrated": false
+}

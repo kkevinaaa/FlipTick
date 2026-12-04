@@ -1,0 +1,16 @@
+{
+  "commands": [
+    "E",
+    "F",
+    "F",
+    "E"
+  ],
+  "port": "COM7",
+  "device": "sc7",
+  "sources": {
+    "src\\bus_diagnostic.cpp": "535d2d199915019451748f5ef520c90f783e6ba7fca9d39fbe088356671dbe6a",
+    "include\\capture_config.h": "1cee15fec9d39d7fc606c5b5a424d04dd8ebfa2b12108c8ce90d0497b27a3091",
+    "platformio.ini": "c12f22ff01c25f5578db71d7840b46d81187a372085f2104456f8d0ecbc143d4",
+    "tools\\run_bus_diagnostic.py": "99cc1c1fd35b98b32bd90a464c21ed01ee7c02ce9c344a6ddde86b71cb202d4a"
+  }
+}

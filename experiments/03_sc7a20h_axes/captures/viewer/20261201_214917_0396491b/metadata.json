@@ -1,0 +1,17 @@
+{
+  "id": "20261201_214917_0396491b",
+  "state": "stopped",
+  "reason": "disconnected",
+  "samples": 2343,
+  "duration": 11.919,
+  "started_utc": "2026-12-01T13:49:17.425+00:00",
+  "ended_utc": "2026-12-01T13:49:29.349+00:00",
+  "note": "功能验证：断开保留",
+  "port": "COM7",
+  "sensor": "SC7A20H",
+  "odr_hz": 200,
+  "poll_us": 3000,
+  "range_g": 8,
+  "raw_per_g": 4096,
+  "calibrated": false
+}

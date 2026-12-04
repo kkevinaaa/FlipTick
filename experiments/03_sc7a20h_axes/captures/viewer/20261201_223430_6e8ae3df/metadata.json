@@ -1,0 +1,17 @@
+{
+  "id": "20261201_223430_6e8ae3df",
+  "state": "stopped",
+  "reason": "user",
+  "samples": 18020,
+  "duration": 91.725,
+  "started_utc": "2026-12-01T14:34:30.532+00:00",
+  "ended_utc": "2026-12-01T14:36:02.251+00:00",
+  "note": "六方向极值",
+  "port": "COM7",
+  "sensor": "SC7A20H",
+  "odr_hz": 200,
+  "poll_us": 3000,
+  "range_g": 8,
+  "raw_per_g": 4096,
+  "calibrated": false
+}

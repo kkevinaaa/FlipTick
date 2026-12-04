@@ -107,6 +107,10 @@ DRDY 检查状态寄存器全部为 0xFF，运动采集也含 overrun 标志；�
 
 双击 `start_viewer.cmd` 打开本机 [Motion Lab](http://127.0.0.1:8766)。左侧立方体、右侧未校准XYZ与INT1、可勾选/分轴曲线和CSV导出；接线、固件与限制见 [使用说明](viewer/README.md)。SC7的1/3ms轮询复测与网页实测见 [结果](logs/sc7_viewer_retest_20261201/README.md)。运行面板时烧录bus_diagnostic固件，INT1接GPIO1。
 
+## SC7 INT1 浅睡唤醒
+
+使用 `light_sleep` 环境验证现有 GPIO1 接线的动作唤醒、5 秒定时唤醒与 8 秒期限；只针对 MCU 内部定时器，不涉及外接 PCF8523。实验设计、命令和 USB 恢复说明见 [浅睡实验](LIGHT_SLEEP.md)。烧录此环境期间 Motion Lab 需保持断开，恢复 `bus_diagnostic` 后才可继续网页采集。
+
 ## 屏幕共用总线测试
 
 新增 `shared_i2c` 环境，接线、屏幕候选模式与验收步骤见 [SHARED_I2C.md](SHARED_I2C.md)。本轮不加外部 SDA/SCL 上拉；SSD1306兼容128×64模式已试显通过。

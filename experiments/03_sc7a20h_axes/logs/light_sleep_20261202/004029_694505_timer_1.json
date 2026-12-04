@@ -1,0 +1,24 @@
+{
+  "label": "timer_1",
+  "command": "t",
+  "complete": false,
+  "replay": [],
+  "events": [
+    {
+      "host_s": 0.031,
+      "line": "BEGIN,1,t"
+    },
+    {
+      "host_s": 0.031,
+      "line": "IDENTITY,17,40"
+    },
+    {
+      "host_s": 1.234,
+      "line": "BEFORE,1,-464,384,4720"
+    },
+    {
+      "host_s": 1.234,
+      "line": "ARM,1,t,5000"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "src/light_sleep.cpp": "8aa3b0984ec8495f3178a02b320199f7aa8361b2a9dee79cab85a55c4828d46a",
+  "include/capture_config.h": "1cee15fec9d39d7fc606c5b5a424d04dd8ebfa2b12108c8ce90d0497b27a3091",
+  "tools/run_light_sleep.py": "ffee386ef61a6fa3c0fa5e4fa2523e392035f12f0f4c453f37c3c7bf0355c6ea",
+  "tools/summarize_light_sleep.py": "d1041222a2a07f62383b710ed66e7be6660e0e2b247305c731b15b4021e3af04",
+  "platformio.ini": "945f4a613046242746b76dafaf9197fb5e1c31a5ce8c3995af8860d50c88ec9d",
+  ".pio/build/light_sleep/firmware.bin": "5985934410bc87e1858dc919126db9b9fca0c4365de5f1d0140f29e5cc46aa8e"
+}

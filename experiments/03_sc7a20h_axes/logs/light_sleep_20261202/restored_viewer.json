@@ -1,0 +1,14 @@
+{
+  "port": "COM7",
+  "connected": true,
+  "ready": true,
+  "error": "",
+  "received": 548,
+  "parse_errors": 0,
+  "sequence_gaps": 0,
+  "status_errors": 0,
+  "xyz_errors": 0,
+  "age": 0.0,
+  "stale": false,
+  "hz": 196.74556213017976
+}

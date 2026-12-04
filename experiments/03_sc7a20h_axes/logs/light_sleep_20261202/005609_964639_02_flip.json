@@ -1,0 +1,145 @@
+{
+  "label": "02_flip",
+  "command": "b",
+  "complete": true,
+  "replay": [
+    "BEGIN,8,b",
+    "BEFORE,1,-672,560,4528",
+    "ARM,8,b,5000",
+    "WAKE,8,1,0,4,5000108,5000119,0,0",
+    "AFTER,1,-528,-1504,4304",
+    "SOURCE,1,21",
+    "FRESH,1,-528,-1504,4128",
+    "END,8,0"
+  ],
+  "events": [
+    {
+      "host_s": 0.031,
+      "line": "BEGIN,8,b"
+    },
+    {
+      "host_s": 0.235,
+      "line": "BEFORE,1,-672,560,4528"
+    },
+    {
+      "host_s": 0.235,
+      "line": "ARM,8,b,5000"
+    },
+    {
+      "host_s": 0.531,
+      "serial_error": "ClearCommError failed (PermissionError(13, '设备不识别此命令。', None, 22))"
+    },
+    {
+      "host_s": 0.844,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.141,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.438,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 1.735,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 2.047,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 2.344,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 2.641,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 2.938,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 3.25,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 3.547,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 3.844,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 4.141,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 4.438,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 4.75,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 5.047,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 5.344,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 5.641,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 5.953,
+      "serial_error": "could not open port 'COM7': FileNotFoundError(2, '系统找不到指定的文件。', None, 2)"
+    },
+    {
+      "host_s": 12.063,
+      "line": "REPORT_BEGIN"
+    },
+    {
+      "host_s": 12.063,
+      "line": "BEGIN,8,b"
+    },
+    {
+      "host_s": 12.063,
+      "line": "BEFORE,1,-672,560,4528"
+    },
+    {
+      "host_s": 12.063,
+      "line": "ARM,8,b,5000"
+    },
+    {
+      "host_s": 12.063,
+      "line": "WAKE,8,1,0,4,5000108,5000119,0,0"
+    },
+    {
+      "host_s": 12.063,
+      "line": "AFTER,1,-528,-1504,4304"
+    },
+    {
+      "host_s": 12.063,
+      "line": "SOURCE,1,21"
+    },
+    {
+      "host_s": 12.063,
+      "line": "FRESH,1,-528,-1504,4128"
+    },
+    {
+      "host_s": 12.063,
+      "line": "END,8,0"
+    },
+    {
+      "host_s": 12.063,
+      "line": "REPORT_END"
+    }
+  ]
+}

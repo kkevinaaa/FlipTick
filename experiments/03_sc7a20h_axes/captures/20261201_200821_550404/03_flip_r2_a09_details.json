@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "action": "flip",
+    "repetition": 2,
+    "attempt": 9,
+    "file_stem": "03_flip_r2_a09",
+    "accepted": false,
+    "complete": true,
+    "stop_reason": "manual",
+    "samples": 1980,
+    "duration_s": 10.07964,
+    "observed_hz": 196.43352551526579,
+    "gap_max_ms": 12.421,
+    "magnitude_mean_g": 1.1131697794841109,
+    "magnitude_std_g": 0.24897394687693014,
+    "magnitude_min_g": 0.4300069835007043,
+    "magnitude_max_g": 8.281049157352248,
+    "step_p95_g": 0.08376903933559977,
+    "step_max_g": 10.296443762308938,
+    "irq1_rises": 8,
+    "irq2_rises": 8,
+    "paired_ISR_time_diff_max_us": 2,
+    "near_clip_samples": 1,
+    "parse_errors": 0,
+    "start_end_vector_angle_deg": 73.96097725361076,
+    "warnings": "i2c_errors;sensor_overrun_flag;near_range_limit",
+    "x_mean_g": -0.5403586647727273,
+    "baseline_x_g": -1.0288744433842238,
+    "y_mean_g": 0.1419073547979798,
+    "baseline_y_g": 0.14456106870229007,
+    "z_mean_g": 0.6885061553030303,
+    "baseline_z_g": 0.21881957697201018
+  },
+  "initial_INT": [
+    0,
+    0
+  ],
+  "device_END": {
+    "device_trial": 11,
+    "duration_us": 10079640,
+    "samples_sent": 1980,
+    "i2c_errors": 2,
+    "edge_drops": 0,
+    "irq1_rises": 8,
+    "irq2_rises": 8,
+    "reason": "manual"
+  },
+  "faults": [
+    "F,11,6107350,I2C",
+    "F,11,6224268,I2C"
+  ]
+}

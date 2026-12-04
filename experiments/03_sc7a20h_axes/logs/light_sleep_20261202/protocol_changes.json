@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "reason": "用户照片显示面包板导线限制，难以翻到另一面",
+  "action_label_override": {
+    "flip": "tilt"
+  },
+  "instruction": "托住面包板，抬起一侧约30–60度，短暂停留后放平；角度不必精确，不牵扯导线",
+  "scope": "按此通知后执行的翻面轮解释为倾斜唤醒，不作为完整翻面验收",
+  "already_saved_flip_files": []
+}

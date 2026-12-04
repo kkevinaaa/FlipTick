@@ -1,0 +1,17 @@
+{
+  "id": "20261201_224944_6797c87d",
+  "state": "stopped",
+  "reason": "user",
+  "samples": 21811,
+  "duration": 110.994,
+  "started_utc": "2026-12-01T14:49:44.037+00:00",
+  "ended_utc": "2026-12-01T14:51:35.014+00:00",
+  "note": "第二次六轴校准",
+  "port": "COM7",
+  "sensor": "SC7A20H",
+  "odr_hz": 200,
+  "poll_us": 3000,
+  "range_g": 8,
+  "raw_per_g": 4096,
+  "calibrated": false
+}
