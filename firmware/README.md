@@ -60,3 +60,7 @@ OLED适配先留在 `src/`。完成集成实测且出现复用需求后再晋级
 [FlipTick Lab](../software/fliptick-lab/README.md) 提供实物采样、网页 XYZ 注入、两步方向绑定、状态节点、OLED 像素镜像和刷新率调节。`src/lab/` 在 lab 环境启用。2026-12-04共享总线对照后改为400kHz，OLED采用物理tile差分更新；唤醒、旋转或帧失效时整帧更新。Lab无保存值时默认OLED上限15Hz、镜像2Hz，已有NVS值仍优先。具体条件与验证边界见[共享总线性能记录](../experiments/03_sc7a20h_axes/LAB_BUS_PERFORMANCE.md)，模块暂保留在集成固件内。
 
 2026-12-04：Lab实物输入统一采用六面记录20261201_224944_6797c87d的校正值。参数集中在src/config/MotionCalibration.h；校正先于朝向低通、稳定判断、绑定和活动/轻拍/摇晃识别。原始g/raw仍回传，实际识别输入为calibrated_g。模拟输入已定义为校正后的理想g，不重复校正。lab_debug/lab_normal构建通过，COM7烧录并验证实物公式及六个模拟方向，轻拍参数边界和识别响应通过；实物各方向和手拍灵敏度仍需验收。
+
+## 取消展示试作（2026-12-05）
+
+倒计时/暂停中的有效摇晃立即停止计时并进入Cancelled，展示时长复用完成页配置，默认5秒且包含1秒边框消散、2秒中心故障字动画；结束回Clock。展示保持亮屏，不产生蜂鸣或双击重开记录。Ready撤回/取消、暂停超时仍直接回Clock。动画由绝对时间推进，不依赖网页、不阻塞业务。实测记录见../experiments/03_sc7a20h_axes/CANCEL_UI.md。

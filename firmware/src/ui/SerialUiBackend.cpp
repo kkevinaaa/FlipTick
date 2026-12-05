@@ -11,6 +11,7 @@ const char* stateName(AppState state) {
         case AppState::Paused: return "Paused";
         case AppState::Alarm: return "Alarm";
         case AppState::Settings: return "Settings";
+        case AppState::Cancelled: return "Cancelled";
         default: return "Clock";
     }
 }

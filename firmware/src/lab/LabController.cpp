@@ -11,6 +11,7 @@ const char* stateName(AppState s) {
     switch(s) {
     case AppState::Ready:return "Ready"; case AppState::Countdown:return "Countdown";
     case AppState::Paused:return "Paused"; case AppState::Alarm:return "Alarm";
+    case AppState::Cancelled:return "Cancelled";
     case AppState::Settings:return "Settings"; default:return "Clock";
     }
 }
@@ -239,6 +240,8 @@ void LabController::publish(TimeMs now) {
     doc["mode"]=real_?"real":"sim";doc["state"]=stateName(s.state);doc["face"]=unsigned(s.stableFace);
     doc["candidate"]=unsigned(motion.candidate);doc["axis"]=motion.axis;
     doc["stable_ms"]=motion.fresh(now)&&motion.axis ? now-motion.stableSince:0;
+    doc["cancel_elapsed_ms"]=s.state==AppState::Cancelled ? now-s.cancelStartedMs : 0;
+    doc["cancel_from_pause"]=s.cancelledFromPause;
     doc["remaining_ms"]=s.remainingMs;doc["duration_ms"]=s.durationMs;doc["ready_ms"]=s.readyRemainingMs;
     doc["rotation"]=unsigned(s.rotation);doc["display_on"]=s.displayOn;doc["armed"]=s.shakeArmed;doc["revision"]=s.revision;
     doc["sensor_ok"]=physical_.available;doc["sensor_fresh"]=physical_.fresh(now);doc["input_fresh"]=motion.fresh(now);

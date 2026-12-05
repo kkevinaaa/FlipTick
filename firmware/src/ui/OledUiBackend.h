@@ -37,7 +37,8 @@ private:
     void centered(const char* text, int baseline);
     void spacedText(const char* text, int baseline, int spacing);
     void thickLine(int x0, int y0, int x1, int y1);
-    void progress();
+    void progress(uint32_t remainingMs, uint32_t durationMs);
+    void renderCancellation(TimeMs now);
     U8G2_SSD1306_128X64_NONAME_F_HW_I2C display_{U8G2_R0, U8X8_PIN_NONE};
     SerialUiBackend diagnostics_;
     UiModel model_;

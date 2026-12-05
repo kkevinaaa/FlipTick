@@ -15,6 +15,7 @@ Page UiController::pageFor(const Snapshot& s) {
         case AppState::Paused: return Page::Paused;
         case AppState::Alarm: return s.completionVisible ? Page::Complete : Page::Clock;
         case AppState::Settings: return Page::Settings;
+        case AppState::Cancelled: return Page::Cancelled;
         default: return Page::Clock;
     }
 }
@@ -36,7 +37,7 @@ void UiController::update(TimeMs now, const Snapshot& s, const ClockReading& clo
         }
         backend_.updateModel(model);
         if (s.displayOn && transition) {
-            backend_.showPage(nextPage, Animation::None);
+            backend_.showPage(nextPage, nextPage == Page::Cancelled ? Animation::Cancel : Animation::None);
         }
         lastModelAt_ = now;
     }

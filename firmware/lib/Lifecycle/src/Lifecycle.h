@@ -5,12 +5,12 @@ namespace fliptick {
 
 // One monotonic clock; calendar corrections must never affect these timestamps.
 using TimeMs = uint64_t;
-enum class AppState : uint8_t { Clock, Ready, Countdown, Paused, Alarm, Settings };
+enum class AppState : uint8_t { Clock, Ready, Countdown, Paused, Alarm, Settings, Cancelled };
 enum class DisplayRotation : uint8_t { Landscape, Portrait, LandscapeReverse, PortraitReverse, Unchanged = 255 };
 enum class FaceId : uint8_t { Unknown, Face1, Face2, Face3, Face4, ScreenUp, ScreenDown };
 enum class Change : uint8_t {
     Boot, SelectDuration, Start, Pause, Resume, Cancel, Complete,
-    PauseExpired, AlarmFinished, OpenSettings, CloseSettings
+    PauseExpired, AlarmFinished, OpenSettings, CloseSettings, CancelFinished
 };
 
 struct RuntimeConfig {
@@ -59,6 +59,9 @@ struct Snapshot {
     uint32_t remainingMs = 0;
     uint32_t pauseElapsedMs = 0;
     uint32_t alarmElapsedMs = 0;
+    TimeMs cancelStartedMs = 0;
+    uint32_t cancelledRemainingMs = 0;
+    bool cancelledFromPause = false;
     uint32_t revision = 0;
     Change change = Change::Boot;
 };
@@ -84,6 +87,7 @@ private:
     void start(FaceId face, TimeMs now, Change change);
     void selectDuration(FaceId face, TimeMs now);
     void returnToClock(TimeMs now, Change change);
+    void cancel(TimeMs now);
     void touch(TimeMs now);
     void announce(Change change);
     void clearRepeat();
@@ -108,6 +112,8 @@ private:
     TimeMs countdownDeadline_ = 0;
     TimeMs pauseStarted_ = 0;
     TimeMs alarmStarted_ = 0;
+    TimeMs cancelStarted_ = 0;
+    bool cancelledFromPause_ = false;
     TimeMs lastActivity_ = 0;
     TimeMs lastSettingsActivity_ = 0;
     TimeMs lastShake_ = 0;

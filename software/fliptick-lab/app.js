@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const names=['—','面 1','面 2','面 3','面 4','朝上','朝下'];
-const states={Clock:'时钟',Ready:'确认',Countdown:'计时',Paused:'暂停',Alarm:'完成',Settings:'设置'};
+const states={Clock:'时钟',Ready:'确认',Countdown:'计时',Paused:'暂停',Alarm:'完成',Settings:'设置',Cancelled:'取消'};
 const axes=['X','Y','Z'];
 const canvasFont=getComputedStyle(document.documentElement).fontFamily;
 const calibration={source:'20261201_224944_6797c87d',bias:[-.01171875,.126953125,.138671875],scale:[1,.994140625,.994140625]};

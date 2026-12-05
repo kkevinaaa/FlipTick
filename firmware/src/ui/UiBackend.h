@@ -3,7 +3,7 @@
 #include "../clock/WallClock.h"
 
 namespace fliptick {
-enum class Page : uint8_t { Clock, Ready, Countdown, Paused, Complete, Settings };
+enum class Page : uint8_t { Clock, Ready, Countdown, Paused, Complete, Settings, Cancelled };
 enum class Animation : uint8_t {
     None, Start, ChangeFace, Pause, Resume, Cancel, Complete, ReturnClock, OpenSettings, CloseSettings
 };

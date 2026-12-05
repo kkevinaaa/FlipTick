@@ -79,6 +79,17 @@ void Lifecycle::returnToClock(TimeMs now, Change change) {
     touch(now);
 }
 
+void Lifecycle::cancel(TimeMs now) {
+    cancelledFromPause_ = state_ == AppState::Paused;
+    frozenRemainingMs_ = remaining(now); // Visual source only; the timer is stopped.
+    clearRepeat();
+    state_ = AppState::Cancelled;
+    cancelStarted_ = now;
+    handledFace_ = stableFace_;
+    announce(Change::Cancel);
+    touch(now);
+}
+
 bool Lifecycle::advanceDeadlines(TimeMs now) {
     bool changed = false;
     if (state_ == AppState::Countdown && now >= countdownDeadline_) {
@@ -96,6 +107,10 @@ bool Lifecycle::advanceDeadlines(TimeMs now) {
     }
     if (state_ == AppState::Paused && now - pauseStarted_ >= config_.maxPauseMs) {
         returnToClock(now, Change::PauseExpired);
+        changed = true;
+    }
+    if (state_ == AppState::Cancelled && now - cancelStarted_ >= config_.completionMs) {
+        returnToClock(now, Change::CancelFinished);
         changed = true;
     }
     if (state_ == AppState::Alarm) {
@@ -134,7 +149,7 @@ void Lifecycle::acceptFace(FaceId face, TimeMs now) {
         announce(Change::Resume);
         touch(now);
     }
-    // Interim policy: ScreenDown cancels Ready, but preserves active sessions.
+    // ScreenDown cancels Ready, but preserves active sessions.
 }
 
 void Lifecycle::clearRepeat() {
@@ -190,8 +205,8 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         }
     }
     // Keep FINISH visible; returnToClock() starts a fresh idle timeout.
-    const bool showingCompletion = state_ == AppState::Alarm &&
-        now - alarmStarted_ < config_.completionMs;
+    const bool showingCompletion = state_ == AppState::Cancelled || (state_ == AppState::Alarm &&
+        now - alarmStarted_ < config_.completionMs);
     if (displayOn_ && !showingCompletion && now - lastActivity_ >= config_.screenOffMs) {
         displayOn_ = false;
         shakeArmed_ = false;
@@ -206,7 +221,8 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
     bool consumedShake = false;
     if (!deadlineChanged && input.shake && canShake) {
         if (state_ == AppState::Ready || state_ == AppState::Countdown || state_ == AppState::Paused) {
-            returnToClock(now, Change::Cancel);
+            if (state_ == AppState::Ready) returnToClock(now, Change::Cancel);
+            else cancel(now);
             consumedShake = true;
         } else if (state_ == AppState::Clock) {
             clearRepeat();
@@ -233,7 +249,7 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         }
         if (input.closeSettings) returnToClock(now, Change::CloseSettings);
         handledFace_ = stableFace_;
-    } else if (state_ == AppState::Alarm || deadlineChanged || consumedShake || repeated) {
+    } else if (state_ == AppState::Alarm || state_ == AppState::Cancelled || deadlineChanged || consumedShake || repeated) {
         handledFace_ = stableFace_;
     } else {
         acceptFace(stableFace_, now);
@@ -271,6 +287,9 @@ Snapshot Lifecycle::snapshot(TimeMs now) const {
     s.alarmSoundActive = state_ == AppState::Alarm && config_.alarmEnabled &&
         now - alarmStarted_ < config_.alarmMs;
     s.completionVisible = state_ == AppState::Alarm && now - alarmStarted_ < config_.completionMs;
+    s.cancelStartedMs = cancelStarted_;
+    s.cancelledRemainingMs = state_ == AppState::Cancelled ? frozenRemainingMs_ : 0;
+    s.cancelledFromPause = state_ == AppState::Cancelled && cancelledFromPause_;
     s.revision = revision_;
     s.change = change_;
     return s;

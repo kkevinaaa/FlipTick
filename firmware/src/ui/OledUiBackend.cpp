@@ -57,7 +57,7 @@ void OledUiBackend::setPower(bool on) {
 }
 void OledUiBackend::showPage(Page page, Animation animation) {
     diagnostics_.showPage(page, animation);
-    dirty_ = true; // Static transitions only in this version.
+    dirty_ = true; // Cancellation uses its absolute business timestamp, never restarts here.
 }
 void OledUiBackend::updateModel(const UiModel& model) {
     model_ = model;
@@ -107,15 +107,15 @@ void OledUiBackend::timeText(const char* first, const char* second, int baseline
     }
 }
 
-void OledUiBackend::progress() {
+void OledUiBackend::progress(uint32_t remainingMs, uint32_t durationMs) {
     // Clockwise remaining arc, beginning at the top centre; 5px round-ended line.
     const float r = 6.0f;
     const float horizontal = display_.getDisplayWidth() - 5.0f - 2 * r;
     const float vertical = display_.getDisplayHeight() - 5.0f - 2 * r;
     const float arc = 1.57079632679f * r;
     const float perimeter = 2 * horizontal + 2 * vertical + 4 * arc;
-    if (!model_.device.durationMs || !model_.device.remainingMs) return;
-    const float remaining = perimeter * model_.device.remainingMs / model_.device.durationMs;
+    if (!durationMs || !remainingMs) return;
+    const float remaining = perimeter * remainingMs / durationMs;
     for (int pixel = 0; pixel <= int(ceilf(remaining)); ++pixel) {
         float d = fmodf(fminf(float(pixel), remaining) + horizontal / 2, perimeter);
         float x = 0, y = 0;
@@ -130,6 +130,78 @@ void OledUiBackend::progress() {
         else if ((d -= arc) < vertical) { x = 2; y = bottom-r-d; }
         else { d -= vertical; const float a = d / r; x = 2+r-r*cosf(a); y = 2+r-r*sinf(a); }
         display_.drawDisc(uint8_t(lroundf(x)), uint8_t(lroundf(y)), 2);
+    }
+}
+
+
+void OledUiBackend::renderCancellation(TimeMs now) {
+    const TimeMs elapsed = now - model_.device.cancelStartedMs;
+    const int w = display_.getDisplayWidth(), h = display_.getDisplayHeight();
+    const bool portrait = w < h;
+    // Reproducible pixel breakup, independent of refresh/mirror rates.
+    auto noise = [](uint32_t n) -> uint32_t {
+        n ^= n >> 16; n *= 0x7feb352dU; n ^= n >> 15;
+        n *= 0x846ca68bU; return n ^ (n >> 16);
+    };
+    auto pixel = [&](int x, int y) {
+        if (x >= 0 && y >= 0 && x < w && y < h) display_.drawPixel(x, y);
+    };
+    if (elapsed < 1000) {
+        progress(model_.device.cancelledRemainingMs, model_.device.durationMs);
+        // Stable random thresholds dissolve the existing arc, not a new full ring.
+        display_.setDrawColor(0);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+                if (noise(uint32_t(y*w+x)+19) % 1000 < elapsed) pixel(x,y);
+        display_.setDrawColor(1);
+    }
+    // Paused source's bars slide below the screen in 400ms.
+    if (model_.device.cancelledFromPause && elapsed < 400) {
+        const int y0 = portrait ? 100 : 45;
+        const int y = y0 + int(elapsed) * (h-y0+10) / 400;
+        for (int dy=0;dy<10;++dy) for (int dx=0;dx<4;++dx) {
+            pixel(w/2-7+dx,y+dy);pixel(w/2+3+dx,y+dy);
+        }
+    }
+    // 5x7 source glyphs, doubled with a 3px italic shear. White-only OLED;
+    // avoid temporal greyscale and whole-screen inversion flashes.
+    static const uint8_t glyphs[6][7] = {
+        {14,17,16,16,16,17,14}, // C
+        {14,17,17,31,17,17,17}, // A
+        {17,25,25,21,19,19,17}, // N
+        {14,17,16,16,16,17,14}, // C
+        {31,16,16,30,16,16,31}, // E
+        {16,16,16,16,16,16,31}  // L
+    };
+    const int frame = int(elapsed / 80); // ~12.5 visual changes/sec, no delays.
+    const int strength = elapsed < 2000 ? int((2000-elapsed)*8/2000) : 0;
+    for (int letter=0;letter<6;++letter) {
+        const int baseX = portrait ? 10+letter*6 : 15+letter*17;
+        const int baseY = portrait ? 12+letter*18 : 25;
+        for (int row=0;row<14;++row) {
+            const uint32_t seed = noise(letter*137+(row/3)*47+frame*101);
+            const int shift = strength && seed%4==0 ? int(seed%uint32_t(2*strength+1))-strength : 0;
+            // Reveal staggered rows over the first ~1.2s; settle all slices at 2s.
+            if (elapsed < uint32_t(120+letter*90+noise(letter*23+row/2)%500)) continue;
+            for (int col=0;col<10;++col) if (glyphs[letter][row/2] & (1 << (4-col/2))) {
+                const int x=baseX+col+(13-row)/4+shift,y=baseY+row;
+                pixel(x,y);
+                // Sparse trailing echoes, localized to the word.
+                if (strength && seed%5==0 && col%2==0) pixel(x-strength-2,y);
+            }
+        }
+    }
+    if (elapsed < 2000) {
+        // Thin broken streaks around the letters. They decay, never obscure
+        // the final CANCEL and never extend beyond the logical canvas.
+        const int count = 3+strength*2;
+        for (int i=0;i<count;++i) {
+            const uint32_t n=noise(frame*193+i*79+7);
+            const int x=portrait ? 7+int(n%48) : 8+int(n%108);
+            const int y=portrait ? 9+int((n>>8)%109) : 17+int((n>>8)%30);
+            const int length=2+int((n>>16)%uint32_t(2+strength));
+            for(int k=0;k<length;++k) if(k%4!=3) pixel(x+k,y);
+        }
     }
 }
 
@@ -159,7 +231,7 @@ void OledUiBackend::render(TimeMs now) {
         display_.setFont(u8g2_font_5x7_tf);
         centered(date, portrait ? 119 : 61);
     } else if (model_.page == Page::Ready || model_.page == Page::Countdown || model_.page == Page::Paused) {
-        progress();
+        progress(model_.device.remainingMs, model_.device.durationMs);
         char minutes[8], seconds[8];
         snprintf(minutes, sizeof(minutes), "%02lu", static_cast<unsigned long>(model_.remainingSeconds / 60));
         snprintf(seconds, sizeof(seconds), "%02lu", static_cast<unsigned long>(model_.remainingSeconds % 60));
@@ -177,6 +249,8 @@ void OledUiBackend::render(TimeMs now) {
             display_.setFont(u8g2_font_5x7_tf);
             centered("READY", portrait ? 19 : 13);
         }
+    } else if (model_.page == Page::Cancelled) {
+        renderCancellation(now);
     } else if (model_.page == Page::Complete) {
         const int cx = display_.getDisplayWidth() / 2;
         const int y = portrait ? 50 : 23;
