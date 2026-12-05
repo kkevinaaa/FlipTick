@@ -1,0 +1,19 @@
+{
+  "net_changes": {
+    "D3.1": [
+      null,
+      "VBUS"
+    ],
+    "D3.2": [
+      null,
+      "GND"
+    ]
+  },
+  "existing_pcb_changes": [
+    [
+      "",
+      "DOCHEAD"
+    ]
+  ],
+  "removed": []
+}

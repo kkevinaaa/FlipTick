@@ -1,0 +1,26 @@
+[
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\01_still_r1_a01_samples.csv",
+    "max_calibrated_deviation_g": 0.05619867268104772
+  },
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\01_still_r2_a02_samples.csv",
+    "max_calibrated_deviation_g": 0.05056576119968614
+  },
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\01_still_r3_a03_samples.csv",
+    "max_calibrated_deviation_g": 0.03583681724591026
+  },
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\02_tap_r1_a04_samples.csv",
+    "max_calibrated_deviation_g": 1.451479007959084
+  },
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\02_tap_r2_a05_samples.csv",
+    "max_calibrated_deviation_g": 0.6620042192089051
+  },
+  {
+    "file": "experiments\\03_sc7a20h_axes\\captures\\20261201_200821_550404\\02_tap_r3_a06_samples.csv",
+    "max_calibrated_deviation_g": 1.4100969649975426
+  }
+]

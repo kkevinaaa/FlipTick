@@ -1,0 +1,26 @@
+{
+  "GND": {
+    "added": [
+      "J9.1"
+    ],
+    "removed": []
+  },
+  "3V3": {
+    "added": [
+      "J9.2"
+    ],
+    "removed": []
+  },
+  "I2C_SCL": {
+    "added": [
+      "J9.3"
+    ],
+    "removed": []
+  },
+  "I2C_SDA": {
+    "added": [
+      "J9.4"
+    ],
+    "removed": []
+  }
+}

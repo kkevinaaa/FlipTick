@@ -1,0 +1,22 @@
+[
+  {
+    "oled_hz": 10,
+    "restore_ack_seconds": 0.0629999999946449,
+    "max_age": 0.28099999998812564,
+    "max_frame_age": 0.28099999998812564,
+    "sample_hz_min": 9.940357208,
+    "write_ms_max": 112,
+    "queue_bytes_max": 0,
+    "i2c_errors": 0
+  },
+  {
+    "oled_hz": 20,
+    "restore_ack_seconds": 0.125,
+    "max_age": 0.3120000000053551,
+    "max_frame_age": 0.6710000000020955,
+    "sample_hz_min": 9.920635223,
+    "write_ms_max": 112,
+    "queue_bytes_max": 0,
+    "i2c_errors": 0
+  }
+]

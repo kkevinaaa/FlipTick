@@ -1,0 +1,30 @@
+{
+  "pin_net_changes": {
+    "J2.5": [
+      "IO10_SPARE",
+      null
+    ],
+    "LED1.1": [
+      null,
+      "STATUS_LED_A"
+    ],
+    "R23.2": [
+      null,
+      "STATUS_LED_A"
+    ],
+    "R23.1": [
+      null,
+      "IO10_SPARE"
+    ],
+    "LED1.2": [
+      null,
+      "GND"
+    ]
+  },
+  "existing_pcb_changes": [
+    [
+      "",
+      "DOCHEAD"
+    ]
+  ]
+}

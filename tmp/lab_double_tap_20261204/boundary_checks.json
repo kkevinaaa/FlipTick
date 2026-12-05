@@ -1,0 +1,11 @@
+[
+  {
+    "test": "long_acceleration_not_counted_as_tap"
+  },
+  {
+    "test": "observed_alarm_then_clock_between_two_taps",
+    "alarm_ms": 214554,
+    "clock_ms": 214754,
+    "ready_ms": 214954
+  }
+]

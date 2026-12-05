@@ -1,0 +1,15 @@
+[
+  {
+    "test": "activity_wake",
+    "sensitivity": 50,
+    "woke": false
+  },
+  {
+    "test": "activity_wake",
+    "sensitivity": 150,
+    "woke": true
+  },
+  {
+    "test": "v1_values_preserved_and_v2_activity_survives_restart"
+  }
+]

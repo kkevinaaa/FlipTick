@@ -1,0 +1,25 @@
+[
+  {
+    "test": "finish_double_tap_and_ready_deadline",
+    "ready_ms": 4961,
+    "remaining_ms": 9980
+  },
+  {
+    "test": "screen_off_first_tap_wakes_second_restarts"
+  },
+  {
+    "test": "cancel_clears_repeat"
+  },
+  {
+    "test": "pair_across_finish_clock_boundary",
+    "ready_ms": 4870
+  },
+  {
+    "test": "two_acceleration_pulses_enter_ready",
+    "ready_ms": 4933
+  },
+  {
+    "test": "face_change_clears_repeat",
+    "i2c_errors": 0
+  }
+]

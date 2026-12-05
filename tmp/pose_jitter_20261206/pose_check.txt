@@ -1,0 +1,2 @@
+PASS: six faces, -Z noise, pole crossings, opposite jumps, stationary deadband, slow tilt and stale input
+{"samples":96,"acceptedUpdates":2,"oldMaxTargetStepDeg":27.4207053894256,"newMaxTargetStepDeg":1.1184076644435064}

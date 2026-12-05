@@ -1,0 +1,23 @@
+[
+  {
+    "test": "tap_preserves_ready_deadline",
+    "before_ms": 2401,
+    "after_ms": 2201,
+    "start_delay_ms": 5000
+  },
+  {
+    "test": "side_switch_and_any_face_resume",
+    "paused_ms": 28301,
+    "resumed_ms": 28179
+  },
+  {
+    "test": "unstable_pose_defers_without_shortening_timer",
+    "remaining_ms": 29877
+  },
+  {
+    "test": "changing_face_restarts_and_screen_up_cancels",
+    "ready_ms": 4876,
+    "i2c_errors": 0,
+    "oled_frames": 34
+  }
+]

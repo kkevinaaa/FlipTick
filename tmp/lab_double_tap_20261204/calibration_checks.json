@@ -1,0 +1,1 @@
+[{"test": "physical_calibration_matches_record", "raw": [-0.05078125, 0.15234375, 1.124023438], "corrected": [-0.0390625, 0.025540275, 0.991159141]}, {"test": "six_simulated_faces_no_double_calibration"}, {"test": "threshold_bounds_validation_and_actual_detector_response"}, {"test": "threshold_survives_mode_reset"}]

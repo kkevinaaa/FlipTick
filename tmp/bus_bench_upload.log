@@ -1,0 +1,103 @@
+Processing lab_bus_bench (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\lab_bus_bench\src\lab\LabController.cpp.o
+Compiling .pio\build\lab_bus_bench\src\lab\MotionInput.cpp.o
+Compiling .pio\build\lab_bus_bench\src\main.cpp.o
+Linking .pio\build\lab_bus_bench\firmware.elf
+Retrieving maximum program size .pio\build\lab_bus_bench\firmware.elf
+Checking size .pio\build\lab_bus_bench\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.9% (used 19296 bytes from 327680 bytes)
+Flash: [===       ]  25.1% (used 329618 bytes from 1310720 bytes)
+Building .pio\build\lab_bus_bench\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\lab_bus_bench\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM7
+Uploading .pio\build\lab_bus_bench\firmware.bin
+esptool.py v4.11.0
+Serial port COM7
+Connecting...
+Chip is ESP32-C3 (QFN32) (revision v0.4)
+Features: WiFi, BLE, Embedded Flash 4MB (XMC)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 44:b1:76:15:c3:38
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x00065fff...
+SHA digest in image updated
+Compressed 13248 bytes to 9562...
+Writing at 0x00000000... (100 %)
+Wrote 13248 bytes (9562 compressed) at 0x00000000 in 0.2 seconds (effective 658.6 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.1 seconds (effective 234.0 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 627.0 kbit/s)...
+Hash of data verified.
+Compressed 351008 bytes to 199287...
+Writing at 0x00010000... (7 %)
+Writing at 0x00018bfc... (15 %)
+Writing at 0x00023b00... (23 %)
+Writing at 0x00029f2f... (30 %)
+Writing at 0x000305da... (38 %)
+Writing at 0x000364f8... (46 %)
+Writing at 0x0003cb0c... (53 %)
+Writing at 0x00043d02... (61 %)
+Writing at 0x00049c71... (69 %)
+Writing at 0x0004ff63... (76 %)
+Writing at 0x00055e30... (84 %)
+Writing at 0x0005dd3c... (92 %)
+Writing at 0x0006497b... (100 %)
+Wrote 351008 bytes (199287 compressed) at 0x00010000 in 1.5 seconds (effective 1916.4 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 21.48 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+lab_bus_bench  SUCCESS   00:00:21.479
+========================= 1 succeeded in 00:00:21.479 =========================

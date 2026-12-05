@@ -1,0 +1,85 @@
+Processing lab_debug (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\lab_debug\src\lab\LabController.cpp.o
+Compiling .pio\build\lab_debug\src\lab\MotionInput.cpp.o
+Compiling .pio\build\lab_debug\src\main.cpp.o
+Linking .pio\build\lab_debug\firmware.elf
+Retrieving maximum program size .pio\build\lab_debug\firmware.elf
+Checking size .pio\build\lab_debug\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.6% (used 18256 bytes from 327680 bytes)
+Flash: [==        ]  24.7% (used 324266 bytes from 1310720 bytes)
+Building .pio\build\lab_debug\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\lab_debug\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 12.38 seconds =========================
+
+Processing lab_normal (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\lab_normal\src\lab\LabController.cpp.o
+Compiling .pio\build\lab_normal\src\lab\MotionInput.cpp.o
+Compiling .pio\build\lab_normal\src\main.cpp.o
+Linking .pio\build\lab_normal\firmware.elf
+Retrieving maximum program size .pio\build\lab_normal\firmware.elf
+Checking size .pio\build\lab_normal\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.6% (used 18256 bytes from 327680 bytes)
+Flash: [==        ]  24.7% (used 324266 bytes from 1310720 bytes)
+Building .pio\build\lab_normal\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\lab_normal\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 12.39 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+lab_debug      SUCCESS   00:00:12.382
+lab_normal     SUCCESS   00:00:12.387
+========================= 2 succeeded in 00:00:24.769 =========================

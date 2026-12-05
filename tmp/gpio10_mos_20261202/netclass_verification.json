@@ -1,0 +1,63 @@
+{
+  "lower": {
+    "power_nets": [
+      "GND",
+      "3V3",
+      "VBAT",
+      "VBUS",
+      "SYS",
+      "BUZZ_LOW",
+      "VBUZZ",
+      "RTC_BACKUP",
+      "$1N530"
+    ],
+    "other_nets": [
+      "I2C_SCL",
+      "I2C_SDA",
+      "EN",
+      "BAT_ADC",
+      "ACC_INT",
+      "SC7_CSB",
+      "BUZZ_GATE",
+      "$1N443",
+      "CHRG_N",
+      "$1N472",
+      "$1N474",
+      "MCU_DP",
+      "$1N480",
+      "MCU_DM",
+      "$1N482",
+      "BOOT_N",
+      "STRAP_IO8",
+      "STRAP_IO2",
+      "RTC_INT_N",
+      "BUZZ_PWM",
+      "IO10_SPARE",
+      "UART_RX",
+      "UART_TX",
+      "$1N523",
+      "$1N524",
+      "USB_DP",
+      "USB_DM",
+      "STATUS_LED_A"
+    ],
+    "power_width_mm": 0.508,
+    "default_width_mm": 0.254,
+    "other_rules_preserved": true,
+    "geometry_unchanged": true
+  },
+  "upper": {
+    "power_nets": [
+      "GND",
+      "3V3"
+    ],
+    "other_nets": [
+      "I2C_SCL",
+      "I2C_SDA"
+    ],
+    "power_width_mm": 0.508,
+    "default_width_mm": 0.254,
+    "other_rules_preserved": true,
+    "geometry_unchanged": true
+  }
+}

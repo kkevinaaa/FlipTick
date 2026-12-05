@@ -1,0 +1,26 @@
+{
+  "SC7_INT2": {
+    "before": [
+      "J7.8",
+      "J8.3"
+    ],
+    "after": null
+  },
+  "ACC_INT": {
+    "before": [
+      "J8.2",
+      "U1.17"
+    ],
+    "after": [
+      "J7.7",
+      "U1.17"
+    ]
+  },
+  "SC7_INT1": {
+    "before": [
+      "J7.7",
+      "J8.1"
+    ],
+    "after": null
+  }
+}

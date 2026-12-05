@@ -1,0 +1,80 @@
+{
+  "uuid": "9f3cbb96fb462226",
+  "bodyBBox": {
+    "minX": -47.343,
+    "minY": -64.057,
+    "maxX": 80.8205,
+    "maxY": 64.053
+  },
+  "fullBBox": {
+    "minX": -64.96,
+    "minY": -64.057,
+    "maxX": 80.8205,
+    "maxY": 64.053
+  },
+  "pads": [
+    {
+      "padId": "e11",
+      "padNumber": "2",
+      "shape": "RECT",
+      "type": "NORMAL",
+      "plated": true,
+      "x": 45.275,
+      "y": 37.4,
+      "rotation": 180,
+      "width": 39.37,
+      "height": 23.622,
+      "layerIds": [
+        1
+      ],
+      "bbox": {
+        "minX": 25.59,
+        "minY": 25.589,
+        "maxX": 64.96,
+        "maxY": 49.211
+      }
+    },
+    {
+      "padId": "e12",
+      "padNumber": "3",
+      "shape": "RECT",
+      "type": "NORMAL",
+      "plated": true,
+      "x": -45.275,
+      "y": 0,
+      "rotation": 180,
+      "width": 39.37,
+      "height": 23.622,
+      "layerIds": [
+        1
+      ],
+      "bbox": {
+        "minX": -64.96,
+        "minY": -11.811000000000002,
+        "maxX": -25.59,
+        "maxY": 11.811000000000002
+      }
+    },
+    {
+      "padId": "e13",
+      "padNumber": "1",
+      "shape": "RECT",
+      "type": "NORMAL",
+      "plated": true,
+      "x": 45.275,
+      "y": -37.4,
+      "rotation": 180,
+      "width": 39.37,
+      "height": 23.622,
+      "layerIds": [
+        1
+      ],
+      "bbox": {
+        "minX": 25.59,
+        "minY": -49.211,
+        "maxX": 64.96,
+        "maxY": -25.589
+      }
+    }
+  ]
+}

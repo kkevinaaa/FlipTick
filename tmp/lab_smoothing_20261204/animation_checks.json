@@ -1,0 +1,9 @@
+{
+  "inputUpdates": 10,
+  "durationSeconds": 2,
+  "drawFrames": 109,
+  "disconnectHold": true,
+  "staleHold": true,
+  "hiddenResume": true,
+  "immediateDrag": true
+}

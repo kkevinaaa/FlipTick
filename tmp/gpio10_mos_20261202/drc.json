@@ -1,0 +1,97 @@
+[
+  {
+    "type": "warn",
+    "rule": "ONENETNAME",
+    "net": "BUZZ_LOW、BUZZ_LOW",
+    "primitives": [
+      {
+        "primitiveId": "deedb27d70e043cc",
+        "sheet": "481c93e95898b23b",
+        "name": "$1N540"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ONENETNAME",
+    "net": "VBUZZ、VBUZZ",
+    "primitives": [
+      {
+        "primitiveId": "1385f8b7e95343e8",
+        "sheet": "481c93e95898b23b",
+        "name": "$1N541"
+      }
+    ]
+  },
+  {
+    "type": "warn",
+    "rule": "ATTRMATCHCODE",
+    "primitives": [
+      {
+        "primitiveId": "350a34fb73d648e4",
+        "sheet": "481c93e95898b23b",
+        "name": "U2($1I182)"
+      },
+      {
+        "primitiveId": "e50da5867a994bf8",
+        "sheet": "481c93e95898b23b",
+        "name": "Q1($1I222)"
+      },
+      {
+        "primitiveId": "8c8cee27cdc0447d",
+        "sheet": "481c93e95898b23b",
+        "name": "U5($1I226)"
+      },
+      {
+        "primitiveId": "e9805e6551224ad6",
+        "sheet": "481c93e95898b23b",
+        "name": "U3($1I227)"
+      },
+      {
+        "primitiveId": "583248ad6c6940cf",
+        "sheet": "481c93e95898b23b",
+        "name": "U1($1I228)"
+      },
+      {
+        "primitiveId": "07a64b3131ad4f55",
+        "sheet": "481c93e95898b23b",
+        "name": "SW1($1I229)"
+      },
+      {
+        "primitiveId": "dccd69d7db8e4dce",
+        "sheet": "481c93e95898b23b",
+        "name": "SW2($1I230)"
+      },
+      {
+        "primitiveId": "0f276a341bf141ba",
+        "sheet": "481c93e95898b23b",
+        "name": "J7($1I234)"
+      },
+      {
+        "primitiveId": "b14c44a0ecd94e00",
+        "sheet": "481c93e95898b23b",
+        "name": "X1($1I236)"
+      },
+      {
+        "primitiveId": "71c6eb9d6bba2206",
+        "sheet": "481c93e95898b23b",
+        "name": "J2($1I238)"
+      },
+      {
+        "primitiveId": "14ddf513a98f4276",
+        "sheet": "481c93e95898b23b",
+        "name": "R12($1I239)"
+      },
+      {
+        "primitiveId": "49313270e75a96d3",
+        "sheet": "481c93e95898b23b",
+        "name": "R14($1I240)"
+      },
+      {
+        "primitiveId": "3fafd893c7db141b",
+        "sheet": "481c93e95898b23b",
+        "name": "J4($1I241)"
+      }
+    ]
+  }
+]

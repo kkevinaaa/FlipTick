@@ -1,0 +1,54 @@
+[
+  {
+    "test": "real_idle_5_2",
+    "observed_motion_hz": 18.51,
+    "max_motion_age": 0.125,
+    "max_sample_age": 0.135,
+    "max_state_age": 0.203,
+    "max_ack_seconds": 0.109,
+    "max_queue_bytes": 311,
+    "min_sample_hz": 39,
+    "max_frames_hz": 2,
+    "max_motion_gap_ms": 160
+  },
+  {
+    "test": "countdown_5_2",
+    "observed_motion_hz": 9.19,
+    "max_motion_age": 0.156,
+    "max_sample_age": 0.14,
+    "max_state_age": 0.235,
+    "max_ack_seconds": 0.11,
+    "max_queue_bytes": 118,
+    "min_sample_hz": 21,
+    "max_frames_hz": 5,
+    "max_motion_gap_ms": 201
+  },
+  {
+    "test": "countdown_10_5",
+    "observed_motion_hz": 7.13,
+    "max_motion_age": 0.157,
+    "max_sample_age": 0.144,
+    "max_state_age": 0.282,
+    "max_ack_seconds": 0.172,
+    "max_queue_bytes": 119,
+    "min_sample_hz": 10.98901081,
+    "max_frames_hz": 7,
+    "max_motion_gap_ms": 165
+  },
+  {
+    "test": "countdown_20_5",
+    "observed_motion_hz": 6.79,
+    "max_motion_age": 0.25,
+    "max_sample_age": 0.144,
+    "max_state_age": 0.282,
+    "max_ack_seconds": 0.156,
+    "max_queue_bytes": 119,
+    "min_sample_hz": 10.90188408,
+    "max_frames_hz": 7,
+    "max_motion_gap_ms": 285
+  },
+  {
+    "test": "restore_command_under_load",
+    "seconds": 0.063
+  }
+]

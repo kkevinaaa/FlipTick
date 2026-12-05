@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "command": [
+        "F:\\Project\\FlipTick\\tools\\.venv\\Scripts\\pip.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "pip 24.2 from F:\\Project\\FlipTick\\tools\\.venv\\Lib\\site-packages\\pip (python 3.12)",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "F:\\Project\\FlipTick\\tools\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "F:\\Project\\FlipTick\\tools\\.venv\\Scripts\\python.exe",
+        "F:\\Project\\FlipTick\\tools\\analyze_sc7_recordings.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: analyze_sc7_recordings.py [-h] dataset\n\npositional arguments:\n  dataset\n\noptions:\n  -h, --help  show this help message and exit",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "F:\\Project\\FlipTick\\tools\\.venv\\Scripts\\python.exe",
+        "F:\\Project\\FlipTick\\tools\\compare_sc7_sessions.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": "usage: compare_sc7_sessions.py [-h] previous current\n\npositional arguments:\n  previous\n  current\n\noptions:\n  -h, --help  show this help message and exit",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "F:\\Project\\FlipTick\\tools\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from PIL import Image; plt.plot(np.arange(3), np.arange(3)**2); plt.savefig('tmp/workspace_migration_20261202/plot-smoke.png'); Image.open('tmp/workspace_migration_20261202/plot-smoke.png').verify(); print('numpy, matplotlib, Pillow: OK')"
+      ],
+      "exit_code": 0,
+      "stdout": "numpy, matplotlib, Pillow: OK",
+      "stderr": ""
+    }
+  ],
+  "versions_unchanged": true,
+  "stale_launchers": [],
+  "modified_scripts_syntax": "OK"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "frame": "portrait_before",
+    "vertical_center": 57.5
+  },
+  {
+    "frame": "portrait_after_2",
+    "vertical_center": 63.5
+  },
+  {
+    "frame": "portrait_after_4",
+    "vertical_center": 63.5
+  },
+  {
+    "frame": "portrait_ready_2",
+    "vertical_center": 63.5
+  },
+  {
+    "frame": "portrait_ready_4",
+    "vertical_center": 63.5
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "seconds": 12.01600000000326,
+  "total_bytes": 164791,
+  "bytes_per_second": 13714.297603192019,
+  "packets": {
+    "motion": {
+      "count": 300,
+      "bytes": 74700,
+      "min": 249,
+      "max": 249,
+      "hz": 24.966711051923987,
+      "bytes_per_second": 6216.711051929073
+    },
+    "state": {
+      "count": 60,
+      "bytes": 89155,
+      "min": 780,
+      "max": 2900,
+      "hz": 4.993342210384797,
+      "bytes_per_second": 7419.690412780943
+    }
+  },
+  "mirror_packets": 20,
+  "max_queue": 0,
+  "coalesced_delta": 0
+}

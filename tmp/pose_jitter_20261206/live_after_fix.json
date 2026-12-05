@@ -1,0 +1,2786 @@
+[
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 634926,
+    "sample_ms": 634911,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4659,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31135,
+    "g": [
+      -0.051757813,
+      0.150390625,
+      -0.888671875
+    ],
+    "raw": [
+      -848,
+      2464,
+      -14560
+    ],
+    "calibrated_g": [
+      -0.040039063,
+      0.023575639,
+      -1.033398867
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635006,
+    "sample_ms": 634991,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4739,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31139,
+    "g": [
+      -0.064453125,
+      0.149414063,
+      -0.899414063
+    ],
+    "raw": [
+      -1056,
+      2448,
+      -14736
+    ],
+    "calibrated_g": [
+      -0.052734375,
+      0.022593319,
+      -1.044204354
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635046,
+    "sample_ms": 635031,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4779,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31141,
+    "g": [
+      -0.055664063,
+      0.173828125,
+      -0.893554688
+    ],
+    "raw": [
+      -912,
+      2848,
+      -14640
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.047151279,
+      -1.038310409
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635126,
+    "sample_ms": 635111,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4859,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31145,
+    "g": [
+      -0.0625,
+      0.155273438,
+      -0.896484375
+    ],
+    "raw": [
+      -1024,
+      2544,
+      -14688
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.02848723,
+      -1.041257381
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635206,
+    "sample_ms": 635195,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4939,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31149,
+    "g": [
+      -0.060546875,
+      0.1640625,
+      -0.911132813
+    ],
+    "raw": [
+      -992,
+      2688,
+      -14928
+    ],
+    "calibrated_g": [
+      -0.048828125,
+      0.037328094,
+      -1.055992126
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635246,
+    "sample_ms": 635235,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 4979,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31151,
+    "g": [
+      -0.0546875,
+      0.146484375,
+      -0.87109375
+    ],
+    "raw": [
+      -896,
+      2400,
+      -14272
+    ],
+    "calibrated_g": [
+      -0.04296875,
+      0.019646365,
+      -1.015717149
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635286,
+    "sample_ms": 635275,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5019,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31153,
+    "g": [
+      -0.05859375,
+      0.166015625,
+      -0.8984375
+    ],
+    "raw": [
+      -960,
+      2720,
+      -14720
+    ],
+    "calibrated_g": [
+      -0.046875,
+      0.03929273,
+      -1.043221951
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635326,
+    "sample_ms": 635315,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5059,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31155,
+    "g": [
+      -0.053710938,
+      0.157226563,
+      -0.887695313
+    ],
+    "raw": [
+      -880,
+      2576,
+      -14544
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.030451866,
+      -1.032416463
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635406,
+    "sample_ms": 635396,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5139,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31159,
+    "g": [
+      -0.048828125,
+      0.17578125,
+      -0.890625
+    ],
+    "raw": [
+      -800,
+      2880,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.037109375,
+      0.049115915,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635446,
+    "sample_ms": 635436,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5179,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31161,
+    "g": [
+      -0.0625,
+      0.15625,
+      -0.908203125
+    ],
+    "raw": [
+      -1024,
+      2560,
+      -14880
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.029469548,
+      -1.053045154
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635486,
+    "sample_ms": 635481,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5219,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31163,
+    "g": [
+      -0.053710938,
+      0.139648438,
+      -0.901367188
+    ],
+    "raw": [
+      -880,
+      2288,
+      -14768
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.012770138,
+      -1.046168923
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635526,
+    "sample_ms": 635521,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5259,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31165,
+    "g": [
+      -0.041015625,
+      0.168945313,
+      -0.884765625
+    ],
+    "raw": [
+      -672,
+      2768,
+      -14496
+    ],
+    "calibrated_g": [
+      -0.029296875,
+      0.042239685,
+      -1.02946949
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635566,
+    "sample_ms": 635561,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5299,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31167,
+    "g": [
+      -0.041015625,
+      0.166992188,
+      -0.889648438
+    ],
+    "raw": [
+      -672,
+      2736,
+      -14576
+    ],
+    "calibrated_g": [
+      -0.029296875,
+      0.040275048,
+      -1.034381151
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635606,
+    "sample_ms": 635601,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5339,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31169,
+    "g": [
+      -0.052734375,
+      0.168945313,
+      -0.897460938
+    ],
+    "raw": [
+      -864,
+      2768,
+      -14704
+    ],
+    "calibrated_g": [
+      -0.041015625,
+      0.042239685,
+      -1.042239666
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635646,
+    "sample_ms": 635641,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5379,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31171,
+    "g": [
+      -0.067382813,
+      0.153320313,
+      -0.890625
+    ],
+    "raw": [
+      -1104,
+      2512,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.055664063,
+      0.026522594,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635726,
+    "sample_ms": 635721,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5459,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31175,
+    "g": [
+      -0.0625,
+      0.149414063,
+      -0.873046875
+    ],
+    "raw": [
+      -1024,
+      2448,
+      -14304
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.022593319,
+      -1.017681718
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635846,
+    "sample_ms": 635845,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5579,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31181,
+    "g": [
+      -0.077148438,
+      0.143554688,
+      -0.899414063
+    ],
+    "raw": [
+      -1264,
+      2352,
+      -14736
+    ],
+    "calibrated_g": [
+      -0.065429688,
+      0.016699411,
+      -1.044204354
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635886,
+    "sample_ms": 635885,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5619,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31183,
+    "g": [
+      -0.048828125,
+      0.158203125,
+      -0.891601563
+    ],
+    "raw": [
+      -800,
+      2592,
+      -14608
+    ],
+    "calibrated_g": [
+      -0.037109375,
+      0.031434186,
+      -1.03634572
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 635966,
+    "sample_ms": 635966,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5699,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31187,
+    "g": [
+      -0.067382813,
+      0.15234375,
+      -0.905273438
+    ],
+    "raw": [
+      -1104,
+      2496,
+      -14832
+    ],
+    "calibrated_g": [
+      -0.055664063,
+      0.025540275,
+      -1.050098181
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636006,
+    "sample_ms": 635986,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5739,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31188,
+    "g": [
+      -0.081054688,
+      0.149414063,
+      -0.892578125
+    ],
+    "raw": [
+      -1328,
+      2448,
+      -14624
+    ],
+    "calibrated_g": [
+      -0.069335938,
+      0.022593319,
+      -1.037328124
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636046,
+    "sample_ms": 636031,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5779,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31190,
+    "g": [
+      -0.073242188,
+      0.1484375,
+      -0.900390625
+    ],
+    "raw": [
+      -1200,
+      2432,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.061523438,
+      0.021611001,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636126,
+    "sample_ms": 636111,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5859,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31194,
+    "g": [
+      -0.045898438,
+      0.166015625,
+      -0.90234375
+    ],
+    "raw": [
+      -752,
+      2720,
+      -14784
+    ],
+    "calibrated_g": [
+      -0.034179688,
+      0.03929273,
+      -1.047151327
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636166,
+    "sample_ms": 636151,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5899,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31196,
+    "g": [
+      -0.05078125,
+      0.165039063,
+      -0.879882813
+    ],
+    "raw": [
+      -832,
+      2704,
+      -14416
+    ],
+    "calibrated_g": [
+      -0.0390625,
+      0.038310412,
+      -1.024557948
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636206,
+    "sample_ms": 636191,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5939,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31198,
+    "g": [
+      -0.051757813,
+      0.153320313,
+      -0.889648438
+    ],
+    "raw": [
+      -848,
+      2512,
+      -14576
+    ],
+    "calibrated_g": [
+      -0.040039063,
+      0.026522594,
+      -1.034381151
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636246,
+    "sample_ms": 636231,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 5979,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31200,
+    "g": [
+      -0.0625,
+      0.153320313,
+      -0.884765625
+    ],
+    "raw": [
+      -1024,
+      2512,
+      -14496
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.026522594,
+      -1.02946949
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636286,
+    "sample_ms": 636271,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6019,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31202,
+    "g": [
+      -0.071289063,
+      0.157226563,
+      -0.901367188
+    ],
+    "raw": [
+      -1168,
+      2576,
+      -14768
+    ],
+    "calibrated_g": [
+      -0.059570313,
+      0.030451866,
+      -1.046168923
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636326,
+    "sample_ms": 636311,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6059,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31204,
+    "g": [
+      -0.053710938,
+      0.163085938,
+      -0.877929688
+    ],
+    "raw": [
+      -880,
+      2672,
+      -14384
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.036345776,
+      -1.022593379
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636447,
+    "sample_ms": 636436,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6180,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31210,
+    "g": [
+      -0.056640625,
+      0.166992188,
+      -0.884765625
+    ],
+    "raw": [
+      -928,
+      2736,
+      -14496
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.040275048,
+      -1.02946949
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636487,
+    "sample_ms": 636476,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6220,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31212,
+    "g": [
+      -0.06640625,
+      0.150390625,
+      -0.90625
+    ],
+    "raw": [
+      -1088,
+      2464,
+      -14848
+    ],
+    "calibrated_g": [
+      -0.0546875,
+      0.023575639,
+      -1.051080585
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636567,
+    "sample_ms": 636556,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6300,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31216,
+    "g": [
+      -0.052734375,
+      0.145507813,
+      -0.900390625
+    ],
+    "raw": [
+      -864,
+      2384,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.041015625,
+      0.018664047,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636607,
+    "sample_ms": 636596,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6340,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31218,
+    "g": [
+      -0.041992188,
+      0.155273438,
+      -0.8984375
+    ],
+    "raw": [
+      -688,
+      2544,
+      -14720
+    ],
+    "calibrated_g": [
+      -0.030273438,
+      0.02848723,
+      -1.043221951
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636647,
+    "sample_ms": 636641,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6380,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31220,
+    "g": [
+      -0.0625,
+      0.162109375,
+      -0.875
+    ],
+    "raw": [
+      -1024,
+      2656,
+      -14336
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.035363458,
+      -1.019646406
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636687,
+    "sample_ms": 636681,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6420,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31222,
+    "g": [
+      -0.045898438,
+      0.147460938,
+      -0.875976563
+    ],
+    "raw": [
+      -752,
+      2416,
+      -14352
+    ],
+    "calibrated_g": [
+      -0.034179688,
+      0.020628683,
+      -1.020628691
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636767,
+    "sample_ms": 636761,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6500,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31226,
+    "g": [
+      -0.056640625,
+      0.155273438,
+      -0.880859375
+    ],
+    "raw": [
+      -928,
+      2544,
+      -14432
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.02848723,
+      -1.025540233
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636807,
+    "sample_ms": 636801,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6540,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31228,
+    "g": [
+      -0.053710938,
+      0.162109375,
+      -0.893554688
+    ],
+    "raw": [
+      -880,
+      2656,
+      -14640
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.035363458,
+      -1.038310409
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636847,
+    "sample_ms": 636841,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6580,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31230,
+    "g": [
+      -0.061523438,
+      0.149414063,
+      -0.890625
+    ],
+    "raw": [
+      -1008,
+      2448,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.049804688,
+      0.022593319,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 636927,
+    "sample_ms": 636926,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6660,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31234,
+    "g": [
+      -0.0703125,
+      0.161132813,
+      -0.901367188
+    ],
+    "raw": [
+      -1152,
+      2640,
+      -14768
+    ],
+    "calibrated_g": [
+      -0.05859375,
+      0.03438114,
+      -1.046168923
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637007,
+    "sample_ms": 637005,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6740,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31238,
+    "g": [
+      -0.0625,
+      0.165039063,
+      -0.881835938
+    ],
+    "raw": [
+      -1024,
+      2704,
+      -14448
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.038310412,
+      -1.026522636
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637087,
+    "sample_ms": 637085,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6820,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31242,
+    "g": [
+      -0.075195313,
+      0.163085938,
+      -0.900390625
+    ],
+    "raw": [
+      -1232,
+      2672,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.063476563,
+      0.036345776,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637127,
+    "sample_ms": 637105,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6860,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31243,
+    "g": [
+      -0.051757813,
+      0.147460938,
+      -0.884765625
+    ],
+    "raw": [
+      -848,
+      2416,
+      -14496
+    ],
+    "calibrated_g": [
+      -0.040039063,
+      0.020628683,
+      -1.02946949
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637207,
+    "sample_ms": 637191,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6940,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31247,
+    "g": [
+      -0.052734375,
+      0.1640625,
+      -0.891601563
+    ],
+    "raw": [
+      -864,
+      2688,
+      -14608
+    ],
+    "calibrated_g": [
+      -0.041015625,
+      0.037328094,
+      -1.03634572
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637247,
+    "sample_ms": 637231,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 6980,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31249,
+    "g": [
+      -0.060546875,
+      0.163085938,
+      -0.889648438
+    ],
+    "raw": [
+      -992,
+      2672,
+      -14576
+    ],
+    "calibrated_g": [
+      -0.048828125,
+      0.036345776,
+      -1.034381151
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637287,
+    "sample_ms": 637271,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7020,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31251,
+    "g": [
+      -0.05078125,
+      0.159179688,
+      -0.885742188
+    ],
+    "raw": [
+      -832,
+      2608,
+      -14512
+    ],
+    "calibrated_g": [
+      -0.0390625,
+      0.032416504,
+      -1.030451894
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637327,
+    "sample_ms": 637311,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7060,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31253,
+    "g": [
+      -0.038085938,
+      0.163085938,
+      -0.89453125
+    ],
+    "raw": [
+      -624,
+      2672,
+      -14656
+    ],
+    "calibrated_g": [
+      -0.026367188,
+      0.036345776,
+      -1.039292693
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637367,
+    "sample_ms": 637351,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7100,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31255,
+    "g": [
+      -0.0703125,
+      0.16015625,
+      -0.881835938
+    ],
+    "raw": [
+      -1152,
+      2624,
+      -14448
+    ],
+    "calibrated_g": [
+      -0.05859375,
+      0.033398822,
+      -1.026522636
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637447,
+    "sample_ms": 637431,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7180,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31259,
+    "g": [
+      -0.07421875,
+      0.153320313,
+      -0.88671875
+    ],
+    "raw": [
+      -1216,
+      2512,
+      -14528
+    ],
+    "calibrated_g": [
+      -0.0625,
+      0.026522594,
+      -1.031434178
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637487,
+    "sample_ms": 637476,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7220,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31261,
+    "g": [
+      -0.052734375,
+      0.14453125,
+      -0.905273438
+    ],
+    "raw": [
+      -864,
+      2368,
+      -14832
+    ],
+    "calibrated_g": [
+      -0.041015625,
+      0.017681729,
+      -1.050098181
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637527,
+    "sample_ms": 637516,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7260,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31263,
+    "g": [
+      -0.07421875,
+      0.158203125,
+      -0.896484375
+    ],
+    "raw": [
+      -1216,
+      2592,
+      -14688
+    ],
+    "calibrated_g": [
+      -0.0625,
+      0.031434186,
+      -1.041257381
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637607,
+    "sample_ms": 637595,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7340,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31267,
+    "g": [
+      -0.045898438,
+      0.157226563,
+      -0.900390625
+    ],
+    "raw": [
+      -752,
+      2576,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.034179688,
+      0.030451866,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637647,
+    "sample_ms": 637635,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7380,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31269,
+    "g": [
+      -0.055664063,
+      0.163085938,
+      -0.91015625
+    ],
+    "raw": [
+      -912,
+      2672,
+      -14912
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.036345776,
+      -1.055009842
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637687,
+    "sample_ms": 637675,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7420,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31271,
+    "g": [
+      -0.064453125,
+      0.170898438,
+      -0.88671875
+    ],
+    "raw": [
+      -1056,
+      2800,
+      -14528
+    ],
+    "calibrated_g": [
+      -0.052734375,
+      0.044204321,
+      -1.031434178
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637727,
+    "sample_ms": 637720,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7460,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31273,
+    "g": [
+      -0.064453125,
+      0.146484375,
+      -0.888671875
+    ],
+    "raw": [
+      -1056,
+      2400,
+      -14560
+    ],
+    "calibrated_g": [
+      -0.052734375,
+      0.019646365,
+      -1.033398867
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637767,
+    "sample_ms": 637761,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7500,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31275,
+    "g": [
+      -0.055664063,
+      0.154296875,
+      -0.8984375
+    ],
+    "raw": [
+      -912,
+      2528,
+      -14720
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.027504912,
+      -1.043221951
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637807,
+    "sample_ms": 637801,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7540,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31277,
+    "g": [
+      -0.0625,
+      0.142578125,
+      -0.895507813
+    ],
+    "raw": [
+      -1024,
+      2336,
+      -14672
+    ],
+    "calibrated_g": [
+      -0.05078125,
+      0.015717093,
+      -1.040275097
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637887,
+    "sample_ms": 637881,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7620,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31281,
+    "g": [
+      -0.051757813,
+      0.1484375,
+      -0.891601563
+    ],
+    "raw": [
+      -848,
+      2432,
+      -14608
+    ],
+    "calibrated_g": [
+      -0.040039063,
+      0.021611001,
+      -1.03634572
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637927,
+    "sample_ms": 637921,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7660,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31283,
+    "g": [
+      -0.059570313,
+      0.149414063,
+      -0.89453125
+    ],
+    "raw": [
+      -976,
+      2448,
+      -14656
+    ],
+    "calibrated_g": [
+      -0.047851563,
+      0.022593319,
+      -1.039292693
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 637967,
+    "sample_ms": 637961,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7700,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31285,
+    "g": [
+      -0.056640625,
+      0.15234375,
+      -0.88671875
+    ],
+    "raw": [
+      -928,
+      2496,
+      -14528
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.025540275,
+      -1.031434178
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638007,
+    "sample_ms": 638001,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7740,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31287,
+    "g": [
+      -0.056640625,
+      0.155273438,
+      -0.893554688
+    ],
+    "raw": [
+      -928,
+      2544,
+      -14640
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.02848723,
+      -1.038310409
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638087,
+    "sample_ms": 638086,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7820,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31291,
+    "g": [
+      -0.053710938,
+      0.163085938,
+      -0.890625
+    ],
+    "raw": [
+      -880,
+      2672,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.036345776,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638127,
+    "sample_ms": 638126,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7860,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31293,
+    "g": [
+      -0.067382813,
+      0.163085938,
+      -0.8984375
+    ],
+    "raw": [
+      -1104,
+      2672,
+      -14720
+    ],
+    "calibrated_g": [
+      -0.055664063,
+      0.036345776,
+      -1.043221951
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638207,
+    "sample_ms": 638205,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 7940,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31297,
+    "g": [
+      -0.060546875,
+      0.166992188,
+      -0.874023438
+    ],
+    "raw": [
+      -992,
+      2736,
+      -14320
+    ],
+    "calibrated_g": [
+      -0.048828125,
+      0.040275048,
+      -1.018664002
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638287,
+    "sample_ms": 638265,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8020,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31300,
+    "g": [
+      -0.061523438,
+      0.1484375,
+      -0.89453125
+    ],
+    "raw": [
+      -1008,
+      2432,
+      -14656
+    ],
+    "calibrated_g": [
+      -0.049804688,
+      0.021611001,
+      -1.039292693
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638327,
+    "sample_ms": 638310,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8060,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31302,
+    "g": [
+      -0.060546875,
+      0.169921875,
+      -0.885742188
+    ],
+    "raw": [
+      -992,
+      2784,
+      -14512
+    ],
+    "calibrated_g": [
+      -0.048828125,
+      0.043222003,
+      -1.030451894
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638407,
+    "sample_ms": 638390,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8140,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31306,
+    "g": [
+      -0.08203125,
+      0.149414063,
+      -0.916015625
+    ],
+    "raw": [
+      -1344,
+      2448,
+      -15008
+    ],
+    "calibrated_g": [
+      -0.0703125,
+      0.022593319,
+      -1.060903788
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638447,
+    "sample_ms": 638430,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8180,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31308,
+    "g": [
+      -0.041992188,
+      0.153320313,
+      -0.885742188
+    ],
+    "raw": [
+      -688,
+      2512,
+      -14512
+    ],
+    "calibrated_g": [
+      -0.030273438,
+      0.026522594,
+      -1.030451894
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638487,
+    "sample_ms": 638470,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8220,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31310,
+    "g": [
+      -0.055664063,
+      0.15234375,
+      -0.903320313
+    ],
+    "raw": [
+      -912,
+      2496,
+      -14800
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.025540275,
+      -1.048133612
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638527,
+    "sample_ms": 638510,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8260,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31312,
+    "g": [
+      -0.052734375,
+      0.154296875,
+      -0.890625
+    ],
+    "raw": [
+      -864,
+      2528,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.041015625,
+      0.027504912,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638567,
+    "sample_ms": 638550,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8300,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31314,
+    "g": [
+      -0.044921875,
+      0.159179688,
+      -0.88671875
+    ],
+    "raw": [
+      -736,
+      2608,
+      -14528
+    ],
+    "calibrated_g": [
+      -0.033203125,
+      0.032416504,
+      -1.031434178
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638607,
+    "sample_ms": 638592,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8340,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31316,
+    "g": [
+      -0.065429688,
+      0.154296875,
+      -0.900390625
+    ],
+    "raw": [
+      -1072,
+      2528,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.053710938,
+      0.027504912,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638647,
+    "sample_ms": 638632,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8380,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31318,
+    "g": [
+      -0.051757813,
+      0.15625,
+      -0.89453125
+    ],
+    "raw": [
+      -848,
+      2560,
+      -14656
+    ],
+    "calibrated_g": [
+      -0.040039063,
+      0.029469548,
+      -1.039292693
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638687,
+    "sample_ms": 638672,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8420,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31320,
+    "g": [
+      -0.05078125,
+      0.168945313,
+      -0.883789063
+    ],
+    "raw": [
+      -832,
+      2768,
+      -14480
+    ],
+    "calibrated_g": [
+      -0.0390625,
+      0.042239685,
+      -1.028487206
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638727,
+    "sample_ms": 638717,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8460,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31322,
+    "g": [
+      -0.043945313,
+      0.151367188,
+      -0.900390625
+    ],
+    "raw": [
+      -720,
+      2480,
+      -14752
+    ],
+    "calibrated_g": [
+      -0.032226563,
+      0.024557957,
+      -1.045186639
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638767,
+    "sample_ms": 638757,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8500,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31324,
+    "g": [
+      -0.053710938,
+      0.1484375,
+      -0.885742188
+    ],
+    "raw": [
+      -880,
+      2432,
+      -14512
+    ],
+    "calibrated_g": [
+      -0.041992188,
+      0.021611001,
+      -1.030451894
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638847,
+    "sample_ms": 638836,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8580,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31328,
+    "g": [
+      -0.063476563,
+      0.158203125,
+      -0.90234375
+    ],
+    "raw": [
+      -1040,
+      2592,
+      -14784
+    ],
+    "calibrated_g": [
+      -0.051757813,
+      0.031434186,
+      -1.047151327
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638887,
+    "sample_ms": 638876,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8620,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31330,
+    "g": [
+      -0.073242188,
+      0.166015625,
+      -0.887695313
+    ],
+    "raw": [
+      -1200,
+      2720,
+      -14544
+    ],
+    "calibrated_g": [
+      -0.061523438,
+      0.03929273,
+      -1.032416463
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 638967,
+    "sample_ms": 638962,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8700,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31334,
+    "g": [
+      -0.056640625,
+      0.1640625,
+      -0.890625
+    ],
+    "raw": [
+      -928,
+      2688,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.037328094,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639007,
+    "sample_ms": 639002,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8740,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31336,
+    "g": [
+      -0.047851563,
+      0.15625,
+      -0.887695313
+    ],
+    "raw": [
+      -784,
+      2560,
+      -14544
+    ],
+    "calibrated_g": [
+      -0.036132813,
+      0.029469548,
+      -1.032416463
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639047,
+    "sample_ms": 639042,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8780,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31338,
+    "g": [
+      -0.078125,
+      0.15625,
+      -0.899414063
+    ],
+    "raw": [
+      -1280,
+      2560,
+      -14736
+    ],
+    "calibrated_g": [
+      -0.06640625,
+      0.029469548,
+      -1.044204354
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639087,
+    "sample_ms": 639082,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8820,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31340,
+    "g": [
+      -0.047851563,
+      0.159179688,
+      -0.881835938
+    ],
+    "raw": [
+      -784,
+      2608,
+      -14448
+    ],
+    "calibrated_g": [
+      -0.036132813,
+      0.032416504,
+      -1.026522636
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639127,
+    "sample_ms": 639122,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8860,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31342,
+    "g": [
+      -0.067382813,
+      0.163085938,
+      -0.897460938
+    ],
+    "raw": [
+      -1104,
+      2672,
+      -14704
+    ],
+    "calibrated_g": [
+      -0.055664063,
+      0.036345776,
+      -1.042239666
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639167,
+    "sample_ms": 639162,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8900,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31344,
+    "g": [
+      -0.061523438,
+      0.157226563,
+      -0.888671875
+    ],
+    "raw": [
+      -1008,
+      2576,
+      -14560
+    ],
+    "calibrated_g": [
+      -0.049804688,
+      0.030451866,
+      -1.033398867
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639247,
+    "sample_ms": 639242,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 8980,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31348,
+    "g": [
+      -0.056640625,
+      0.163085938,
+      -0.8984375
+    ],
+    "raw": [
+      -928,
+      2672,
+      -14720
+    ],
+    "calibrated_g": [
+      -0.044921875,
+      0.036345776,
+      -1.043221951
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639287,
+    "sample_ms": 639267,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9020,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31349,
+    "g": [
+      -0.071289063,
+      0.157226563,
+      -0.887695313
+    ],
+    "raw": [
+      -1168,
+      2576,
+      -14544
+    ],
+    "calibrated_g": [
+      -0.059570313,
+      0.030451866,
+      -1.032416463
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639327,
+    "sample_ms": 639307,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9060,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31351,
+    "g": [
+      -0.061523438,
+      0.154296875,
+      -0.872070313
+    ],
+    "raw": [
+      -1008,
+      2528,
+      -14288
+    ],
+    "calibrated_g": [
+      -0.049804688,
+      0.027504912,
+      -1.016699433
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639407,
+    "sample_ms": 639406,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9140,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31356,
+    "g": [
+      -0.059570313,
+      0.147460938,
+      -0.88671875
+    ],
+    "raw": [
+      -976,
+      2416,
+      -14528
+    ],
+    "calibrated_g": [
+      -0.047851563,
+      0.020628683,
+      -1.031434178
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639487,
+    "sample_ms": 639466,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9220,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31359,
+    "g": [
+      -0.080078125,
+      0.165039063,
+      -0.897460938
+    ],
+    "raw": [
+      -1312,
+      2704,
+      -14704
+    ],
+    "calibrated_g": [
+      -0.068359375,
+      0.038310412,
+      -1.042239666
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639527,
+    "sample_ms": 639511,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9260,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31361,
+    "g": [
+      -0.055664063,
+      0.168945313,
+      -0.890625
+    ],
+    "raw": [
+      -912,
+      2768,
+      -14592
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.042239685,
+      -1.035363436
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639607,
+    "sample_ms": 639592,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9340,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31365,
+    "g": [
+      -0.063476563,
+      0.14453125,
+      -0.883789063
+    ],
+    "raw": [
+      -1040,
+      2368,
+      -14480
+    ],
+    "calibrated_g": [
+      -0.051757813,
+      0.017681729,
+      -1.028487206
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639647,
+    "sample_ms": 639632,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9380,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31367,
+    "g": [
+      -0.059570313,
+      0.15625,
+      -0.891601563
+    ],
+    "raw": [
+      -976,
+      2560,
+      -14608
+    ],
+    "calibrated_g": [
+      -0.047851563,
+      0.029469548,
+      -1.03634572
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639687,
+    "sample_ms": 639672,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9420,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31369,
+    "g": [
+      -0.059570313,
+      0.15234375,
+      -0.881835938
+    ],
+    "raw": [
+      -976,
+      2496,
+      -14448
+    ],
+    "calibrated_g": [
+      -0.047851563,
+      0.025540275,
+      -1.026522636
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639727,
+    "sample_ms": 639712,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9460,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31371,
+    "g": [
+      -0.059570313,
+      0.155273438,
+      -0.893554688
+    ],
+    "raw": [
+      -976,
+      2544,
+      -14640
+    ],
+    "calibrated_g": [
+      -0.047851563,
+      0.02848723,
+      -1.038310409
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639767,
+    "sample_ms": 639752,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9500,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31373,
+    "g": [
+      -0.067382813,
+      0.150390625,
+      -0.87109375
+    ],
+    "raw": [
+      -1104,
+      2464,
+      -14272
+    ],
+    "calibrated_g": [
+      -0.055664063,
+      0.023575639,
+      -1.015717149
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639847,
+    "sample_ms": 639837,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9580,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31377,
+    "g": [
+      -0.05078125,
+      0.158203125,
+      -0.893554688
+    ],
+    "raw": [
+      -832,
+      2592,
+      -14640
+    ],
+    "calibrated_g": [
+      -0.0390625,
+      0.031434186,
+      -1.038310409
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639927,
+    "sample_ms": 639917,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9660,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31381,
+    "g": [
+      -0.071289063,
+      0.155273438,
+      -0.899414063
+    ],
+    "raw": [
+      -1168,
+      2544,
+      -14736
+    ],
+    "calibrated_g": [
+      -0.059570313,
+      0.02848723,
+      -1.044204354
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 639967,
+    "sample_ms": 639957,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 9700,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": true,
+    "input_fresh": true,
+    "sample_seq": 31383,
+    "g": [
+      -0.063476563,
+      0.15625,
+      -0.889648438
+    ],
+    "raw": [
+      -1040,
+      2560,
+      -14576
+    ],
+    "calibrated_g": [
+      -0.051757813,
+      0.029469548,
+      -1.034381151
+    ]
+  },
+  {
+    "type": "motion",
+    "protocol": "fliptick-lab-v1",
+    "ms": 640007,
+    "sample_ms": 639976,
+    "mode": "real",
+    "face": 5,
+    "stable_ms": 0,
+    "tap_ms": 623409,
+    "shake_ms": 360725,
+    "settled": false,
+    "input_fresh": true,
+    "sample_seq": 31384,
+    "g": [
+      -0.075195313,
+      0.166015625,
+      -1.401367188
+    ],
+    "raw": [
+      -1232,
+      2720,
+      -22960
+    ],
+    "calibrated_g": [
+      -0.063476563,
+      0.03929273,
+      -1.549115896
+    ]
+  }
+]
