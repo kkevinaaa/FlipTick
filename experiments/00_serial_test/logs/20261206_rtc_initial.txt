@@ -1,0 +1,41 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40053b60
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5810,len:0x438
+load:0x403cc710,len:0x90c
+load:0x403ce710,len:0x2624
+entry 0x403cc710
+RTC ms=81 raw=0000E0A7060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+
+FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+I2C idle SDA=1 SCL=1
+SC7A20H id=0x11 expected=0x11 version=0x28 read_ok=1
+SC7A20H config_readback_ok=1
+alive=1 uptime_ms=1000 heap_bytes=307964 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+RTC ms=1010 raw=0000E0A8060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+XYZ_g=-0.053,+0.148,-0.863 status=0xFF
+alive=2 uptime_ms=2000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+RTC ms=2001 raw=0000E0A9060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+XYZ_g=-0.071,+0.174,-0.894 status=0xFF
+alive=3 uptime_ms=3000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+RTC ms=3001 raw=0000E0B0060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+XYZ_g=-0.054,+0.156,-0.888 status=0xFF
+alive=4 uptime_ms=4000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+RTC ms=4001 raw=0000E0B1060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+XYZ_g=-0.056,+0.165,-0.874 status=0xFF
+alive=5 uptime_ms=5000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+RTC ms=5001 raw=0000E0B2060104020500 OS=1 STOP=0 CAP12p5=0 PM=7
+XYZ_g=-0.066,+0.156,-0.889 status=0xFF

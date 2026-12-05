@@ -1,0 +1,320 @@
+[before_set] ESP-ROM:esp32c3-api1-20210207
+[before_set] Build:Feb  7 2021
+[before_set] rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+[before_set] Saved PC:0x40389580
+[before_set] SPIWP:0xee
+[before_set] mode:DIO, clock div:1
+[before_set] load:0x3fcd5810,len:0x438
+[before_set] load:0x403cc710,len:0x90c
+[before_set] load:0x403ce710,len:0x2624
+[before_set] entry 0x403cc710
+[before_set] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[before_set] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[before_set] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[before_set] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[before_set] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[before_set] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[before_set] I2C idle SDA=1 SCL=1
+[before_set] SC7A20H id=0x11 expected=0x11 version=0x28 read_ok=1
+[before_set] SC7A20H config_readback_ok=1
+[before_set] alive=1 uptime_ms=1000 heap_bytes=307964 buzzer=OFF
+[before_set] BOOT=1 LED=1 sensor_ready=1
+[before_set] RTC ms=1011 raw=8000E016260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[before_set] XYZ_g=+0.310,-0.480,-0.652 status=0xFF
+[before_set] alive=2 uptime_ms=2000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=2001 raw=8000E017260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.316,-0.313,-0.616 status=0xFF
+[run] alive=3 uptime_ms=3000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=3001 raw=8000E018260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.391,-0.631,-0.541 status=0xFF
+[run] alive=4 uptime_ms=4000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=4001 raw=8000E019260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.117,+0.037,-0.937 status=0xFF
+[run] alive=5 uptime_ms=5000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=5001 raw=8000E020260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.473,+0.067,-0.746 status=0xFF
+[run] alive=6 uptime_ms=6000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=6001 raw=8000E021260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.104,-0.156,+0.711 status=0xFF
+[run] alive=7 uptime_ms=7000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=7001 raw=8000E022260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.476,+0.545,+0.569 status=0xFF
+[run] alive=8 uptime_ms=8000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=8001 raw=8000E023260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.190,+0.728,-1.165 status=0xFF
+[run] alive=9 uptime_ms=9000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=9001 raw=8000E024260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.561,+0.344,-0.579 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=10 uptime_ms=10000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=10001 raw=8000E025260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.607,+0.168,-0.800 status=0xFF
+[run] alive=11 uptime_ms=11000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=11001 raw=8000E026260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.563,+0.031,+1.374 status=0xFF
+[run] alive=12 uptime_ms=12000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=12001 raw=8000E027260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.440,+0.239,-0.807 status=0xFF
+[run] alive=13 uptime_ms=13000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=13001 raw=8000E028260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.748,+0.582,-1.154 status=0xFF
+[run] alive=14 uptime_ms=14000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=14001 raw=8000E029260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.360,+0.120,+1.097 status=0xFF
+[run] alive=15 uptime_ms=15000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=15001 raw=8000E030260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.186,+0.126,-1.203 status=0xFF
+[run] alive=16 uptime_ms=16000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=16001 raw=8000E031260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.443,-0.175,+1.043 status=0xFF
+[run] alive=17 uptime_ms=17000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=17001 raw=8000E032260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.645,-0.285,-0.400 status=0xFF
+[run] alive=18 uptime_ms=18000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=18001 raw=8000E033260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.181,-0.460,-0.573 status=0xFF
+[run] alive=19 uptime_ms=19000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=19001 raw=8000E034260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.121,-0.058,-2.000 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=20 uptime_ms=20000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=20001 raw=8000E035260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.565,-0.038,-0.666 status=0xFF
+[run] alive=21 uptime_ms=21000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=21001 raw=8000E036260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+1.514,-0.656,+0.218 status=0xFF
+[run] alive=22 uptime_ms=22000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=22001 raw=8000E037260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+1.672,-0.539,-0.320 status=0xFF
+[run] alive=23 uptime_ms=23000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=23001 raw=8000E038260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.314,-1.559,+1.979 status=0xFF
+[run] alive=24 uptime_ms=24000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=24001 raw=8000E039260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.495,-0.533,-1.145 status=0xFF
+[run] alive=25 uptime_ms=25000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=25001 raw=8000E040260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.408,+0.009,-0.789 status=0xFF
+[run] alive=26 uptime_ms=26000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=26001 raw=8000E041260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.292,+0.374,+0.109 status=0xFF
+[run] alive=27 uptime_ms=27000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=27001 raw=8000E042260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.021,+0.444,-0.459 status=0xFF
+[run] alive=28 uptime_ms=28000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=28001 raw=8000E043260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.386,+0.459,-2.000 status=0xFF
+[run] alive=29 uptime_ms=29000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=29001 raw=8000E044260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.892,-0.448,+1.999 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=30 uptime_ms=30000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=30001 raw=8000E045260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.036,+0.657,-2.000 status=0xFF
+[run] alive=31 uptime_ms=31000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=31001 raw=8000E046260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.203,+0.085,+0.990 status=0xFF
+[run] alive=32 uptime_ms=32000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=32001 raw=8000E047260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.742,+0.229,-1.338 status=0xFF
+[run] alive=33 uptime_ms=33000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=33001 raw=8000E048260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.691,-0.100,-0.225 status=0xFF
+[run] alive=34 uptime_ms=34000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=34001 raw=8000E049260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.633,-0.398,-0.295 status=0xFF
+[run] alive=35 uptime_ms=35000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=35001 raw=8000E050260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.658,-0.204,-1.915 status=0xFF
+[run] alive=36 uptime_ms=36000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=36001 raw=8000E051260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.039,-0.106,+0.207 status=0xFF
+[run] alive=37 uptime_ms=37000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=37001 raw=8000E052260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.028,+0.759,+0.760 status=0xFF
+[run] alive=38 uptime_ms=38000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=38001 raw=8000E053260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.377,-1.071,-2.000 status=0xFF
+[run] alive=39 uptime_ms=39000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=39001 raw=8000E054260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+1.324,-0.896,-0.787 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=40 uptime_ms=40000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=40001 raw=8000E055260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.080,-0.931,+1.999 status=0xFF
+[run] alive=41 uptime_ms=41000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=41001 raw=8000E056260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-1.336,+0.454,+1.999 status=0xFF
+[run] alive=42 uptime_ms=42000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=42001 raw=8000E057260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.972,+0.097,+1.999 status=0xFF
+[run] alive=43 uptime_ms=43000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=43001 raw=8000E058260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.716,-0.599,+0.279 status=0xFF
+[run] alive=44 uptime_ms=44000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=44001 raw=8000E059260006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=+0.514,-0.378,-0.240 status=0xFF
+[run] alive=45 uptime_ms=45000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=45001 raw=8000E000270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.060,+0.154,-0.860 status=0xFF
+[run] alive=46 uptime_ms=46000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=46001 raw=8000E001270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.072,+0.208,-0.906 status=0xFF
+[run] alive=47 uptime_ms=47000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=47001 raw=8000E002270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.017,+0.164,-0.880 status=0xFF
+[run] alive=48 uptime_ms=48000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=48001 raw=8000E003270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.047,+0.157,-0.877 status=0xFF
+[run] alive=49 uptime_ms=49000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=49001 raw=8000E004270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.066,+0.173,-0.866 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=50 uptime_ms=50000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=50001 raw=8000E005270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.062,+0.165,-0.893 status=0xFF
+[run] alive=51 uptime_ms=51000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=51001 raw=8000E006270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.047,+0.147,-0.879 status=0xFF
+[run] alive=52 uptime_ms=52000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=52001 raw=8000E007270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.055,+0.160,-0.880 status=0xFF
+[run] alive=53 uptime_ms=53000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=53001 raw=8000E008270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.062,+0.169,-0.887 status=0xFF
+[run] alive=54 uptime_ms=54000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=54001 raw=8000E009270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.052,+0.158,-0.878 status=0xFF
+[run] alive=55 uptime_ms=55000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=55001 raw=8000E010270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.043,+0.150,-0.874 status=0xFF
+[run] alive=56 uptime_ms=56000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=56001 raw=8000E011270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.039,+0.172,-0.887 status=0xFF
+[run] alive=57 uptime_ms=57000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=57001 raw=8000E012270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.057,+0.150,-0.891 status=0xFF
+[run] alive=58 uptime_ms=58000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=58001 raw=8000E013270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.028,+0.177,-0.886 status=0xFF
+[run] alive=59 uptime_ms=59000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=59001 raw=8000E014270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.053,+0.166,-0.892 status=0xFF
+[run] FlipTick PCB bring-up | build Dec  6 2026 00:20:53
+[run] chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+[run] flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+[run] buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+[run] commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+[run] RTC: r read only; t<10-digit UTC epoch><newline> explicitly configure and set Beijing time
+[run] alive=60 uptime_ms=60000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=60001 raw=8000E015270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.053,+0.162,-0.873 status=0xFF
+[run] alive=61 uptime_ms=61000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=61001 raw=8000E016270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.046,+0.162,-0.891 status=0xFF
+[run] alive=62 uptime_ms=62000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=62001 raw=8000E017270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.052,+0.171,-0.896 status=0xFF
+[run] alive=63 uptime_ms=63000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=63001 raw=8000E018270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.044,+0.157,-0.885 status=0xFF
+[run] alive=64 uptime_ms=64000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=64001 raw=8000E019270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.038,+0.153,-0.901 status=0xFF
+[run] alive=65 uptime_ms=65000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=1 sensor_ready=1
+[run] RTC ms=65001 raw=8000E020270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.036,+0.170,-0.872 status=0xFF
+[run] alive=66 uptime_ms=66000 heap_bytes=307700 buzzer=OFF
+[run] BOOT=1 LED=0 sensor_ready=1
+[run] RTC ms=66001 raw=8000E021270006001226 OS=0 STOP=0 CAP12p5=1 PM=7
+[run] XYZ_g=-0.062,+0.163,-0.887 status=0xFF
+[run] alive=67 uptime_ms=67000 heap_bytes=307612 buzzer=OFF

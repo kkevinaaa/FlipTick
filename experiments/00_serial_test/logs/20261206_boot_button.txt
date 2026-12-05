@@ -1,0 +1,182 @@
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+alive=20 uptime_ms=20000 heap_bytes=307700 buzzer=OFF
+XYZ_g=-0.040,+0.163,-0.888 status=0xFF
+BOOT RELEASED uptime_ms=20085
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420003da
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5810,len:0x438
+load:0x403cc710,len:0x90c
+load:0x403ce710,len:0x2624
+entry 0x403cc710
+BOOT PRESSED uptime_ms=751
+
+FlipTick PCB bring-up | build Dec  5 2026 23:50:03
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+I2C idle SDA=1 SCL=1
+SC7A20H id=0x11 expected=0x11 version=0x28 read_ok=1
+SC7A20H config_readback_ok=1
+alive=1 uptime_ms=1000 heap_bytes=307964 buzzer=OFF
+BOOT=0 LED=1 sensor_ready=1
+XYZ no fresh data or I2C read failed
+BOOT RELEASED uptime_ms=1908
+alive=2 uptime_ms=2000 heap_bytes=307964 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.036,+0.128,-0.803 status=0xFF
+alive=3 uptime_ms=3000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.045,+0.179,-0.872 status=0xFF
+alive=4 uptime_ms=4000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.049,+0.164,-0.864 status=0xFF
+alive=5 uptime_ms=5000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.058,+0.173,-0.870 status=0xFF
+alive=6 uptime_ms=6000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.043,+0.183,-0.850 status=0xFF
+alive=7 uptime_ms=7000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.052,+0.174,-0.861 status=0xFF
+alive=8 uptime_ms=8000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.058,+0.181,-0.881 status=0xFF
+alive=9 uptime_ms=9000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.058,+0.187,-0.892 status=0xFF
+
+FlipTick PCB bring-up | build Dec  5 2026 23:50:03
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+alive=10 uptime_ms=10000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.062,+0.165,-0.867 status=0xFF
+alive=11 uptime_ms=11000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.057,+0.190,-0.854 status=0xFF
+alive=12 uptime_ms=12000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.058,+0.176,-0.866 status=0xFF
+alive=13 uptime_ms=13000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.057,+0.169,-0.880 status=0xFF
+alive=14 uptime_ms=14000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.031,+0.188,-0.888 status=0xFF
+alive=15 uptime_ms=15000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.045,+0.174,-0.865 status=0xFF
+alive=16 uptime_ms=16000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.032,+0.172,-0.883 status=0xFF
+alive=17 uptime_ms=17000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.046,+0.165,-0.877 status=0xFF
+alive=18 uptime_ms=18000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.044,+0.175,-0.860 status=0xFF
+alive=19 uptime_ms=19000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.046,+0.158,-0.864 status=0xFF
+
+FlipTick PCB bring-up | build Dec  5 2026 23:50:03
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+alive=20 uptime_ms=20000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=+0.000,+0.127,-0.896 status=0xFF
+alive=21 uptime_ms=21000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.114,+0.170,-0.862 status=0xFF
+alive=22 uptime_ms=22000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.043,+0.166,-0.883 status=0xFF
+alive=23 uptime_ms=23000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.037,+0.168,-0.877 status=0xFF
+alive=24 uptime_ms=24000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.050,+0.187,-0.861 status=0xFF
+alive=25 uptime_ms=25000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.064,+0.178,-0.854 status=0xFF
+alive=26 uptime_ms=26000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.043,+0.188,-0.869 status=0xFF
+alive=27 uptime_ms=27000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.041,+0.198,-0.878 status=0xFF
+alive=28 uptime_ms=28000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.056,+0.172,-0.872 status=0xFF
+alive=29 uptime_ms=29000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.051,+0.191,-0.875 status=0xFF
+
+FlipTick PCB bring-up | build Dec  5 2026 23:50:03
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+alive=30 uptime_ms=30000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.059,+0.165,-0.899 status=0xFF
+alive=31 uptime_ms=31000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.026,+0.168,-0.856 status=0xFF
+alive=32 uptime_ms=32000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.047,+0.182,-0.869 status=0xFF
+alive=33 uptime_ms=33000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.593,+0.220,-0.355 status=0xFF
+alive=34 uptime_ms=34000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.040,+0.154,-0.868 status=0xFF
+alive=35 uptime_ms=35000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.053,+0.167,-0.862 status=0xFF
+alive=36 uptime_ms=36000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.054,+0.136,-0.859 status=0xFF
+alive=37 uptime_ms=37000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.067,+0.152,-0.868 status=0xFF
+alive=38 uptime_ms=38000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.051,+0.137,-0.881 status=0xFF
+alive=39 uptime_ms=39000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.050,+0.147,-0.878 status=0xFF
+
+FlipTick PCB bring-up | build Dec  5 2026 23:50:03
+chip=ESP32-C3 revision=4 cores=1 cpu_mhz=160
+flash_bytes=4194304 reset_reason=0 (1=power-on, 3=software, 7=watchdog, 9=brownout)
+buzzer_gpio=6 default OFF; LED_gpio=10 heartbeat
+commands: ? identity, p ping, s sensor init, b 200ms beep, x stop; BOOT logs edges
+alive=40 uptime_ms=40000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.055,+0.152,-0.872 status=0xFF
+alive=41 uptime_ms=41000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.043,+0.156,-0.879 status=0xFF
+alive=42 uptime_ms=42000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.046,+0.146,-0.890 status=0xFF
+alive=43 uptime_ms=43000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=1 sensor_ready=1
+XYZ_g=-0.047,+0.164,-0.883 status=0xFF
+alive=44 uptime_ms=44000 heap_bytes=307700 buzzer=OFF
+BOOT=1 LED=0 sensor_ready=1
+XYZ_g=-0.050,+0.146,-0.879 status=0xFF

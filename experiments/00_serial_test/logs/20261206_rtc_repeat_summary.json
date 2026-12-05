@@ -1,0 +1,41 @@
+{
+  "samples": 65,
+  "first": {
+    "ms": 6001,
+    "host": 10280.828,
+    "time": "2026-12-06T00:23:50",
+    "os": 0,
+    "stop": 0,
+    "cap": 1,
+    "pm": 7
+  },
+  "last": {
+    "ms": 70001,
+    "host": 10344.828,
+    "time": "2026-12-06T00:24:54",
+    "os": 0,
+    "stop": 0,
+    "cap": 1,
+    "pm": 7
+  },
+  "rtc_elapsed_s": 64.0,
+  "mcu_elapsed_s": 64.0,
+  "step_min_s": 1.0,
+  "step_max_s": 1.0,
+  "minute_rollover": true,
+  "all_flags_ok": true,
+  "mcu_reset_observed": true,
+  "reopen_first": {
+    "ms": 81,
+    "host": 10345.937,
+    "time": "2026-12-06T00:24:55",
+    "os": 0,
+    "stop": 0,
+    "cap": 1,
+    "pm": 7
+  },
+  "retention_step_s": 1.0,
+  "rtc_read_failures": 0,
+  "set_ack": true,
+  "passed": true
+}
