@@ -28,7 +28,7 @@ function updatePoseTarget(m){
  poseSampleMs=stamp;
  // Hold through the near-zero midpoint of a 180-degree turn; quaternion
  // interpolation handles the subsequent direction change without NaNs.
- if(Math.hypot(...poseFiltered)>.1)setCubeTarget(poseFiltered);
+ if(Math.hypot(...poseFiltered)>.1)setCubeTarget(poseFiltered,false,Math.PI/180);
 }
 function updateIndicators(){
  const m=shownMotion(),valid=!!(snapshot.connected&&!snapshot.stale&&m?.mode==='real'&&m.input_fresh&&motionSnapshot?.connected&&!motionSnapshot.stale&&performance.now()-motionReceived<300);
@@ -183,12 +183,33 @@ function canvasSize(canvas){
 }
 function unit(v){const n=Math.hypot(...v);return n>1e-6?v.map(x=>x/n):[0,0,1]}
 function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
-// Display interpolation only: raw readings and board-side recognition stay untouched.
-function gravityQuaternion(g){
+function multiplyQuaternion(a,b){
+ return [a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],
+  a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],
+  a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],
+  a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+}
+// Transport the previous pose by the smallest gravity correction. Gravity
+// cannot measure heading; rebuilding a fixed-reference pose near -Z made
+// tiny XY noise choose a very different 180-degree rotation axis each time.
+function gravityQuaternion(g,previous=null){
  if(!g||g.length!==3||g.some(v=>!Number.isFinite(v))||Math.hypot(...g)<1e-6)return null;
  const a=unit(g);
- if(a[2]<-1+1e-10)return [0,1,0,0];
- const q=[1+a[2],a[1],-a[0],0],n=Math.hypot(...q);return q.map(v=>v/n);
+ // Start in the nearer hemisphere, so even a first sample near -Z is safe.
+ const base=previous||(a[2]<0?[0,1,0,0]:[1,0,0,0]);
+ const world=unit(rotateQuaternion(base,a));
+ const sine=Math.hypot(world[0],world[1]),cosine=Math.max(-1,Math.min(1,world[2]));
+ let correction;
+ if(sine<1e-12){
+  // An isolated exact reversal has no measured turn axis. Pick a repeatable
+  // half-turn; animation interpolation still follows a continuous arc.
+  correction=cosine<0?[0,1,0,0]:[1,0,0,0];
+ }else{
+  const half=Math.atan2(sine,cosine)/2,scale=Math.sin(half)/sine;
+  correction=[Math.cos(half),world[1]*scale,-world[0]*scale,0];
+ }
+ const q=multiplyQuaternion(correction,base),n=Math.hypot(...q);
+ return q.map(v=>v/n);
 }
 function rotateQuaternion(q,p){
  const v=q.slice(1),t=cross(v,p).map(n=>2*n),u=cross(v,t);
@@ -203,8 +224,13 @@ function interpolateQuaternion(a,b,t){
  const q=a.map((v,i)=>(v*Math.sin((1-t)*angle)+b[i]*Math.sin(t*angle))/den);
  const n=Math.hypot(...q);return q.map(v=>v/n);
 }
-function setCubeTarget(g,immediate=false){
- const q=gravityQuaternion(g);if(!q)return;
+function setCubeTarget(g,immediate=false,deadband=0){
+ if(deadband&&cubeTarget&&Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)&&Math.hypot(...g)>1e-6){
+  const world=rotateQuaternion(cubeTarget,unit(g));
+  // Compare with the last accepted pose, so slow intentional tilts accumulate.
+  if(Math.atan2(Math.hypot(world[0],world[1]),world[2])<=deadband)return;
+ }
+ const q=gravityQuaternion(g,cubeTarget);if(!q)return;
  cubeTarget=q;if(!cubeQ||immediate)cubeQ=[...q];cubeNeedsDraw=true;
 }
 function animateCube(now){
