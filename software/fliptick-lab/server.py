@@ -1,5 +1,6 @@
 """Local serial bridge for FlipTick Lab. No product state machine runs here."""
 import argparse
+import hashlib
 from collections import deque
 import json
 import mimetypes
@@ -13,6 +14,8 @@ from serial.tools import list_ports
 
 ROOT = Path(__file__).resolve().parent
 PROTOCOL = 'fliptick-lab-v1'
+# Capture at process startup: disk updates must not disguise an old process.
+SERVER_REVISION = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 class Bridge:
     def __init__(self):
@@ -225,7 +228,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
         if url.path == '/api/identity':
-            return self.send(200,dict(app=PROTOCOL))
+            return self.send(200,dict(app=PROTOCOL, server_revision=SERVER_REVISION, root=str(ROOT)))
         if url.path == '/api/ports':
             return self.send(200,dict(ports=[p.device for p in list_ports.comports()]))
         if url.path == '/api/motion':
