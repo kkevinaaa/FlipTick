@@ -1,0 +1,45 @@
+[
+  {
+    "rotation": 0,
+    "paused": false,
+    "return_ms": 5042,
+    "min_sensor_hz": 29,
+    "max_write_ms": 30,
+    "max_payload": 1024,
+    "errors": 0
+  },
+  {
+    "rotation": 1,
+    "paused": true,
+    "return_ms": 5040,
+    "min_sensor_hz": 24,
+    "max_write_ms": 30,
+    "max_payload": 1024,
+    "errors": 0
+  },
+  {
+    "rotation": 2,
+    "paused": true,
+    "return_ms": 5037,
+    "min_sensor_hz": 29.63671112,
+    "max_write_ms": 30,
+    "max_payload": 1024,
+    "errors": 0
+  },
+  {
+    "rotation": 3,
+    "paused": false,
+    "return_ms": 5050,
+    "min_sensor_hz": 29,
+    "max_write_ms": 31,
+    "max_payload": 1024,
+    "errors": 0
+  },
+  {
+    "ready_withdrawal": true,
+    "natural_finish_ms": 5000
+  },
+  {
+    "restored": true
+  }
+]

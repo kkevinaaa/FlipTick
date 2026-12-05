@@ -1,0 +1,92 @@
+Processing lab_debug (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Retrieving maximum program size .pio\build\lab_debug\firmware.elf
+Checking size .pio\build\lab_debug\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.6% (used 18400 bytes from 327680 bytes)
+Flash: [===       ]  25.1% (used 329018 bytes from 1310720 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM5
+Uploading .pio\build\lab_debug\firmware.bin
+esptool.py v4.11.0
+Serial port COM5
+Connecting...
+Chip is ESP32-C3 (QFN32) (revision v0.4)
+Features: WiFi, BLE, Embedded Flash 4MB (XMC)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 44:b1:76:15:c3:38
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x00065fff...
+SHA digest in image updated
+Compressed 13248 bytes to 9562...
+Writing at 0x00000000... (100 %)
+Wrote 13248 bytes (9562 compressed) at 0x00000000 in 0.1 seconds (effective 914.6 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.0 seconds (effective 966.9 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (effective 1414.9 kbit/s)...
+Hash of data verified.
+Compressed 350320 bytes to 199106...
+Writing at 0x00010000... (7 %)
+Writing at 0x00018b92... (15 %)
+Writing at 0x00023ad9... (23 %)
+Writing at 0x00029ec1... (30 %)
+Writing at 0x00030587... (38 %)
+Writing at 0x00036333... (46 %)
+Writing at 0x0003c98e... (53 %)
+Writing at 0x00043b6c... (61 %)
+Writing at 0x00049b12... (69 %)
+Writing at 0x0004fd98... (76 %)
+Writing at 0x00055b97... (84 %)
+Writing at 0x0005db8f... (92 %)
+Writing at 0x000647e0... (100 %)
+Wrote 350320 bytes (199106 compressed) at 0x00010000 in 1.2 seconds (effective 2352.3 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 9.19 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+lab_debug      SUCCESS   00:00:09.191
+========================= 1 succeeded in 00:00:09.191 =========================
