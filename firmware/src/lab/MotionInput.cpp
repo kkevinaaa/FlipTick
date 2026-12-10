@@ -32,9 +32,9 @@ bool MotionInput::begin() {
     reset(); return available;
 }
 void MotionInput::reset() {
-    sampled_=activity_=shake_=peak_=false; peaks_=0; axis=0; candidate=FaceId::Unknown;
-    tap_=false; tapDetector_.reset();
-    stableSince=lastActivity_=peakWindow_=0;
+    sampled_=activity_=shake_=false; axis=0; candidate=FaceId::Unknown;
+    tap_=false; tapDetector_.reset();shakeDetector_.reset();
+    stableSince=lastActivity_=0;
 }
 bool MotionInput::poll(TimeMs now) {
     if (!available || now-lastPoll_<5) return false;
@@ -69,11 +69,7 @@ void MotionInput::sample(const float* rawG, TimeMs now, bool applyCalibration) {
     for(int i=0;i<3;++i) { calibrated[i]=v[i]; filtered[i]+=alpha*(v[i]-filtered[i]); }
     activity_=continuity && (delta>.12f*activityScale_ || fabsf(magnitude-1)>.25f*activityScale_);
     if(activity_) lastActivity_=now;
-    // Exploration thresholds, not final product calibration.
-    const bool peak=fabsf(magnitude-1)>.65f;
-    if(now-peakWindow_>900) { peaks_=0; peakWindow_=now; }
-    if(peak && !peak_ && ++peaks_>=3) { shake_=true; peaks_=0; peakWindow_=now; }
-    peak_=peak;
+    shake_ |= shakeDetector_.sample(v,filtered,now);
     int next=0, strongest=0;
     for(int i=1;i<3;++i) if(fabsf(filtered[i])>fabsf(filtered[strongest])) strongest=i;
     float length=sqrtf(filtered[0]*filtered[0]+filtered[1]*filtered[1]+filtered[2]*filtered[2]);
@@ -88,8 +84,9 @@ InputFrame MotionInput::input(TimeMs now,int up,int reading) {
     result.inputUnavailable = !fresh(now);
     result.poseUnstable = !fresh(now) || !axis || now-stableSince<250;
     candidate=FaceId::Unknown;
-    if(!fresh(now)) { axis=0; stableSince=now; tap_=false; tapDetector_.reset(); return result; }
+    if(!fresh(now)) { axis=0; stableSince=now; tap_=false; tapDetector_.reset();shakeDetector_.reset(); return result; }
     result.activity=activity_ || tap_; result.shake=shake_; result.tap=tap_;
+    if(tap_)result.tapStartedAt=tapDetector_.onset();
     activity_=shake_=tap_=false;
     result.settled=axis && now-lastActivity_>=400;
     if(!up || !reading || !axis) return result;

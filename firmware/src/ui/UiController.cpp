@@ -9,6 +9,7 @@ void UiController::begin() {
 }
 
 Page UiController::pageFor(const Snapshot& s) {
+    if (s.state == AppState::Clock && s.soundNoticeActive) return Page::SoundStatus;
     switch (s.state) {
         case AppState::Ready: return Page::Ready;
         case AppState::Countdown: return Page::Countdown;

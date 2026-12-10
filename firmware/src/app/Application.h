@@ -19,8 +19,20 @@ public:
     void invalidateClock() { clock_.invalidate(); }
     const Settings& settings() const { return settings_; }
     LoadResult settingsLoadResult() const { return loadResult_; }
-    Snapshot snapshot(TimeMs now) const { return lifecycle_.snapshot(now); }
-    void resetSession(TimeMs now) { lifecycle_.begin(now); }
+    Snapshot snapshot(TimeMs now) const {
+        Snapshot s = lifecycle_.snapshot(now);
+        s.soundNoticeActive = s.state == AppState::Clock && now < soundNoticeUntil_;
+        return s;
+    }
+    void resetSession(TimeMs now) { lifecycle_.begin(now); soundNoticeUntil_ = 0; }
+    SaveResult setSoundVolume(uint8_t volume, TimeMs now) {
+        return saveSound(settings_.alarmEnabled, volume, now, false);
+    }
+    bool buzzerAvailable() const { return buzzer_.available(); }
+    bool buzzerOn() const { return buzzer_.on(); }
+    uint8_t buzzerDuty() const { return buzzer_.duty(); }
+    uint32_t buzzerPulses() const { return buzzer_.pulses(); }
+    bool soundStorageError() const { return soundStorageError_; }
     // Lab display override: applies immediately, without changing persisted settings.
     bool setScreenOffSeconds(uint32_t seconds, TimeMs now) {
         if (seconds < 5 || seconds > 60) return false;
@@ -30,6 +42,9 @@ public:
     uint32_t screenOffSeconds() const { return lifecycle_.screenOffMs() / 1000; }
     uint32_t completionSeconds() const { return lifecycle_.completionMs() / 1000; }
 private:
+    SaveResult saveSound(bool enabled, uint8_t volume, TimeMs now, bool feedback);
+    TimeMs soundNoticeUntil_ = 0;
+    bool soundStorageError_ = false;
     Settings settings_;
     SettingsStore store_;
     LoadResult loadResult_ = LoadResult::Defaults;

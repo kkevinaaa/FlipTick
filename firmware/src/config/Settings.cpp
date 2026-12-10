@@ -9,7 +9,8 @@ bool validSettings(const Settings& s) {
     return s.screenOffSeconds >= 1 && s.screenOffSeconds <= 86400 &&
         s.maxPauseSeconds >= 1 && s.maxPauseSeconds <= 86400 &&
         s.alarmSeconds >= 1 && s.alarmSeconds <= 60 &&
-        s.completionSeconds >= 1 && s.completionSeconds <= 300;
+        s.completionSeconds >= 1 && s.completionSeconds <= 300 &&
+        s.soundVolume >= 1 && s.soundVolume <= 100;
 }
 
 RuntimeConfig runtimeConfig(const Settings& s, bool shortTimers) {
@@ -35,6 +36,6 @@ bool sameSettings(const Settings& a, const Settings& b) {
     for (unsigned i = 0; i < 4; ++i) if (a.faceMinutes[i] != b.faceMinutes[i]) return false;
     return a.screenOffSeconds == b.screenOffSeconds && a.maxPauseSeconds == b.maxPauseSeconds &&
         a.alarmSeconds == b.alarmSeconds && a.completionSeconds == b.completionSeconds &&
-        a.alarmEnabled == b.alarmEnabled;
+        a.alarmEnabled == b.alarmEnabled && a.soundVolume == b.soundVolume;
 }
 } // namespace fliptick

@@ -3,6 +3,7 @@
 #if FLIPTICK_LAB
 #include <ArduinoJson.h>
 #include "MotionInput.h"
+#include "ClockTilt.h"
 #include "../app/Application.h"
 #include "../ui/OledUiBackend.h"
 namespace fliptick {
@@ -16,8 +17,10 @@ private:
     void command(const char* line,TimeMs now);
     bool enqueue(JsonDocument& doc, bool telemetry=false);
     void flush();
+    void captureSample(TimeMs now);
     Application& app_; OledUiBackend& oled_;
     MotionInput physical_, simulated_;
+    ClockTilt clockTilt_;
 #if FLIPTICK_BUS_BENCH
     MotionInput replay_;
 #endif
@@ -25,6 +28,15 @@ private:
     int up_=0,reading_=0;
     float vector_[3]={0,0,1};
     InputFrame event_;
+    InputFrame lastInput_;
+    TimeMs decisionAt_=0;
+    bool capturing_=false;
+    uint32_t captureToken_=0,captureSeq_=0,captureDropped_=0;
+    uint32_t captureRevision_=UINT32_MAX;
+    String captureQueue_[16];
+    uint8_t captureHead_=0,captureCount_=0;
+    StaticJsonDocument<1536> capturePacket_;
+    StaticJsonDocument<4608> statePacket_;
     char line_[512]={}; size_t received_=0; bool overflow_=false;
     String tx_, acknowledgements_, pendingState_, pendingMotion_; size_t sent_=0;
     TimeMs nextSample_=0,lastState_=0,lastMotion_=0,lastMirror_=0,rateSince_=0;

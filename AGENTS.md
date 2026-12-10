@@ -27,6 +27,8 @@
 
 ## Verification and Git
 
+- 网页服务固定使用 `http://127.0.0.1:8771`；更新时在同一端口停止旧版并启动新版，禁止自动另开新端口。当前正在录制时先保留录制，不中断后换端口。
+
 - Build every PlatformIO project changed by a task when PlatformIO is available.
 - State clearly when hardware verification or a local build could not be performed.
 - Review `git diff` before staging. Do not include unrelated KiCad or user changes in firmware commits.

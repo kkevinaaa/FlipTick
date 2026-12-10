@@ -86,4 +86,4 @@
   <path d="M21 5h-7" />
   <path d="M8 10v4" />
   <path d="M8 12H3" />
-</symbol><symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol></defs></svg>
+</symbol><symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol><symbol id="circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol><symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1c5-4 10 4 16 0v11c-6 4-11-4-16 0"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol></defs></svg>

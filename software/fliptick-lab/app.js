@@ -1,3 +1,4 @@
+import {initRecording} from './recording-ui.js';
 const $=id=>document.getElementById(id);
 const names=['—','面 1','面 2','面 3','面 4','朝上','朝下'];
 const states={Clock:'时钟',Ready:'确认',Countdown:'计时',Paused:'暂停',Alarm:'完成',Settings:'设置',Cancelled:'取消'};
@@ -9,6 +10,7 @@ const decisionValues=s=>s?.calibrated_g||(s?.mode==='real'?calibratedValues(s.g)
 let calibratedSource=true;
 let snapshot={},state=null,cursor=0,generation=-1,rows=[],busy=false,vector=[0,0,1],lastEvents='',lastPixels='',drag=null,dragVector=null,hitFaces=[],vectorSentAt=0,pendingVector=null,parametersDirty=false,pendingParameters=null,parametersLoaded=false,lastBoardMs=null;
 let motionSnapshot=null,motionReceived=0,motionPolling=false;
+let volumeDirty=false,pendingVolume=null,recordingActive=false;
 function shownMotion(){return motionSnapshot?.connected&&!motionSnapshot.stale&&performance.now()-motionReceived<300&&motionSnapshot.generation===snapshot.generation&&motionSnapshot.motion?.mode===state?.mode?motionSnapshot.motion:state}
 let poseFiltered=null,poseSampleMs=null;
 function updatePoseTarget(m){
@@ -73,6 +75,13 @@ $('bindUp').onclick=()=>command({cmd:'bind',value:'up'});
 $('bindRead').onclick=()=>command({cmd:'bind',value:'reading'});
 for(const action of ['tap','shake','settled','exit'])$(action).onclick=()=>command({cmd:'action',value:action});
 $('inject').onclick=()=>sendVector(['gx','gy','gz'].map(id=>Number($(id).value)));
+$('soundVolume').oninput=()=>{volumeDirty=true;pendingVolume=null;$('soundVolumeValue').textContent=`${$('soundVolume').value}%`};
+$('soundVolume').onchange=async()=>{
+ const volume=Math.min(100,Math.max(1,Math.round(Number($('soundVolume').value))));
+ pendingVolume=volume;
+ if(await command({cmd:'sound',volume}))notify('音量已保存到设备');
+ else{volumeDirty=false;pendingVolume=null}
+};
 const parameterFields={screenOffSeconds:'screen_off_seconds',oledHz:'oled_hz',mirrorHz:'mirror_hz',tapThreshold:'tap_threshold_mg',activitySensitivity:'activity_sensitivity'};
 function showTapThreshold(){$('activityThresholdValue').textContent=`变化 ${(12/Number($('activitySensitivity').value)).toFixed(3)} g / 合量偏离 ${(25/Number($('activitySensitivity').value)).toFixed(3)} g`;$('tapThresholdValue').textContent=`触发阈值 ${(Number($('tapThreshold').value)/1000).toFixed(2)} g`}
 function clampParameter(id){
@@ -97,9 +106,10 @@ function controls(){
  $('connect').disabled=busy;$('ports').disabled=busy;$('port').disabled=busy||snapshot.connected;
  for(const id of ['real','sim','reset','clock'])$(id).disabled=busy||!ready;
  // Keep recovery settings usable while telemetry is late.
- for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||!snapshot.connected||!parametersLoaded;
+ for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||recordingActive||!snapshot.connected||!parametersLoaded;
+ $('soundVolume').disabled=busy||recordingActive||!snapshot.connected||!Number.isInteger(state?.sound_volume);
  for(const el of [...document.querySelectorAll('.pose-target'),...['tap','shake','settled','exit','inject','gx','gy','gz'].map($)])el.disabled=busy||!ready||state?.mode!=='sim';
- $('bindUp').disabled=busy||!ready||state?.mode!=='real'||!state?.sensor_fresh;
+ $('bindUp').disabled=busy||recordingActive||!ready||state?.mode!=='real'||!state?.sensor_fresh;
  $('bindRead').disabled=$('bindUp').disabled||!state?.bound_up;
 }
 const signedAxis=n=>n?`${n>0?'+':'−'}${axes[Math.abs(n)-1]}`:'—';
@@ -121,7 +131,7 @@ function update(){
  for(const el of $('faceChips').children)el.classList.toggle('active',ready&&Number(el.dataset.face)===state?.face);
  for(const el of $('states').children)el.classList.toggle('active',ready&&el.dataset.state===state?.state);
  if(ready&&state) {
-  if(lastBoardMs!==null&&state.ms<lastBoardMs){parametersLoaded=false;parametersDirty=false;pendingParameters=null}
+  if(lastBoardMs!==null&&state.ms<lastBoardMs){parametersLoaded=false;parametersDirty=false;pendingParameters=null;volumeDirty=false;pendingVolume=null}
   lastBoardMs=state.ms;
   if(!parametersLoaded&&Object.values(parameterFields).every(key=>Number.isInteger(state[key]))) {
    for(const [id,key] of Object.entries(parameterFields))$(id).value=state[key];
@@ -134,6 +144,11 @@ function update(){
   if(pendingParameters&&Object.entries(pendingParameters).every(([key,value])=>state[key]===value)){pendingParameters=null;parametersDirty=false}
   if(!parametersDirty)for(const [id,key] of Object.entries(parameterFields))if(document.activeElement!==$(id)&&Number.isInteger(state[key]))$(id).value=state[key];
   showTapThreshold();
+  if(pendingVolume===state.sound_volume){volumeDirty=false;pendingVolume=null}
+  if(!volumeDirty&&Number.isInteger(state.sound_volume))$('soundVolume').value=state.sound_volume;
+  $('soundVolumeValue').textContent=`${$('soundVolume').value}%`;
+  $('soundState').textContent=typeof state.alarm_enabled==='boolean'?(state.alarm_enabled?'响铃':'静音'):'等待声音参数';
+  if(state.sound_storage_error)$('soundState').textContent+=' · 保存失败';
   $('screenOffCurrent').textContent=Number.isInteger(state.screen_off_seconds)?`当前 ${state.screen_off_seconds} 秒`:'等待板端参数';
   const seconds=Math.ceil(state.remaining_ms/1000);$('remaining').textContent=['Ready','Countdown','Paused'].includes(state.state)?`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`:states[state.state];
   $('readyTime').textContent=state.state==='Ready'?`${Math.ceil(state.ready_ms/1000)} s`:'';
@@ -331,7 +346,9 @@ $('cube').addEventListener('pointerup',e=>{
 $('cube').addEventListener('pointercancel',()=>{drag=null;dragVector=null;setCubeTarget(pendingVector||decisionValues(state),true);drawCube()});
 window.addEventListener('resize',()=>{drawCube();drawChart()});
 let polling=false;
-async function poll(){if(polling)return;polling=true;try{const next=await api(`/api/state?after=${cursor}`);if(next.generation!==generation){generation=next.generation;motionSnapshot=null;poseFiltered=null;poseSampleMs=null;cubeQ=null;cubeTarget=null;drag=null;dragVector=null;rows=[];cursor=0;lastPixels='';lastEvents='';vector=[0,0,1];pendingVector=null;parametersDirty=false;pendingParameters=null;parametersLoaded=false;lastBoardMs=null;$('oled').getContext('2d').clearRect(0,0,128,64)}snapshot=next;for(const r of next.rows||[]){if(r.id>cursor){rows.push(r);cursor=r.id}}rows=rows.slice(-600);update()}catch{pendingVector=null;snapshot={...snapshot,connected:false,stale:true};update()}finally{polling=false}}
+async function poll(){if(polling)return;polling=true;try{const next=await api(`/api/state?after=${cursor}`);if(next.generation!==generation){generation=next.generation;volumeDirty=false;pendingVolume=null;motionSnapshot=null;poseFiltered=null;poseSampleMs=null;cubeQ=null;cubeTarget=null;drag=null;dragVector=null;rows=[];cursor=0;lastPixels='';lastEvents='';vector=[0,0,1];pendingVector=null;parametersDirty=false;pendingParameters=null;parametersLoaded=false;lastBoardMs=null;$('oled').getContext('2d').clearRect(0,0,128,64)}snapshot=next;for(const r of next.rows||[]){if(r.id>cursor){rows.push(r);cursor=r.id}}rows=rows.slice(-600);update()}catch{pendingVector=null;snapshot={...snapshot,connected:false,stale:true};update()}finally{polling=false}}
 document.addEventListener('visibilitychange',()=>{lastCubeTime=0;cubeNeedsDraw=true});
 requestAnimationFrame(animateCube);
 await ports();await poll();setInterval(poll,200);await pollMotion();setInterval(pollMotion,40);
+
+initRecording({getDevice:()=>({snapshot,state,busy}),notify,onActive:active=>{recordingActive=active;controls()}});

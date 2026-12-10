@@ -11,6 +11,7 @@ struct Settings {
     uint16_t alarmSeconds = 5;
     uint16_t completionSeconds = 5;
     bool alarmEnabled = true;
+    uint8_t soundVolume = 100; // Relative level, 1..100; maximum PWM remains board-validated.
 };
 
 bool validSettings(const Settings& settings);

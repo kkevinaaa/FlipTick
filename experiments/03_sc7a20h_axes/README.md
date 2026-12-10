@@ -1,5 +1,17 @@
 # SC7A20H 三轴与双路中断实验
 
+2026-12-10设置摇晃退出：沿用接线、50Hz/±2g及已验证向量拍击/摇晃检测，不改传感器配置。Lifecycle增加Settings有效摇晃退出，业务摇晃冷却统一5000ms。`tools/verify_settings_shake.py --out tmp/settings_shake_20261210/mcu`在MCU检查连续运动/静稳、5秒内外、息屏隔离及侧面退出不自动进Ready等路径通过，结束恢复real；这只是业务合成输入验证，真人体验待用户复测。七环境构建与COM11烧录校验通过，日志和结果位于tmp/settings_shake_20261210。
+
+2026-12-10向量拍击版本：不改已验证接线、50Hz/±2g及校准系数。`tools/replay_vector_taps.py`为只读诊断原型；`tools/verify_vector_taps_mcu.py --port COM11`将24份CSV共22,995个raw样本逐个送入lab_bus_bench真实C++检测器，四点一批并保存输出与原文件/源代码SHA256。实际MCU输出逐事件匹配原型，通过拿放/滑动/翻面/真实摇晃无tap、单拍/敲桌无成对回弹、关键双拍组数提升和真实shake保留等回归条件。串口批次的传输问题已在测试工具解决，不把失败传输算检测结果。随后烧录lab_debug；`tools/verify_vector_tap_interaction.py`通过持续位移不启动、两次0.6g横向脉冲实际识别并进入Ready的板上链路检查。证据在tmp/vector_tap_20261210；合成矢量不是新真人验收。网页固定8771并恢复real输入。
+
+2026-12-10后续：新增四组双拍数据分析见docs/datas/2026-12-10/analysis/tap_followup/README.md。用户最终确认Clock任意侧面双拍快速进入该面Ready，无历史限制。`tools/verify_clock_quick_start.py --url http://127.0.0.1:8771 --out tmp/motion_fix_20261210/clock_quick_start_mcu`已在新版lab_debug MCU验证无完成历史、取消展示后、不同侧面预设和朝上/朝下隔离等逻辑，结果通过；只注入已识别tap/shake，不代替真人波形识别。沿用既有接线、50Hz/±2g，结束恢复real，无物理拍击阈值变更。
+
+## 2026-12-10 整机动作检测修订检查
+
+沿用集成固件现有接线与50Hz/±2g采样，不改硬件或校准；修改位于firmware/src/lab及Lifecycle。`python -X utf8 experiments/03_sc7a20h_axes/tools/verify_motion_replay.py`只读首轮18份整机CSV，以标准库实现新ShakeDetector规则的诊断镜像；输出tmp/motion_fix_20261210/recorded_replay.json。16段静置/敲击/拿放/翻面不再输出shake，两段真人摇晃的9个原事件簇均保留响应。此为同批数据上的离线检查，未运行桌面生命周期模拟器，不能代替C++实机输入或新真人动作验证。
+
+新版重拍回稳160ms、冷却及双拍间隔均从冲击起始计时；保持双拍识别后即时响应，不增加多拍命令。Clock朝上倾斜改约60°触发，75°及以上另行稳定250ms进入侧放；`tools/verify_clock_tilt.py`已更新为65°正例与59°反例，尚未在新版MCU运行。七个固件环境构建与14项后台测试通过；本轮未烧录，真实采集负载、连续敲击与真实摇晃手感、60°/75°边界和拿放新增tap仍待实机检查。完整参数与已知限制见根目录Todo.md和本日Logs.md。
+
 本工程持续用于三轴数值、动作阈值和中断实验，不为每次调参另建项目。保留原 `esp32-c3-devkitm-1` 环境的三轴粗测程序，新增 `dual_int_capture` 环境同时记录 XYZ 与两路 INT；二者分别编译，不同时运行。当前采集不验证 MCU 休眠唤醒，也不把动作标签当成算法已经识别出的结果。
 
 ## 当前实验：五类动作 × 三组
@@ -130,3 +142,30 @@ DRDY 检查状态寄存器全部为 0xFF，运动采集也含 overrun 标志；�
 ## 共享总线提速与摇晃回放（2026-12-04）
 
 完成100/400kHz、5/10/12/15Hz整帧与12/15Hz局部更新对照，真实传感器轮询与模拟驱动的实体OLED动画同时运行；采用400kHz、局部更新、15Hz上限。详见[LAB_BUS_PERFORMANCE.md](LAB_BUS_PERFORMANCE.md)，内含采样空档、重复方向测试、六组记录回放、MCU识别代码回放及其边界。诊断入口仅在firmware的lab_bus_bench环境启用，工具位于本实验tools目录，原采集数据未改。
+
+
+## 声音功能板端检查（2026-12-06）
+
+复用已记录的底板接线：GPIO6经MOS驱动12085蜂鸣器，GPIO4/5连接OLED及SC7A20H；供电和器件依据docs/hardware_design.md，不改硬件。烧录firmware的lab_debug，启动最新版software/fliptick-lab并连接串口；使用PlatformIO Python运行 `tools/verify_sound.py --url http://127.0.0.1:8768 --out ../../../tmp/sound_20261206/mcu`（在本实验目录执行，URL按实际启动结果调整）。依赖Python标准库，脚本通过HTTP使用真实MCU状态机，不运行桌面生命周期模拟器。
+
+脚本覆盖单拍/超时双击不切换、Clock朝上双击和唤醒双击、Ready/Paused不切换、静音完成不输出蜂鸣、响铃完成累计10次请求脉冲、完成后同面双击重开，并恢复原声音配置和输入模式。会在35%相对音量发出一轮5秒报警。需另行验证实体轻拍、实际声响/音量、示波器脉宽及复位持久化；5Hz遥测可能看不到每个短鸣，软件脉冲计数不能替代引脚或声音测量。当前仅脚本语法、八项网页桥接测试和全部七固件环境构建通过；电脑只见蓝牙COM3/4，尚未烧录/执行本脚本，不把这些待验项记为通过。
+
+
+## 时钟倾斜换向板端验证（2026-12-06，待运行）
+
+接线沿用已记录的OLED/SC7A20H共享GPIO4/5、400kHz、3V3/GND；不改传感器校准和识别阈值。烧录firmware/lab_debug，启动最新版Lab并连接串口后，用PlatformIO Python运行`tools/verify_clock_tilt.py --url http://127.0.0.1:8768 --out ../../../tmp/clock_tilt_20261206/mcu`（在本实验目录执行，URL以实际服务为准）。依赖标准库，通过HTTP向真实MCU注入模拟XYZ，不在桌面另建生命周期模拟器。
+
+脚本覆盖四方向约50°倾斜保持Clock及放平保留、一次倾斜仅一次、44°不触发、四角不触发、短暂倾斜不触发、完整侧放进入Ready、倒计时/暂停不使用时钟手势、屏幕朝下不允许；保存遥测和结果并恢复原输入模式/向量与内存时间。仍需真人检查安装轴映射、45°附近抖动、手感、断流保持和与回摆问题的关系。当前仅完成代码和脚本，尚未连接开发板运行，不记为实机通过。
+
+
+2026-12-06倾斜换向板端检查：lab_debug烧录COM11并通过哈希校验后，verify_clock_tilt.py覆盖四方向保持Clock/放平保留、一次倾斜仅一次、44°/四角/短时不触发、侧放进入Ready、Countdown/Paused不使用新手势及朝下不允许，全部通过，四方向检查I²C错误增量0。首次脚本未等待重置后的新遥测，误用旧Clock快照过早倾斜而超时；修正遥测时间与朝上稳定等待后通过，未因此修改固件。证据tmp/clock_tilt_20261206/mcu_retry（初次失败保留在mcu）。真人及整机阈值仍待采集，不标为实物手势验收。
+
+
+2026-12-06声音测试已运行：verify_sound.py在COM11真实MCU上模拟输入全部通过，含Clock双击/唤醒、单拍/超时排除、Ready/Paused不切换、静音Alarm零脉冲、响铃Alarm10次请求脉冲（35%活动PWM12/256）、完成后双击重开，I²C错误0。用户确认响了；成功发送的“静音”帧已解码查看。另在静音/37%配置下断开桥接、重新打开USB串口，记录USB_UART_CHIP_RESET，MCU uptime49489ms降至2087ms且设置读回一致。最终恢复原响铃/100%与模拟模式，重新校时，保留OLED15Hz/镜像2Hz/息屏5秒/轻拍250mg/活动50。证据tmp/sound_20261206/mcu（含reboot_retention.json、reboot_serial.txt、sound_notice.png）及tmp/flash_20261206/final.json。首次重连脚本过早读取尚未到达的新state而中止，随后补足新遥测等待后复测通过；未因此修改固件。真人双拍波形、整机轻拍/唤醒阈值、实际100ms脉宽与光学观感仍待验收。
+
+
+## 下一轮整机动作录制准备（2026-12-06）
+
+复用Lab真实业务固件与既有接线，不换到旧Motion Lab的200Hz/±8g诊断固件。先更新含capture_schema=1的lab固件，启动最新版Lab；按静置、单次轻拍、双轻拍、连续敲击、唤醒、轻拨翻面回摆、真实摇晃分别录制。每段可先录静置，按旗帜标记动作开始，结束后填写装配/放置面/动作及异常现象备注并导出。样本量、阈值与判别规则本轮不预设，不以模拟数据代替整机采集。
+
+后台保留原始raw/g、校准g、低通g、采样及处理时戳、动作识别和业务状态；CSV的动作起始时间及备注集中放表头，JSON保留独立transition/gesture事件。确认实际Hz、序号缺失、队列丢样和最大间隔后再做阈值分析。测试证据tmp/recording_20261206仅为模拟串口/浏览器导出检查，真实带宽、丢样及事件对齐尚未验证；当前USB已断开，采集版固件未烧录。

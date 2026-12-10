@@ -249,6 +249,11 @@ void OledUiBackend::render(TimeMs now) {
             display_.setFont(u8g2_font_5x7_tf);
             centered("READY", portrait ? 19 : 13);
         }
+    } else if (model_.page == Page::SoundStatus) {
+        display_.setFont(u8g2_font_wqy12_t_gb2312);
+        const char* text = model_.device.alarmEnabled ? "响铃" : "静音";
+        const int baseline = (display_.getDisplayHeight() + display_.getAscent() + display_.getDescent()) / 2;
+        display_.drawUTF8((int(display_.getDisplayWidth()) - display_.getUTF8Width(text)) / 2, baseline, text);
     } else if (model_.page == Page::Cancelled) {
         renderCancellation(now);
     } else if (model_.page == Page::Complete) {

@@ -4,8 +4,8 @@
 namespace fliptick {
 namespace {
 constexpr uint32_t kMagic = 0x46544B31;
-constexpr uint32_t kVersion = 1;
-constexpr unsigned kWords = 11;
+constexpr uint32_t kVersion = 2;
+constexpr unsigned kWords = 12;
 // Fixed uint32_t wire format, no persisted C++ bool or struct padding.
 void encode(const Settings& s, uint32_t (&w)[kWords]) {
     w[0] = kMagic;
@@ -16,6 +16,7 @@ void encode(const Settings& s, uint32_t (&w)[kWords]) {
     w[8] = s.alarmSeconds;
     w[9] = s.completionSeconds;
     w[10] = s.alarmEnabled ? 1 : 0;
+    w[11] = s.soundVolume;
 }
 }
 
@@ -28,10 +29,13 @@ LoadResult SettingsStore::load(Settings& settings) {
         return LoadResult::Defaults;
     }
     uint32_t w[kWords] = {};
-    const bool read = prefs.getBytesLength("settings") == sizeof(w) &&
-        prefs.getBytes("settings", w, sizeof(w)) == sizeof(w);
+    const size_t length = prefs.getBytesLength("settings");
+    const bool read = (length == 11 * sizeof(uint32_t) || length == sizeof(w)) &&
+        prefs.getBytes("settings", w, length) == length;
     prefs.end();
-    if (!read || w[0] != kMagic || w[1] != kVersion || w[10] > 1) return LoadResult::Invalid;
+    if (!read || w[0] != kMagic || w[10] > 1 ||
+        !((w[1] == 1 && length == 11 * sizeof(uint32_t)) ||
+          (w[1] == kVersion && length == sizeof(w)))) return LoadResult::Invalid;
     for (unsigned i = 2; i < 6; ++i) if (w[i] > UINT16_MAX) return LoadResult::Invalid;
     if (w[8] > UINT16_MAX || w[9] > UINT16_MAX) return LoadResult::Invalid;
     Settings candidate;
@@ -41,6 +45,10 @@ LoadResult SettingsStore::load(Settings& settings) {
     candidate.alarmSeconds = uint16_t(w[8]);
     candidate.completionSeconds = uint16_t(w[9]);
     candidate.alarmEnabled = w[10] != 0;
+    if (w[1] == 2) {
+        if (w[11] < 1 || w[11] > 100) return LoadResult::Invalid;
+        candidate.soundVolume = uint8_t(w[11]);
+    }
     if (!validSettings(candidate)) return LoadResult::Invalid;
     settings = candidate;
     return LoadResult::Loaded;

@@ -15,7 +15,8 @@ void Lifecycle::begin(TimeMs now) {
     rotation_ = DisplayRotation::Landscape;
     readyStarted_ = now;
     stableFace_ = handledFace_ = activeFace_ = FaceId::Unknown;
-    clearRepeat();
+    clearRepeatTap();
+    waitingSoundTap_ = soundToggle_ = false;
     displayOn_ = true;
     shakeArmed_ = hasAcceptedShake_ = false;
     durationMs_ = frozenRemainingMs_ = 0;
@@ -47,7 +48,7 @@ uint32_t Lifecycle::remaining(TimeMs now) const {
 }
 
 void Lifecycle::selectDuration(FaceId face, TimeMs now) {
-    clearRepeat();
+    clearRepeatTap();
     state_ = AppState::Ready;
     activeFace_ = face;
     durationMs_ = frozenRemainingMs_ = config_.faceDurationMs[static_cast<uint8_t>(face) - 1];
@@ -69,7 +70,7 @@ void Lifecycle::start(FaceId face, TimeMs now, Change change) {
 }
 
 void Lifecycle::returnToClock(TimeMs now, Change change) {
-    if (change != Change::AlarmFinished) clearRepeat();
+    if (change != Change::AlarmFinished) clearRepeatTap();
     state_ = AppState::Clock;
     activeFace_ = FaceId::Unknown;
     durationMs_ = frozenRemainingMs_ = 0;
@@ -82,7 +83,7 @@ void Lifecycle::returnToClock(TimeMs now, Change change) {
 void Lifecycle::cancel(TimeMs now) {
     cancelledFromPause_ = state_ == AppState::Paused;
     frozenRemainingMs_ = remaining(now); // Visual source only; the timer is stopped.
-    clearRepeat();
+    clearRepeatTap();
     state_ = AppState::Cancelled;
     cancelStarted_ = now;
     handledFace_ = stableFace_;
@@ -94,8 +95,6 @@ bool Lifecycle::advanceDeadlines(TimeMs now) {
     bool changed = false;
     if (state_ == AppState::Countdown && now >= countdownDeadline_) {
         state_ = AppState::Alarm;
-        completedFace_ = activeFace_;
-        completedDurationMs_ = durationMs_;
         waitingSecondTap_ = false;
         // Preserve the deadline even if the loop was delayed or asleep.
         alarmStarted_ = countdownDeadline_;
@@ -152,16 +151,18 @@ void Lifecycle::acceptFace(FaceId face, TimeMs now) {
     // ScreenDown cancels Ready, but preserves active sessions.
 }
 
-void Lifecycle::clearRepeat() {
-    completedFace_ = FaceId::Unknown;
-    completedDurationMs_ = 0;
+void Lifecycle::clearRepeatTap() {
     waitingSecondTap_ = false;
+    firstTapAt_ = 0;
 }
 
 bool Lifecycle::acceptRepeatTap(TimeMs now, const InputFrame& input) {
-    if (completedFace_ == FaceId::Unknown) return false;
-    if (stableFace_ != completedFace_ || input.shake || state_ == AppState::Settings) {
-        clearRepeat();
+    // Clock-side quick start has no history requirement. During Alarm retain
+    // the existing same-round shortcut before the completion page ends.
+    const bool clockSide = state_ == AppState::Clock && isTimerFace(stableFace_);
+    const bool alarmSide = state_ == AppState::Alarm && stableFace_ == activeFace_;
+    if ((!clockSide && !alarmSide) || input.shake) {
+        clearRepeatTap();
         return false;
     }
     if (input.inputUnavailable) {
@@ -169,20 +170,25 @@ bool Lifecycle::acceptRepeatTap(TimeMs now, const InputFrame& input) {
         return false;
     }
     if (state_ != AppState::Alarm && state_ != AppState::Clock) return false;
-    if (waitingSecondTap_ && now - firstTapAt_ > config_.doubleTapMaxMs)
+    // A valid second impact needs pulse recovery plus quiet confirmation. Compare
+    // onset timestamps, while retaining the pair until that event can arrive.
+    if (waitingSecondTap_ && now - firstTapAt_ > config_.doubleTapMaxMs + kTapMaxConfirmationMs)
         waitingSecondTap_ = false;
     if (!input.tap) return false;
+    const TimeMs tapAt = input.tapStartedAt && input.tapStartedAt <= now ? input.tapStartedAt : now;
+    if (waitingSecondTap_ && (tapAt < firstTapAt_ || tapAt-firstTapAt_ > config_.doubleTapMaxMs))
+        waitingSecondTap_ = false;
     if (!waitingSecondTap_) {
-        firstTapAt_ = now;
+        firstTapAt_ = tapAt;
         waitingSecondTap_ = true;
         return false;
     }
     // Ignore rebound edges without moving the first tap's timestamp.
-    if (now - firstTapAt_ < config_.doubleTapMinMs) return false;
-    const FaceId face = completedFace_;
-    const uint32_t duration = completedDurationMs_;
+    if (tapAt - firstTapAt_ < config_.doubleTapMinMs) return false;
+    const FaceId face = stableFace_;
+    const uint32_t duration = durationMs_;
     selectDuration(face, now);
-    durationMs_ = frozenRemainingMs_ = duration;
+    if (alarmSide) durationMs_ = frozenRemainingMs_ = duration;
     handledFace_ = stableFace_;
     return true;
 }
@@ -225,12 +231,15 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
             else cancel(now);
             consumedShake = true;
         } else if (state_ == AppState::Clock) {
-            clearRepeat();
+            clearRepeatTap();
             state_ = AppState::Settings;
             lastSettingsActivity_ = now;
             handledFace_ = stableFace_;
             announce(Change::OpenSettings);
             touch(now);
+            consumedShake = true;
+        } else if (state_ == AppState::Settings) {
+            returnToClock(now, Change::CloseSettings);
             consumedShake = true;
         }
         if (consumedShake) {
@@ -265,6 +274,25 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         touch(now);
         advanceDeadlines(now);
     }
+    // Clock + the already-confirmed screen-up face only. A first tap can wake
+    // the OLED; tap-induced brief instability does not discard the pair.
+    if (state_ != AppState::Clock || stableFace_ != FaceId::ScreenUp ||
+        input.inputUnavailable || input.shake || deadlineChanged || consumedShake || repeated) {
+        waitingSoundTap_ = false;
+    } else {
+        if (waitingSoundTap_ && now - firstSoundTapAt_ > config_.doubleTapMaxMs + kTapMaxConfirmationMs)
+            waitingSoundTap_ = false;
+        if (input.tap) {
+            const TimeMs tapAt = input.tapStartedAt && input.tapStartedAt <= now ? input.tapStartedAt : now;
+            if (waitingSoundTap_ && (tapAt < firstSoundTapAt_ || tapAt-firstSoundTapAt_ > config_.doubleTapMaxMs))
+                waitingSoundTap_ = false;
+            if (!waitingSoundTap_) { waitingSoundTap_ = true; firstSoundTapAt_ = tapAt; }
+            else if (tapAt - firstSoundTapAt_ >= config_.doubleTapMinMs) {
+                waitingSoundTap_ = false;
+                soundToggle_ = true;
+            }
+        }
+    }
     if (input.settled && !input.activity && !input.tap && !input.shake && displayOn_) shakeArmed_ = true;
 }
 
@@ -278,6 +306,11 @@ Snapshot Lifecycle::snapshot(TimeMs now) const {
     s.state = state_;
     s.stableFace = stableFace_;
     s.activeFace = activeFace_;
+    s.repeatAvailable = (state_ == AppState::Clock && isTimerFace(stableFace_)) ||
+        (state_ == AppState::Alarm && stableFace_ == activeFace_);
+    s.repeatFace = s.repeatAvailable ? stableFace_ : FaceId::Unknown;
+    s.repeatDurationMs = s.repeatAvailable ? (state_ == AppState::Alarm ? durationMs_ :
+        config_.faceDurationMs[static_cast<uint8_t>(stableFace_) - 1]) : 0;
     s.displayOn = displayOn_;
     s.shakeArmed = shakeArmed_;
     s.durationMs = durationMs_;
@@ -286,6 +319,7 @@ Snapshot Lifecycle::snapshot(TimeMs now) const {
     s.alarmElapsedMs = state_ == AppState::Alarm ? boundedElapsed(now, alarmStarted_) : 0;
     s.alarmSoundActive = state_ == AppState::Alarm && config_.alarmEnabled &&
         now - alarmStarted_ < config_.alarmMs;
+    s.alarmEnabled = config_.alarmEnabled;
     s.completionVisible = state_ == AppState::Alarm && now - alarmStarted_ < config_.completionMs;
     s.cancelStartedMs = cancelStarted_;
     s.cancelledRemainingMs = state_ == AppState::Cancelled ? frozenRemainingMs_ : 0;
