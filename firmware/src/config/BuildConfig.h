@@ -22,6 +22,8 @@ namespace fliptick {
 namespace build {
 constexpr bool kShortTimers = FLIPTICK_SHORT_TIMERS != 0;
 constexpr bool kConsoleInput = FLIPTICK_CONSOLE_INPUT != 0;
+// MCU idle-to-sleep delay, independent of OLED timeout and timer duration.
+constexpr uint32_t kCountdownSleepIdleSeconds = kShortTimers ? 5 : 300;
 // Data-binding cadence only, not a claim of physical OLED frame rate.
 constexpr uint32_t kUiModelPeriodMs = 50;
 // Two 100ms bursts at 0ms and 250ms of each one-second alarm cycle.

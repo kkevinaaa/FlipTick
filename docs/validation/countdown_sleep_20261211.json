@@ -1,0 +1,88 @@
+{
+  "date_beijing": "2026-12-11",
+  "scope": "Countdown Light-sleep functional acceptance on current assembled device",
+  "user_acceptance": {
+    "status": "accepted",
+    "feedback": "测试完了，效果很不错。感觉休眠这一块也结束了。"
+  },
+  "integration": {
+    "timer": {
+      "count": 1,
+      "cause": 4,
+      "slept_us": 4978293,
+      "before_ms": 4979,
+      "after_ms": 0,
+      "error_ms": 0,
+      "state": "Alarm"
+    },
+    "gpio": {
+      "count": 2,
+      "cause": 7,
+      "slept_us": 631043,
+      "before_ms": 6977,
+      "after_ms": 6345,
+      "error_ms": -1,
+      "state": "Countdown"
+    },
+    "clock_excluded": true,
+    "before_idle_no_sleep": true,
+    "idle_reset": true,
+    "recording_blocked": true,
+    "final_delay_seconds": 5,
+    "parameters_preserved": true
+  },
+  "usb_recovery": {
+    "real_mcu_cycles": [
+      {
+        "count": 5,
+        "cause": 4,
+        "slept_us": 14974578,
+        "entry_confirmed": true,
+        "generation": 1
+      },
+      {
+        "count": 6,
+        "cause": 4,
+        "slept_us": 14978579,
+        "entry_confirmed": true,
+        "generation": 1
+      }
+    ],
+    "parameters_preserved": true,
+    "real_cycles_received_sleep_notice": true,
+    "missing_notice_verified_by": "serial fault injection in test_bridge.py"
+  },
+  "validation": {
+    "backend_tests_passed": 24,
+    "javascript_syntax": "passed",
+    "firmware_environment_builds": "7 passed; final Lab-only fixes rebuilt in all 3 Lab environments",
+    "standalone_light_sleep_build": "passed",
+    "real_mcu_flashed_environment": "lab_debug",
+    "serial_port": "COM11",
+    "web_port": 8771
+  },
+  "retained_configuration": {
+    "debug_sleep_idle_seconds": 5,
+    "normal_sleep_idle_seconds": 300,
+    "hardware_int_threshold_mg": 672,
+    "software_tap_threshold_mg": 340,
+    "runtime_idle_setting_persistent": false
+  },
+  "limits": [
+    "GPIO probe uses real sensor DRDY and GPIO wake, not the motion threshold",
+    "Missing-notice regression used a fake serial transport",
+    "No per-action wake sensitivity or false-wake rate statistics",
+    "No sleep current, battery-only operation or external long-term timing measurement",
+    "Clock sleep policy and Deep-sleep remain outside this acceptance"
+  ],
+  "local_raw_sources": [
+    {
+      "path": "tmp/countdown_sleep_20261210/checks.json",
+      "sha256": "51bdbc7cb344bd45b22f39ae774eefe3f77ea1eae52444d0e924662013074c82"
+    },
+    {
+      "path": "tmp/countdown_sleep_20261210/usb_recovery_20261211.json",
+      "sha256": "2a7036c00c75cc57e55795e30e94f926fa2b5511d93a33002d024a189e97581b"
+    }
+  ]
+}

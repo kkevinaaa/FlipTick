@@ -222,6 +222,13 @@ void Lifecycle::step(TimeMs now, const InputFrame& input) {
         stableFace_ = input.stableFace;
     }
     if (input.activity || input.tap || input.shake) touch(now);
+    if (input.wakeOnly || (wasOff && (input.activity || input.tap || input.shake))) {
+        // Deadlines above still advance. Wake input never enters tap pairs,
+        // cancels, pauses or changes settings; consume its settled pose too.
+        clearRepeatTap();waitingSoundTap_=false;shakeArmed_=false;
+        handledFace_=stableFace_;
+        return;
+    }
     const bool canShake = !wasOff && shakeArmed_ &&
         (!hasAcceptedShake_ || now - lastShake_ >= config_.shakeCooldownMs);
     bool consumedShake = false;

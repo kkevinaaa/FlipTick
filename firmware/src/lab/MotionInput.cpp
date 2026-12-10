@@ -2,6 +2,7 @@
 #if FLIPTICK_LAB
 #include "../config/BoardConfig.h"
 #include "../config/MotionCalibration.h"
+#include "IntCapture.h"
 #include <Wire.h>
 #include <math.h>
 namespace fliptick {
@@ -24,11 +25,20 @@ bool MotionInput::write(uint8_t reg, uint8_t value) {
 }
 bool MotionInput::begin() {
     uint8_t id=0, version=0, ctrl0=0;
-    // Same verified 50Hz normal +/-2g, BDU, no high-pass/interrupt setup as axes experiment.
+    // 50Hz normal +/-2g, BDU. HPF is routed only to AOI1, never to XYZ.
     available = read(0x0f,&id,1) && read(0x70,&version,1) && id==0x11 && version==0x28 &&
         write(0x20,7) && read(0x1f,&ctrl0,1) && write(0x1f,ctrl0 & ~0x73) &&
         write(0x21,0) && write(0x22,0) && write(0x23,0x80) && write(0x24,0) &&
         write(0x25,0) && write(0x2e,0) && write(0x20,0x47);
+    intConfigured = false;
+    if (available) {
+        beginIntCapture();
+        uint8_t reference = 0;
+        intConfigured = write(0x30,kIntMotionConfig) && write(0x32,kIntThresholdSteps) &&
+            write(0x33,kIntDuration) && write(0x21,kIntHpfControl) &&
+            read(0x26,&reference,1) && write(0x22,0x40);
+        if(intConfigured)intThresholdMg=unsigned(kIntThresholdSteps)*16;
+    }
     reset(); return available;
 }
 void MotionInput::reset() {
@@ -36,6 +46,31 @@ void MotionInput::reset() {
     tap_=false; tapDetector_.reset();shakeDetector_.reset();
     stableSince=lastActivity_=0;
 }
+bool MotionInput::setIntThresholdMg(unsigned mg) {
+    if (!available || !intConfigured || mg<16 || mg>2032 || mg%16) return false;
+    if (!write(0x32,mg/16)) {
+        intConfigured=write(0x32,intThresholdMg/16);
+        return false;
+    }
+    intThresholdMg=mg;
+    return true;
+}
+void MotionInput::discardWakeSample() {
+    uint8_t discarded[6];read(0x28,discarded,6);reset();
+}
+#if FLIPTICK_SHORT_TIMERS
+bool MotionInput::prepareWakeProbe() {
+    uint8_t discarded[6];
+    if(!write(0x20,7)||!read(0x28,discarded,6)||!write(0x22,0x10)||!write(0x20,0x17))return false;
+    const uint32_t started=millis();
+    while(!digitalRead(board::kAccelerometerIntPin)&&millis()-started<1000)delay(1);
+    return digitalRead(board::kAccelerometerIntPin)&&read(0x28,discarded,6);
+}
+bool MotionInput::restoreWakeProbe() {
+    const bool ok=write(0x22,0x40)&&write(0x20,0x47);
+    intConfigured=ok;return ok;
+}
+#endif
 bool MotionInput::poll(TimeMs now) {
     if (!available || now-lastPoll_<5) return false;
     lastPoll_=now;

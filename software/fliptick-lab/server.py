@@ -44,6 +44,8 @@ class Bridge:
         self.recordings = recordings
         self.last_capture = None
         self.capture_schema = 0
+        self.sleeping = self.sleep_reopen = self.recovering = False
+        self.sleep_notice = None
 
     def event(self, kind, text):
         with self.lock:
@@ -63,6 +65,7 @@ class Bridge:
         self.ser = self.worker = None
         with self.lock:
             self.connected = False
+            self.sleeping = self.sleep_reopen = self.recovering = False
             self.condition.notify_all()
 
     def disconnect(self):
@@ -83,6 +86,8 @@ class Bridge:
             self.stop = threading.Event()
             with self.lock:
                 self.connected = True
+                self.sleeping = self.sleep_reopen = self.recovering = False
+                self.sleep_notice = None
                 self.port = port
                 self.error = ''
                 self.state = self.frame = self.last_rx = self.last_transition = None
@@ -103,11 +108,60 @@ class Bridge:
                 raise ValueError('未收到 FlipTick Lab 固件回应')
             self.event('connection', '已连接 ' + port)
 
+    def _may_be_sleeping(self):
+        # A USB detach can overtake the final sleep notice. This is only a
+        # transport recovery hint; never turn it into confirmed MCU sleep.
+        state = self.state or {}
+        return (state.get('state') == 'Countdown' and
+                (state.get('mode') == 'real' or state.get('sleep_hardware_test')) and
+                state.get('countdown_sleep_idle_seconds', 0) > 0 and
+                not (self.recordings and self.recordings.active))
+
+    def _recover_transport(self):
+        with self.condition:
+            if not self.recovering:
+                self.event('connection', '串口暂时离线，正在自动恢复 ' + self.port)
+            self.recovering = self.sleep_reopen = True
+            self.condition.notify_all()
+
     def _read(self, device, stop):
         pending = b''
+        opened_at = time.monotonic()
         try:
             while not stop.is_set():
-                pending += device.read_until(b'\n', size=8192)
+                if self.sleep_reopen:
+                    device.close()
+                    while not stop.wait(.2):
+                        candidate = serial.Serial(port=None, baudrate=115200, timeout=.15, write_timeout=1)
+                        candidate.dtr = candidate.rts = False
+                        candidate.port = self.port
+                        try:
+                            candidate.open()
+                        except (serial.SerialException,OSError):
+                            candidate.close()
+                            continue
+                        device = candidate
+                        with self.lock:
+                            self.ser = device
+                            self.sleep_reopen = False
+                        pending = b''
+                        opened_at = time.monotonic()
+                        break
+                    if stop.is_set():break
+                try:
+                    received = device.read_until(b'\n', size=8192)
+                    pending += received
+                except (serial.SerialException,OSError):
+                    if not stop.is_set() and (self.sleeping or self.recovering or self._may_be_sleeping()):
+                        self._recover_transport()
+                        continue
+                    raise
+                if not received:
+                    # Some Windows handles return empty reads instead of an
+                    # error after USB re-enumeration. Periodically reopen them.
+                    quiet_since = max(opened_at, self.last_rx or opened_at)
+                    if time.monotonic()-quiet_since > 2 and (self.recovering or self._may_be_sleeping()):
+                        self._recover_transport()
                 if len(pending) > 8192:
                     pending = b''
                     continue
@@ -134,6 +188,17 @@ class Bridge:
                     elif value.get('type') in ('transition', 'gesture'):
                         if self.recordings:
                             self.recordings.append(value)
+                    elif value.get('type') == 'sleep':
+                        self.sleep_notice = value
+                        self.sleeping = value.get('phase') == 'enter'
+                        self.sleep_reopen = self.sleeping
+                        self.recovering = self.sleeping
+                        if self.sleeping:
+                            if self.frame:self.frame=dict(self.frame,on=False)
+                            if self.state:self.state=dict(self.state,display_on=False,mcu_sleeping=True)
+                        self.last_rx = time.monotonic()
+                        self.event('sleep','MCU进入浅睡，等待INT或倒计时唤醒')
+                        self.condition.notify_all()
                     elif value.get('type') == 'motion':
                         if self.motion and (value.get('mode') != self.motion.get('mode') or value.get('ms',0)<self.motion.get('ms',0)):
                             self.rows.clear()
@@ -142,6 +207,13 @@ class Bridge:
                         self.row_id+=1
                         self.rows.append(dict(value,id=self.row_id))
                     elif value.get('type') == 'state':
+                        if self.recovering and not self.sleeping:
+                            completed_sleep = value.get('sleep_count', 0) > (self.state or {}).get('sleep_count', 0)
+                            self.event('connection', '串口已自动恢复' + (' · MCU已完成浅睡并唤醒' if completed_sleep else ''))
+                        self.recovering = False
+                        if 'mcu_sleeping' in value:
+                            if self.sleeping:self.event('sleep','MCU已唤醒')
+                            self.sleeping = bool(value['mcu_sleeping'])
                         if self.state and (value.get('mode') != self.state.get('mode') or value.get('ms',0) < self.state.get('ms',0)):
                             if self.recordings:
                                 self.recordings.stop('mode_changed' if value.get('mode') != self.state.get('mode') else 'mcu_reset')
@@ -182,6 +254,10 @@ class Bridge:
 
     def _send(self, body, timeout=4):
         with self.condition:
+            if self.sleeping:
+                raise ValueError('MCU浅睡中，等待INT或倒计时唤醒')
+            if self.recovering:
+                raise ValueError('串口正在自动恢复，等待设备回应')
             if not self.ser or not self.connected:
                 raise ValueError('请先连接开发板')
             self.command_id += 1
@@ -190,31 +266,36 @@ class Bridge:
             self.ser.write((json.dumps(payload, separators=(',',':'), allow_nan=False)+'\n').encode('ascii'))
             self.event('sent', f"{body['cmd']} {body.get('value','')}")
             deadline = time.monotonic() + timeout
-            while ident not in self.acks and self.connected:
+            while ident not in self.acks and self.connected and not self.recovering:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     break
                 self.condition.wait(remaining)
             ack = self.acks.pop(ident, None)
             if not ack:
+                if self.recovering:
+                    raise ValueError('串口正在自动恢复，操作未确认，请恢复后重试')
                 self.event('error', f"{body['cmd']} · 回应超时")
                 raise ValueError('板端回应超时')
             self.event('ack' if ack.get('ok') else 'error', f"{body['cmd']} · " + ('已接受' if ack.get('ok') else str(ack.get('error'))))
             if not ack.get('ok'):
                 errors = {'hold_still':'请放稳至少半秒后重试','place_on_side':'先绑定朝上，再将设备侧放',
                           'simulation_only':'此操作仅用于模拟模式','real_only':'请切换到实物模式',
-                          'storage_failed':'参数保存失败'}
+                          'storage_failed':'参数保存失败',
+                          'invalid_int_threshold':'INT阈值须为16–2032mg，且为16mg的整数倍',
+                          'int_config_failed':'INT阈值写入或回读失败',
+                          'recording_active':'请先停止录制再调整参数'}
                 raise ValueError(errors.get(ack.get('error'), str(ack.get('error'))))
             return ack
 
     def send(self, body):
-        allowed = {'mode','reset','vector','action','bind','rates','clock','sound'}
+        allowed = {'mode','reset','vector','action','bind','rates','clock','sound','sleep'}
         if body.get('cmd') not in allowed:
             raise ValueError('未知操作')
         if len(json.dumps(body, allow_nan=False)) > 400:
             raise ValueError('操作数据过长')
         with self.operation:
-            if body.get('cmd') in ('rates','sound') and self.recordings and self.recordings.active:
+            if body.get('cmd') in ('rates','sound','sleep') and self.recordings and self.recordings.active:
                 raise ValueError('请先停止录制再调整参数')
             if body.get('cmd') in ('mode','bind') and self.recordings and self.recordings.active:
                 self._stop_recording('mode_changed')
@@ -282,7 +363,7 @@ class Bridge:
         with self.lock:
             age=None if self.motion_rx is None else time.monotonic()-self.motion_rx
             return dict(connected=self.connected,generation=self.generation,age=age,
-                        stale=age is None or age>.3,motion=self.motion)
+                        stale=self.recovering or age is None or age>.3,motion=self.motion)
 
     def snapshot(self, after=0):
         with self.lock:
@@ -291,7 +372,8 @@ class Bridge:
             if frame:
                 frame['age'] = time.monotonic() - frame.pop('received')
             return dict(connected=self.connected, port=self.port, error=self.error,
-                        age=age, stale=age is None or age>1.5, generation=self.generation,
+                        sleeping=self.sleeping,recovering=self.recovering,sleep_notice=self.sleep_notice,
+                        age=age, stale=self.recovering or age is None or age>1.5, generation=self.generation,
                         state=self.state, frame=frame, rows=[r for r in self.rows if r['id']>after], events=list(self.events))
 
 bridge = Bridge(Recordings(ROOT / 'captures'))

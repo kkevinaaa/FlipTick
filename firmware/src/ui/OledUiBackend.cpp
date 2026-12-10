@@ -51,6 +51,7 @@ void OledUiBackend::begin() {
 void OledUiBackend::setPower(bool on) {
     diagnostics_.setPower(on);
     powered_ = on;
+    nextFrameAt_ = 0; // Power changes must not wait for the regular frame cadence.
     dirty_ = true;
     // tick() applies power commands too, so failures can be retried at a
     // bounded rate without claiming the physical screen changed successfully.

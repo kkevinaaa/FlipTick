@@ -28,6 +28,14 @@ public:
     int axis = 0;
     FaceId candidate = FaceId::Unknown;
     bool available = false;
+    bool intConfigured = false;
+    unsigned intThresholdMg = 768;
+    bool setIntThresholdMg(unsigned mg);
+    void discardWakeSample();
+#if FLIPTICK_SHORT_TIMERS
+    bool prepareWakeProbe();
+    bool restoreWakeProbe();
+#endif
 #if FLIPTICK_BUS_BENCH
     InputFrame replayRaw(TimeMs now, int x, int y, int z) {
         const float v[3]={x/16384.0f,y/16384.0f,z/16384.0f};

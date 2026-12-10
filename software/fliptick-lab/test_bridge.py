@@ -19,7 +19,10 @@ class FakeSerial:
     def open(self):pass
     def close(self):self.closed=True
     def read_until(self,*args,**kwargs):
-        try:return self.queue.get(timeout=.01)
+        try:
+            item=self.queue.get(timeout=.01)
+            if isinstance(item,Exception):raise item
+            return item
         except Empty:return b''
     def write(self,raw):
         cmd=json.loads(raw);self.commands.append(cmd)
@@ -40,6 +43,72 @@ class BridgeTests(unittest.TestCase):
     def test_split_ack_and_request_identity(self):
         self.assertTrue(self.bridge.send({'cmd':'vector','value':[0,1,0]})['ok'])
         self.assertEqual([x['id'] for x in self.fake.commands],[1,2])
+    def test_expected_sleep_retains_connection_and_recovers_without_reset(self):
+        generation=self.bridge.generation
+        notice=dict(protocol=server.PROTOCOL,type='sleep',phase='enter',sleep_count=1,remaining_ms=5000)
+        self.fake.queue.put((json.dumps(notice)+'\n').encode())
+        deadline=time.monotonic()+1
+        while not self.bridge.snapshot()['sleeping'] and time.monotonic()<deadline:time.sleep(.01)
+        self.assertTrue(self.bridge.snapshot()['connected'])
+        self.assertTrue(self.bridge.snapshot()['sleeping'])
+        with self.assertRaisesRegex(ValueError,'浅睡'):
+            self.bridge.send({'cmd':'reset'})
+        awake=dict(protocol=server.PROTOCOL,type='state',mode='real',state='Countdown',
+                   mcu_sleeping=False,sleep_count=1,wake_cause=7,ms=6000)
+        self.fake.queue.put((json.dumps(awake)+'\n').encode())
+        deadline=time.monotonic()+1
+        while self.bridge.snapshot()['sleeping'] and time.monotonic()<deadline:time.sleep(.01)
+        self.assertFalse(self.bridge.snapshot()['sleeping'])
+        self.assertTrue(self.bridge.snapshot()['connected'])
+        self.assertEqual(self.bridge.generation,generation)
+        self.assertEqual(self.bridge.snapshot()['state']['sleep_count'],1)
+    def await_snapshot(self, predicate, timeout=1):
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            snapshot=self.bridge.snapshot()
+            if predicate(snapshot):return snapshot
+            time.sleep(.01)
+        self.fail('transport condition not reached')
+
+    def test_missing_sleep_notice_reopens_same_port_without_commands_or_reset(self):
+        with self.bridge.lock:
+            self.bridge.state=dict(mode='real',state='Countdown',countdown_sleep_idle_seconds=5,sleep_count=4,ms=1000)
+            self.bridge.last_rx=time.monotonic()
+        generation=self.bridge.generation;commands=list(self.fake.commands)
+        self.fake.queue.put(server.serial.SerialException('USB detached'))
+        recovering=self.await_snapshot(lambda s:s['recovering'])
+        self.assertTrue(recovering['connected'])
+        self.assertTrue(recovering['stale'])
+        self.assertFalse(recovering['sleeping']) # A missing notice is not proof of sleep.
+        with self.assertRaisesRegex(ValueError,'自动恢复'):
+            self.bridge.send({'cmd':'reset'})
+        self.fake.queue.put((json.dumps(dict(protocol=server.PROTOCOL,type='state',
+            mode='real',state='Alarm',mcu_sleeping=False,sleep_count=5,ms=9000))+'\n').encode())
+        recovered=self.await_snapshot(lambda s:not s['recovering'] and s['state']['sleep_count']==5)
+        self.assertEqual(recovered['port'],'COM_TEST')
+        self.assertEqual(self.fake.port,'COM_TEST')
+        self.assertFalse(self.fake.dtr);self.assertFalse(self.fake.rts)
+        self.assertEqual(self.bridge.generation,generation)
+        self.assertEqual(self.fake.commands,commands)
+        self.assertFalse(any(e['kind']=='error' for e in recovered['events']))
+        self.assertTrue(any('已完成浅睡' in e['text'] for e in recovered['events']))
+
+    def test_silent_stale_usb_handle_also_recovers(self):
+        with self.bridge.lock:
+            self.bridge.state=dict(mode='real',state='Countdown',countdown_sleep_idle_seconds=5)
+            self.bridge.last_rx=time.monotonic()-3
+        self.await_snapshot(lambda s:s['recovering'],timeout=3)
+        self.bridge.disconnect()
+        self.assertFalse(self.bridge.snapshot()['connected'])
+        self.assertFalse(self.bridge.snapshot()['recovering'])
+
+    def test_clock_disconnect_is_not_reported_as_sleep(self):
+        self.bridge.state=dict(mode='real',state='Clock',countdown_sleep_idle_seconds=5)
+        self.fake.queue.put(server.serial.SerialException('unplugged'))
+        snapshot=self.await_snapshot(lambda s:not s['connected'])
+        self.assertFalse(snapshot['sleeping'])
+        self.assertFalse(snapshot['recovering'])
+        self.assertTrue(any(e['text']=='串口连接中断' for e in snapshot['events']))
     def test_fragmented_frame_and_stale_age(self):
         fixture=dict(protocol=server.PROTOCOL,type='state',mode='sim',state='Clock',revision=1,
                      ms=100,g=[0,0,1],pixels='aa'*1024,frame_on=True,frame_rotation=1,frame_seq=7)

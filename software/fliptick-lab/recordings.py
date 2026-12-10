@@ -20,7 +20,15 @@ SCALARS = ['sample_ms', 'decision_ms', 'observed_ms', 'sample_seq', 'state', 're
            'tap_started_ms', 'shake_fraction', 'shake_reversals',
            'clock_tilt_deg', 'clock_tilt_candidate', 'clock_tilt_armed',
            'repeat_available', 'repeat_face', 'repeat_duration_ms',
-           'tap_vector_g', 'tap_detector_phase']
+           'tap_vector_g', 'tap_detector_phase',
+           'int1_configured', 'int1_level', 'int1_rise_count', 'int1_fall_count',
+           'int1_observed_us', 'int1_last_rise_us', 'int1_last_fall_us',
+           'int1_threshold_mg', 'int1_duration', 'int1_hpf_ctrl', 'int1_cfg',
+           'int1_odr_hz', 'int1_latched',
+           'countdown_sleep_idle_seconds','mcu_sleeping','sleep_count','sleep_error',
+           'wake_cause','sleep_entered_ms','sleep_woke_ms','sleep_duration_us',
+           'sleep_gpio_before','sleep_gpio_after','sleep_remaining_before_ms',
+           'sleep_remaining_after_ms','sleep_gpio_probe','wake_guard','wake_only']
 VECTORS = [('raw', 'raw'), ('g', 'g'), ('calibrated_g', 'cal'), ('filtered_g', 'filtered')]
 FIELDS = ['elapsed_s', 'host_utc'] + [f'{prefix}_{axis}' for _, prefix in VECTORS for axis in 'xyz'] + SCALARS
 

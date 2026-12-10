@@ -8,10 +8,10 @@ export function initRecording({getDevice,notify,onActive=()=>{}}){
  function render(){
   const {snapshot,state,busy}=getDevice(),active=data.sessions.find(s=>s.id===data.active);
   const current=data.sessions.find(s=>s.id===selected),shown=active||current;
-  const ready=snapshot.connected&&!snapshot.stale&&state?.input_fresh&&state.capture_schema===1;
+  const ready=snapshot.connected&&!snapshot.sleeping&&!snapshot.stale&&state?.input_fresh&&state.capture_schema===1;
   $('recordToggle').disabled=working||busy||(!active&&!ready);
   $('recordToggle').classList.toggle('recording',!!active);
-  $('recordToggle').title=active?'停止录制并保存':!snapshot.connected?'连接开发板后录制':state?.capture_schema!==1?'请更新采集固件':'开始录制整段三轴及状态数据';
+  $('recordToggle').title=active?'停止录制并保存':!snapshot.connected?'连接开发板后录制':state?.capture_schema!==1?'请更新采集固件':'开始录制整段三轴、INT1及状态数据';
   $('recordToggle').setAttribute('aria-label',active?'停止录制':'开始录制');
   $('recordToggle').querySelector('use').setAttribute('href',`/icons.svg#${active?'square':'circle'}`);
   $('recordMark').disabled=working||!active||!active.samples;

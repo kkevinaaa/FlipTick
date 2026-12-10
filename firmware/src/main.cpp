@@ -42,6 +42,7 @@ void loop() {
     const auto input = lab.poll(now);
     app.update(now, input);
     lab.publish(monotonicMs());
+    lab.maybeSleep(monotonicMs());
 #else
     fliptick::InputFrame input;
     if (fliptick::build::kConsoleInput) input = console.poll();

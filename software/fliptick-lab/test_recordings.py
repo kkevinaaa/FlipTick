@@ -59,6 +59,29 @@ class RecordingTests(unittest.TestCase):
         self.assertEqual(meta['samples'],2)
         self.assertEqual(meta['sequence_gaps'],2)
         self.assertEqual(meta['max_sample_gap_ms'],60)
+    def test_int_edges_survive_export_and_old_samples_stay_unknown(self):
+        identity = self.start()
+        first = sample(1)
+        first.update(int1_configured=True, int1_level=0, int1_rise_count=2,
+                     int1_fall_count=2, int1_observed_us=40000,
+                     int1_last_rise_us=31001, int1_last_fall_us=32002,
+                     int1_threshold_mg=256, int1_duration=0, int1_hpf_ctrl=33,
+                     int1_cfg=42, int1_odr_hz=50, int1_latched=False)
+        self.store.append(first)
+        self.store.append(sample(2))
+        self.store.stop()
+        rows = list(csv.reader(io.StringIO(self.store.export(identity,'csv').decode('utf-8-sig'))))
+        index = rows.index(FIELDS)
+        current = dict(zip(FIELDS,rows[index+1]))
+        old = dict(zip(FIELDS,rows[index+2]))
+        self.assertEqual(current['int1_level'],'0')
+        self.assertEqual(current['int1_rise_count'],'2')
+        self.assertEqual(current['int1_last_rise_us'],'31001')
+        self.assertEqual(current['int1_threshold_mg'],'256')
+        self.assertEqual(old['int1_level'],'')
+        self.assertEqual(old['int1_configured'],'')
+        exported = json.loads(self.store.export(identity,'json'))
+        self.assertEqual(exported['records'][0]['packet'],first)
     def test_interrupted_service_recovers_flushed_data(self):
         identity = self.start()
         self.store.append(sample(1))

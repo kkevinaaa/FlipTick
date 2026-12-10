@@ -11,6 +11,29 @@ let calibratedSource=true;
 let snapshot={},state=null,cursor=0,generation=-1,rows=[],busy=false,vector=[0,0,1],lastEvents='',lastPixels='',drag=null,dragVector=null,hitFaces=[],vectorSentAt=0,pendingVector=null,parametersDirty=false,pendingParameters=null,parametersLoaded=false,lastBoardMs=null;
 let motionSnapshot=null,motionReceived=0,motionPolling=false;
 let volumeDirty=false,pendingVolume=null,recordingActive=false;
+let intCount=null,intObserved=null,intEpoch=null,intFlashTimer=null,intWakeCount=null;
+function updateIntPulse(m,valid){
+ const indicator=$('intPulse');
+ const ready=valid&&m?.int1_configured===true&&Number.isInteger(m.int1_rise_count)&&Number.isFinite(m.int1_observed_us);
+ if(!ready||intEpoch!==generation){
+  if(intEpoch!==generation||!snapshot.connected)intWakeCount=null;
+  clearTimeout(intFlashTimer);indicator.classList.remove('detected');indicator.setAttribute('aria-label','INT1中断指示：未触发');
+  intCount=null;intObserved=null;intEpoch=generation;
+ }
+ if(!ready)return;
+ // Establish a baseline without flashing old edges on page load/reconnect.
+ const newEdge=intCount!==null&&m.int1_observed_us>intObserved&&m.int1_rise_count>intCount&&
+    Number.isFinite(m.int1_last_rise_us)&&m.int1_observed_us-m.int1_last_rise_us<=500000;
+ // The edge ISR is detached during Light-sleep; GPIO wake cause is independent
+ // hardware evidence. Keep its baseline through the expected USB suspension.
+ const newWake=intWakeCount!==null&&state?.sleep_count>intWakeCount&&state.wake_cause===7&&state.ms-state.sleep_woke_ms<1500;
+ if(newEdge||newWake){
+  indicator.classList.add('detected');indicator.setAttribute('aria-label','INT1中断指示：刚刚触发');
+  clearTimeout(intFlashTimer);intFlashTimer=setTimeout(()=>{indicator.classList.remove('detected');indicator.setAttribute('aria-label','INT1中断指示：未触发')},500);
+ }
+ if(intObserved===null||m.int1_observed_us>=intObserved||m.int1_rise_count<intCount){intCount=m.int1_rise_count;intObserved=m.int1_observed_us}
+ if(Number.isInteger(state?.sleep_count))intWakeCount=state.sleep_count;
+}
 function shownMotion(){return motionSnapshot?.connected&&!motionSnapshot.stale&&performance.now()-motionReceived<300&&motionSnapshot.generation===snapshot.generation&&motionSnapshot.motion?.mode===state?.mode?motionSnapshot.motion:state}
 let poseFiltered=null,poseSampleMs=null;
 function updatePoseTarget(m){
@@ -34,6 +57,7 @@ function updatePoseTarget(m){
 }
 function updateIndicators(){
  const m=shownMotion(),valid=!!(snapshot.connected&&!snapshot.stale&&m?.mode==='real'&&m.input_fresh&&motionSnapshot?.connected&&!motionSnapshot.stale&&performance.now()-motionReceived<300);
+ updateIntPulse(m,valid);
  for(const el of document.querySelectorAll('.pose-target')){const active=valid&&m.stable_ms>=250&&Number(el.dataset.face)===m.face;el.classList.toggle('detected',active);el.setAttribute('aria-pressed',String(active))}
  for(const [id,on] of Object.entries({tap:valid&&m.tap_ms>0&&m.ms-m.tap_ms<450,shake:valid&&m.shake_ms>0&&m.ms-m.shake_ms<450,settled:valid&&m.settled,exit:valid&&state?.state==='Settings'})){$(id).classList.toggle('detected',!!on);$(id).setAttribute('aria-pressed',String(!!on))}
 }
@@ -82,12 +106,13 @@ $('soundVolume').onchange=async()=>{
  if(await command({cmd:'sound',volume}))notify('音量已保存到设备');
  else{volumeDirty=false;pendingVolume=null}
 };
-const parameterFields={screenOffSeconds:'screen_off_seconds',oledHz:'oled_hz',mirrorHz:'mirror_hz',tapThreshold:'tap_threshold_mg',activitySensitivity:'activity_sensitivity'};
-function showTapThreshold(){$('activityThresholdValue').textContent=`变化 ${(12/Number($('activitySensitivity').value)).toFixed(3)} g / 合量偏离 ${(25/Number($('activitySensitivity').value)).toFixed(3)} g`;$('tapThresholdValue').textContent=`触发阈值 ${(Number($('tapThreshold').value)/1000).toFixed(2)} g`}
+const parameterFields={screenOffSeconds:'screen_off_seconds',oledHz:'oled_hz',mirrorHz:'mirror_hz',tapThreshold:'tap_threshold_mg',intThreshold:'int_threshold_mg'};
+function showTapThreshold(){$('intThresholdValue').textContent=`INT 阈值 ${(Number($('intThreshold').value)/1000).toFixed(3)} g`;$('tapThresholdValue').textContent=`触发阈值 ${(Number($('tapThreshold').value)/1000).toFixed(2)} g`}
 function clampParameter(id){
  const input=$(id),number=Number(input.value),fallback=state?.[parameterFields[id]]??Number(input.min);
  const value=input.value.trim()!==''&&Number.isFinite(number)?Math.round(number):fallback;
- input.value=Math.min(Number(input.max),Math.max(Number(input.min),value));
+ const step=Number(input.step)||1,min=Number(input.min);
+ input.value=Math.min(Number(input.max),Math.max(min,min+Math.round((value-min)/step)*step));
  return Number(input.value);
 }
 for(const id of Object.keys(parameterFields)){
@@ -95,19 +120,19 @@ for(const id of Object.keys(parameterFields)){
  $(id).onchange=()=>{parametersDirty=true;pendingParameters=null;clampParameter(id)};
 }
 $('applyParameters').onclick=async()=>{
- const values={screen_off_seconds:clampParameter('screenOffSeconds'),oled_hz:clampParameter('oledHz'),mirror_hz:clampParameter('mirrorHz'),tap_threshold_mg:clampParameter('tapThreshold'),activity_sensitivity:clampParameter('activitySensitivity')};
+ const values={screen_off_seconds:clampParameter('screenOffSeconds'),oled_hz:clampParameter('oledHz'),mirror_hz:clampParameter('mirrorHz'),tap_threshold_mg:clampParameter('tapThreshold'),int_threshold_mg:clampParameter('intThreshold')};
  parametersDirty=true;pendingParameters=values;
- if(await command({cmd:'rates',oled:values.oled_hz,mirror:values.mirror_hz,screen_off_seconds:values.screen_off_seconds,tap_threshold_mg:values.tap_threshold_mg,activity_sensitivity:values.activity_sensitivity}))notify('参数已保存到设备');
+ if(await command({cmd:'rates',oled:values.oled_hz,mirror:values.mirror_hz,screen_off_seconds:values.screen_off_seconds,tap_threshold_mg:values.tap_threshold_mg,int_threshold_mg:values.int_threshold_mg}))notify('参数已保存到设备');
  else pendingParameters=null;
 };
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),calibration,data_source:calibratedSource?'calibrated':'raw',snapshot,rows:rows.map(r=>({...r,...(r.mode==='real'?{calibrated_g:decisionValues(r)}:{})}))},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fliptick-lab-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 function controls(){
- const ready=snapshot.connected&&!snapshot.stale&&!!state;
+ const ready=snapshot.connected&&!snapshot.sleeping&&!snapshot.stale&&!!state;
  $('connect').disabled=busy;$('ports').disabled=busy;$('port').disabled=busy||snapshot.connected;
  for(const id of ['real','sim','reset','clock'])$(id).disabled=busy||!ready;
  // Keep recovery settings usable while telemetry is late.
- for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||recordingActive||!snapshot.connected||!parametersLoaded;
- $('soundVolume').disabled=busy||recordingActive||!snapshot.connected||!Number.isInteger(state?.sound_volume);
+ for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||recordingActive||!snapshot.connected||snapshot.sleeping||snapshot.recovering||!parametersLoaded;
+ $('soundVolume').disabled=busy||recordingActive||!snapshot.connected||snapshot.sleeping||snapshot.recovering||!Number.isInteger(state?.sound_volume);
  for(const el of [...document.querySelectorAll('.pose-target'),...['tap','shake','settled','exit','inject','gx','gy','gz'].map($)])el.disabled=busy||!ready||state?.mode!=='sim';
  $('bindUp').disabled=busy||recordingActive||!ready||state?.mode!=='real'||!state?.sensor_fresh;
  $('bindRead').disabled=$('bindUp').disabled||!state?.bound_up;
@@ -116,12 +141,17 @@ const signedAxis=n=>n?`${n>0?'+':'−'}${axes[Math.abs(n)-1]}`:'—';
 function update(){
  state=snapshot.state;const ready=snapshot.connected&&!snapshot.stale;
  document.body.classList.toggle('stale',!ready);
- $('connectionState').textContent=snapshot.connected?(snapshot.stale?'等待数据':'已连接'):'未连接';
+ $('connectionState').textContent=snapshot.connected?(snapshot.sleeping?'浅睡中':snapshot.recovering?'自动恢复中':snapshot.stale?'等待数据':'已连接'):'未连接';
+ $('mcuSleep').textContent=snapshot.sleeping?'MCU 浅睡':snapshot.recovering?'MCU 等待回应':state?`MCU 运行 · 醒${state.sleep_count??0}次`:'MCU —';
+ $('mcuSleep').title=state?`计时空闲 ${state.countdown_sleep_idle_seconds??'—'} 秒进入浅睡；最近睡眠 ${((state.sleep_duration_us??0)/1e6).toFixed(3)} 秒，唤醒原因 ${state.wake_cause===7?'GPIO':state.wake_cause===4?'定时器':state.wake_cause??'—'}，返回码 ${state.sleep_error??'—'}；未代表电流验收`:'等待设备状态';
  $('connect').classList.toggle('primary',!snapshot.connected);
  $('timerKind').textContent=state?(state.short_timers?'短时测试':'正常时长'):'—';
  for(const mode of ['real','sim'])$(mode).classList.toggle('selected',state?.mode===mode);
  $('modeLabel').textContent=state?(state.mode==='real'?'传感器输入':'网页输入'):'—';
  $('source').textContent=state?(state.mode==='real'?'SC7A20H':'模拟XYZ'):'—';
+ const intReady=ready&&state?.mode==='real'&&state?.int1_configured===true;
+ $('intStatus').textContent=intReady?`INT1 ${state.int1_level?'H':'L'} · ↑${state.int1_rise_count} ↓${state.int1_fall_count}`:!ready?'INT1 —':state?.mode==='sim'?'INT1 模拟不采集':state?.int1_configured===false?'INT1 未就绪':'INT1 需更新固件';
+ $('intStatus').title=intReady?`GPIO1 · 运动阈值 ${state.int1_threshold_mg} mg · ${state.int1_odr_hz} Hz · 非锁存；计数自开机累计，录制和导出保留边沿时间。INT不等同于已识别轻拍或已验证睡眠唤醒。`:'实物模式记录INT1；模拟及旧录制缺失值不按0处理';
  $('poseStatus').textContent=!ready?'等待输入':!state.input_fresh?'输入中断':!state.bound_reading?'待绑定':state.stable_ms>=250?'稳定':'运动中';
  $('binding').textContent=state?`${signedAxis(state.bound_up)} / ${signedAxis(state.bound_reading)}`:'— / —';
  $('binding').title='屏幕朝上轴 / 正向阅读时的朝上轴';

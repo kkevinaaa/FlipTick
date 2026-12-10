@@ -37,7 +37,8 @@ def run_trial(port, command, label, out):
                     rows.append({'host_s': round(time.monotonic()-start, 6), 'line': line})
                     print(line, flush=True)
                     if line.startswith('ARM,') and not replay:
-                        print('>>> 等 1 秒，然后执行本轮动作；静置轮请不要碰设备。', flush=True)
+                        print('>>> 自动轮，无需人手动作。' if command in ('t','g','e') else
+                              '>>> 等 1 秒，然后执行本轮动作；静置轮请不要碰设备。', flush=True)
                     if line == 'REPORT_BEGIN':
                         replay = True
                         replay_rows = []
@@ -73,7 +74,7 @@ def run_trial(port, command, label, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', default='COM7')
-    ap.add_argument('--command', choices=['t', 'b', 'd'], default='t')
+    ap.add_argument('--command', choices=['t', 'b', 'd', 'g', 'e'], default='t')
     ap.add_argument('--count', type=int, default=1)
     ap.add_argument('--label', default='timer')
     ap.add_argument('--guided', action='store_true')

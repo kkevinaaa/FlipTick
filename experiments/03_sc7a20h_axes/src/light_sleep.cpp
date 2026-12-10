@@ -71,7 +71,10 @@ void run(char mode) {
     logLine("BEGIN," + String(trial) + "," + String(mode));
     if (!configured) configured = configure();
     if (!configured) { logLine("END,CONFIG_FAILED"); return; }
-    // t: timer only; b: GPIO + timer; d: 8-second deadline with early GPIO wakeups.
+    // g/e: automated REAL GPIO wake from sensor DRDY; e then sleeps to the
+    // original 8-second deadline. No host-generated electrical stimulus.
+    const bool drdy = mode == 'g' || mode == 'e';
+    const bool deadlineTest = mode == 'd' || mode == 'e';
     bool motion = mode != 't';
     esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
     gpio_wakeup_disable(gpio_num_t(kInt1Pin));
@@ -83,7 +86,7 @@ void run(char mode) {
     if (e != ESP_OK) { logLine("END,WAKE_CONFIG_FAILED," + String(e)); return; }
     if (!quiet()) { logLine("END,PIN_NOT_QUIET"); return; }
     xyz("BEFORE");
-    logLine("ARM," + String(trial) + "," + String(mode) + "," + String(mode == 'd' ? 8000 : 5000));
+    logLine("ARM," + String(trial) + "," + String(mode) + "," + String(deadlineTest ? 8000 : 5000));
     Serial.flush(); delay(300); // Host cue: perform gesture one second after ARM.
     liveOutput = false;
     // Present a real USB detach to Windows BEFORE clock gating the peripheral.
@@ -93,7 +96,22 @@ void run(char mode) {
     USB_SERIAL_JTAG.conf0.dm_pullup = 0;
     USB_SERIAL_JTAG.conf0.dm_pulldown = 1;
     int64_t started = esp_timer_get_time();
-    int64_t deadline = started + (mode == 'd' ? 8000000 : 5000000);
+    int64_t deadline = started + (deadlineTest ? 8000000 : 5000000);
+    if (drdy) {
+        // Start slow conversions only AFTER USB detach. A new conversion about
+        // 0.64s later asserts real INT1, held until XYZ is read after wake.
+        uint8_t discarded[6] = {};
+        const bool ok = wr(0x20,7) && rd(0x28,discarded,6) &&
+            wr(0x22,0x10) && wr(0x20,0x17);
+        logLine(String("DRDY_CONFIG,") + String(ok) + ",ODR_1_56HZ_INT1_GPIO1");
+        // First conversion after power-up may complete almost immediately.
+        // Drain it while awake so this test waits asleep for a LATER conversion.
+        const int64_t primeStarted = esp_timer_get_time();
+        while (ok && !digitalRead(kInt1Pin) && esp_timer_get_time()-primeStarted<1000000) delay(1);
+        const bool primed = ok && digitalRead(kInt1Pin) && rd(0x28,discarded,6);
+        logLine(String("DRDY_PRIMED,") + String(primed));
+        if (!primed) { esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_GPIO); }
+    }
     uint32_t wakes = 0;
     do {
         int64_t remaining = deadline - esp_timer_get_time();
@@ -116,15 +134,20 @@ void run(char mode) {
         uint8_t src = 0;
         bool srcOk = rd(0x31, &src, 1);
         logLine("SOURCE," + String(srcOk) + "," + String(src));
-        if (result != ESP_OK || mode != 'd' || cause == ESP_SLEEP_WAKEUP_TIMER) break;
+        if (drdy) {
+            // Prevent repeated new-data interrupts from masking timer deadline.
+            if (!wr(0x22,0)) { logLine("SKIP,DRDY_DISABLE_FAILED"); break; }
+        }
+        if (result != ESP_OK || !deadlineTest || cause == ESP_SLEEP_WAKEUP_TIMER) break;
         delay(300); // Brief application work; deadline is never restarted.
         if (!quiet()) { logLine("SKIP,REARM_NOT_QUIET"); break; }
     } while (wakes < 12);
     int64_t elapsed = esp_timer_get_time() - started;
-    if (mode == 'd') logLine("DEADLINE," + String((long)(elapsed / 1000)) + "," + String(elapsed >= 8000000));
+    if (deadlineTest) logLine("DEADLINE," + String((long)(elapsed / 1000)) + "," + String(elapsed >= 8000000));
     esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
     gpio_wakeup_disable(gpio_num_t(kInt1Pin));
     // Clear a potentially stale BDU sample, then read again after fresh conversions.
+    if (drdy) wr(0x20,kCaptureCtrl1); // Restore 200Hz before the fresh-data check.
     delay(30); xyz("FRESH");
     logLine("END," + String(trial) + "," + String(errors));
     // Persist once per diagnostic trial, outside the measured interval, so a
@@ -141,6 +164,7 @@ void run(char mode) {
     USB_SERIAL_JTAG.conf0.dp_pullup = 1;
     USB_SERIAL_JTAG.conf0.pad_pull_override = 0;
     liveOutput = true;
+    if (drdy) configured = false; // Next trial restores original motion setup.
 }
 }
 void setup() {
@@ -162,7 +186,7 @@ void loop() {
             }
         }
         else if (c == 'i') { report=""; configured=configure(); logLine(configured ? "CONFIG,OK" : "CONFIG,FAIL"); }
-        else if (c == 't' || c == 'b' || c == 'd') run(c);
+        else if (c == 't' || c == 'b' || c == 'd' || c == 'g' || c == 'e') run(c);
     }
     delay(2);
 }

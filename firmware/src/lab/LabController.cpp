@@ -1,9 +1,13 @@
 #include "LabController.h"
 #if FLIPTICK_LAB
+#include "IntCapture.h"
 #include <Arduino.h>
 #include <Preferences.h>
 #include <math.h>
 #include <Wire.h>
+#include <esp_timer.h>
+#include <driver/gpio.h>
+#include "../config/BoardConfig.h"
 #include "../config/MotionCalibration.h"
 namespace fliptick {
 namespace {
@@ -32,19 +36,20 @@ void LabController::begin(TimeMs now) {
     if(prefs.begin("fliptick-lab",true)) {
         int binding[2]={};
         if(prefs.getBytesLength("binding")==sizeof(binding) && prefs.getBytes("binding",binding,sizeof(binding))==sizeof(binding)) { up_=binding[0];reading_=binding[1]; }
-        uint32_t values[6]={0,0,0,0,0,100};
+        uint32_t values[7]={0,0,0,0,0,100,768};
         const size_t length=prefs.getBytesLength("parameters");
-        if((length==20 || length==24) &&
+        if((length==20 || length==24 || length==28) &&
            prefs.getBytes("parameters",values,length)==length &&
-           ((length==20 && values[0]==1)||(length==24 && values[0]==2)) && values[1]>=1 && values[1]<=20 && values[2]>=1 && values[2]<=5 &&
-           values[3]>=5 && values[3]<=60 && values[4]>=100 && values[4]<=600 && values[5]>=50 && values[5]<=150) {
+           ((length==20 && values[0]==1)||(length==24 && values[0]==2)||(length==28 && values[0]==3)) && values[1]>=1 && values[1]<=20 && values[2]>=1 && values[2]<=5 &&
+           values[3]>=5 && values[3]<=60 && values[4]>=100 && values[4]<=600 && values[5]>=50 && values[5]<=150 && values[6]>=16 && values[6]<=2032 && values[6]%16==0) {
             oledHz_=values[1];mirrorHz_=values[2];app_.setScreenOffSeconds(values[3],now);
-            tapThresholdMg_=values[4];activitySensitivity_=values[5];parametersSaved_=values[0]==2;
+            tapThresholdMg_=values[4];activitySensitivity_=values[5];intThresholdMg_=values[6];parametersSaved_=values[0]==3;
         }
         prefs.end();
     }
     physical_.setTapThresholdMg(tapThresholdMg_);simulated_.setTapThresholdMg(tapThresholdMg_);
     physical_.setActivitySensitivity(activitySensitivity_);simulated_.setActivitySensitivity(activitySensitivity_);
+    if(intThresholdMg_!=physical_.intThresholdMg && !physical_.setIntThresholdMg(intThresholdMg_))parametersSaved_=false;
     if(up_<-3 || up_>3 || reading_<-3 || reading_>3 || (!up_ && reading_) || (up_ && abs(up_)==abs(reading_))) up_=reading_=0;
     rateSince_=now; oled_.setRefreshHz(oledHz_);
 }
@@ -90,8 +95,27 @@ void LabController::command(const char* line,TimeMs now) {
     ack["id"]=request["id"] | 0;
     const char* problem=nullptr;
     const char* cmd=request["cmd"] | "";
+    if(strcmp(cmd,"hello"))sleep_.touch(now);
     if(error) problem="invalid_json";
     else if(!strcmp(cmd,"hello")) { ack["capture_schema"]=1; }
+    else if(!strcmp(cmd,"sleep")) {
+        if(capturing_)problem="recording_active";
+        else if(request.containsKey("idle_seconds") && (!request["idle_seconds"].is<unsigned>() || request["idle_seconds"].as<unsigned>()<2 || request["idle_seconds"].as<unsigned>()>86400))problem="invalid_sleep_idle";
+        else if(request.containsKey("probe_gpio") && !request["probe_gpio"].is<bool>())problem="invalid_sleep_probe";
+        else if(request.containsKey("hardware_test") && !request["hardware_test"].is<bool>())problem="invalid_sleep_probe";
+        else {
+#if FLIPTICK_SHORT_TIMERS
+            if(request.containsKey("probe_gpio"))probeNextSleep_=request["probe_gpio"].as<bool>();
+            if(request.containsKey("hardware_test"))sleepHardwareTest_=request["hardware_test"].as<bool>();
+#else
+            if((request["probe_gpio"] | false)||(request["hardware_test"] | false))problem="debug_only";
+#endif
+            if(!problem) {
+                if(request.containsKey("idle_seconds"))sleep_.idleSeconds=request["idle_seconds"].as<unsigned>();
+                ack["countdown_sleep_idle_seconds"]=sleep_.idleSeconds;
+            }
+        }
+    }
     else if(!strcmp(cmd,"capture")) {
         if(!request["enabled"].is<bool>())problem="invalid_capture";
         else {
@@ -134,8 +158,8 @@ void LabController::command(const char* line,TimeMs now) {
     else if(!strcmp(cmd,"mode")) {
         const char* mode=request["value"] | "";
         if(strcmp(mode,"real") && strcmp(mode,"sim")) problem="invalid_mode";
-        else { lastTapAt_=lastShakeAt_=0;real_=!strcmp(mode,"real");app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset();event_=InputFrame{}; vector_[0]=vector_[1]=0;vector_[2]=1; }
-    } else if(!strcmp(cmd,"reset")) { app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset(); }
+        else { wakeGuard_=false;lastTapAt_=lastShakeAt_=0;real_=!strcmp(mode,"real");app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset();event_=InputFrame{}; vector_[0]=vector_[1]=0;vector_[2]=1; }
+    } else if(!strcmp(cmd,"reset")) { wakeGuard_=false;app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset(); }
     else if(!strcmp(cmd,"vector")) {
         if(real_) problem="simulation_only";
         else {
@@ -184,12 +208,16 @@ void LabController::command(const char* line,TimeMs now) {
     } else if(!strcmp(cmd,"rates")) {
         int a=request["oled"] | 0,b=request["mirror"] | 0;
         const bool hasActivity=request.containsKey("activity_sensitivity");
+        const bool hasInt=request.containsKey("int_threshold_mg");
+        const unsigned intMg=request["int_threshold_mg"] | 0U;
         const unsigned activity=request["activity_sensitivity"] | 0U;
         const bool hasTap=request.containsKey("tap_threshold_mg");
         const unsigned tapMg=request["tap_threshold_mg"] | 0U;
         const bool hasTimeout=request.containsKey("screen_off_seconds");
         const uint32_t seconds=request["screen_off_seconds"] | 0U;
         if(a<1||a>20||b<1||b>5)problem="invalid_rates";
+        else if(capturing_)problem="recording_active";
+        else if(hasInt && (!request["int_threshold_mg"].is<unsigned>() || intMg<16 || intMg>2032 || intMg%16))problem="invalid_int_threshold";
         else if(hasActivity && (!request["activity_sensitivity"].is<unsigned>() || activity<50 || activity>150))problem="invalid_activity_sensitivity";
         else if(hasTap && (!request["tap_threshold_mg"].is<unsigned>() || tapMg<100 || tapMg>600))problem="invalid_tap_threshold";
         else if(hasTimeout && (!request["screen_off_seconds"].is<uint32_t>() || seconds<5 || seconds>60))
@@ -198,19 +226,27 @@ void LabController::command(const char* line,TimeMs now) {
             const uint32_t nextSeconds=hasTimeout?seconds:app_.screenOffSeconds();
             const uint32_t nextActivity=hasActivity?activity:activitySensitivity_;
             const uint32_t nextTap=hasTap?tapMg:tapThresholdMg_;
+            const uint32_t nextInt=hasInt?intMg:intThresholdMg_;
             const bool changed=!parametersSaved_ || a!=oledHz_ || b!=mirrorHz_ ||
-                nextSeconds!=app_.screenOffSeconds() || nextTap!=tapThresholdMg_ || nextActivity!=activitySensitivity_;
+                nextSeconds!=app_.screenOffSeconds() || nextTap!=tapThresholdMg_ || nextActivity!=activitySensitivity_ || nextInt!=intThresholdMg_;
+            const bool intChanged=nextInt!=physical_.intThresholdMg;
+            const bool intApplied=!hasInt || (!intChanged && physical_.intConfigured) || physical_.setIntThresholdMg(nextInt);
             bool saved=true;
-            if(changed) {
+            if(intApplied && changed) {
                 // One versioned blob commits the entire parameter set together.
-                const uint32_t values[6]={2,uint32_t(a),uint32_t(b),nextSeconds,nextTap,nextActivity};
+                const uint32_t values[7]={3,uint32_t(a),uint32_t(b),nextSeconds,nextTap,nextActivity,nextInt};
                 Preferences prefs;
                 saved=prefs.begin("fliptick-lab",false);
                 if(saved) { saved=prefs.putBytes("parameters",values,sizeof(values))==sizeof(values);prefs.end(); }
             }
-            if(!saved)problem="storage_failed";
+            if(!intApplied)problem="int_config_failed";
+            else if(!saved) {
+                if(intChanged)physical_.setIntThresholdMg(intThresholdMg_);
+                problem="storage_failed";
+            }
             else {
                 parametersSaved_=true;
+                intThresholdMg_=nextInt;
                 activitySensitivity_=nextActivity;physical_.setActivitySensitivity(nextActivity);simulated_.setActivitySensitivity(nextActivity);
                 if(nextTap!=tapThresholdMg_) { physical_.setTapThresholdMg(nextTap);simulated_.setTapThresholdMg(nextTap); }
                 tapThresholdMg_=nextTap;oledHz_=a;mirrorHz_=b;oled_.setRefreshHz(a);
@@ -257,8 +293,77 @@ InputFrame LabController::poll(TimeMs now) {
     if(result.tap)lastTapAt_=now;
     if(result.shake)lastShakeAt_=now;
     motionSettled_=result.settled;
+    if(!current.displayOn && (result.activity||result.tap||result.shake) && !wakeGuard_) {
+        wakeGuard_=true;wakeGuardStarted_=now;
+    }
+    if(wakeGuard_) {
+        // Ignore the full wake gesture, including a new settled face. Deadlines
+        // continue in Lifecycle even while this flag suppresses business input.
+        const bool released=result.settled && !result.activity && !result.tap && !result.shake && now-wakeGuardStarted_>=400;
+        result.wakeOnly=true;result.tap=result.shake=false;
+        if(released)wakeGuard_=false;
+    }
+    sleep_.observe(now,current,result);
     lastInput_=result;decisionAt_=now;
     return result;
+}
+void LabController::maybeSleep(TimeMs now) {
+    const auto state=app_.snapshot(now);
+    if(state.state!=AppState::Countdown) { sleepBlocked_="not_countdown";return; }
+    if(!real_ && !sleepHardwareTest_) {sleepBlocked_="simulation";return;}
+    if(capturing_) {sleepBlocked_="recording";sleep_.touch(now);return;}
+    if(!physical_.available||!physical_.intConfigured||!physical_.fresh(now)) {sleepBlocked_="sensor";return;}
+    if(wakeGuard_||!lastInput_.settled) {sleepBlocked_="motion";return;}
+    if(!sleep_.due(now)) {sleepBlocked_="idle_wait";return;}
+    if(gpio_get_level(gpio_num_t(board::kAccelerometerIntPin))) {sleepBlocked_="gpio_high";return;}
+    // Finish complete protocol lines before reporting USB suspend. Bounded,
+    // nonblocking drain; postpone entry if the host has not consumed them.
+    for(unsigned i=0;i<40;++i)flush();
+    if(sent_<tx_.length()||acknowledgements_.length()||pendingState_.length()||pendingMotion_.length()) {sleepBlocked_="serial_drain";return;}
+    const TimeMs deadline=now+state.remainingMs;
+    sleep_.probe=probeNextSleep_;probeNextSleep_=false;
+    // GPIO wake uses the same interrupt-type register as the awake edge ISR.
+    // Detach before configuring HIGH-level wake, then explicitly restore CHANGE
+    // only after reading/clearing the sensor; otherwise a held HIGH can storm ISR.
+    suspendIntCapture();
+#if FLIPTICK_SHORT_TIMERS
+    if(sleep_.probe&&!physical_.prepareWakeProbe()) {
+        physical_.restoreWakeProbe();resumeIntCapture();sleep_.touch(now);sleepBlocked_="probe_failed";return;
+    }
+#endif
+    app_.prepareSleep(now);
+    StaticJsonDocument<512> event;
+    event["type"]="sleep";event["protocol"]="fliptick-lab-v1";event["phase"]="enter";
+    event["ms"]=now;event["remaining_ms"]=state.remainingMs;event["sleep_count"]=sleep_.count+1;
+    event["idle_seconds"]=sleep_.idleSeconds;event["gpio_probe"]=sleep_.probe;
+    // The regular telemetry path is nonblocking. At handoff its final packet
+    // can still fill the USB ring; drain it and write ONE checked complete line
+    // so the bridge sees the sleep notice before USB disappears.
+    String notice;serializeJson(event,notice);notice+='\n';
+    Serial.setTxTimeoutMs(50);Serial.flush();
+    const bool noticeSent=Serial.write(reinterpret_cast<const uint8_t*>(notice.c_str()),notice.length())==notice.length();
+    Serial.flush();Serial.setTxTimeoutMs(0);
+    // Required native USB detach handoff, not a business timer delay. Absolute
+    // deadline below includes all display/transport preparation elapsed time.
+    delay(20);
+    const bool entered=noticeSent||!Serial?sleep_.run(deadline):false;
+#if FLIPTICK_SHORT_TIMERS
+    if(sleep_.probe)physical_.restoreWakeProbe();
+#endif
+    physical_.discardWakeSample();resumeIntCapture();event_=InputFrame{};clockTilt_.reset();
+    const TimeMs awake=uint64_t(esp_timer_get_time())/1000;
+    wakeGuard_=(entered && sleep_.cause==7)||(!entered && sleep_.pinBefore);wakeGuardStarted_=awake;
+    InputFrame wake;wake.wakeOnly=true;wake.activity=true;
+#if FLIPTICK_SHORT_TIMERS
+    // Explicit GPIO probe also challenges the business gate with synthetic
+    // tap/shake/ScreenUp flags on the MCU. Never used on a physical motion wake.
+    if(sleep_.probe) {wake.tap=true;wake.shake=true;wake.stableFace=FaceId::ScreenUp;}
+#endif
+    app_.update(awake,wake); // Advance the original deadline before display/buzzer.
+    sleep_.remainingAfter=app_.snapshot(awake).remainingMs;
+    sleep_.touch(awake);sleepBlocked_=entered?"resumed":"entry_aborted";
+    nextSample_=lastState_=lastMotion_=lastMirror_=0;
+    pendingState_="";pendingMotion_="";tx_="";sent_=0;
 }
 void LabController::captureSample(TimeMs now) {
     auto& motion=real_?physical_:simulated_;
@@ -266,6 +371,7 @@ void LabController::captureSample(TimeMs now) {
     captureSeq_=motion.samples;
     if(captureCount_==16) { ++captureDropped_;return; }
     auto& packet=capturePacket_;packet.clear();
+    sleep_.publish(packet);packet["wake_guard"]=wakeGuard_;packet["wake_only"]=lastInput_.wakeOnly;
     const auto state=app_.snapshot(decisionAt_);
     packet["type"]="sample";packet["protocol"]="fliptick-lab-v1";
     packet["capture_token"]=captureToken_;packet["capture_dropped"]=captureDropped_;
@@ -291,6 +397,7 @@ void LabController::captureSample(TimeMs now) {
     packet["settled"]=lastInput_.settled;packet["pose_unstable"]=lastInput_.poseUnstable;
     packet["stable_ms"]=motion.axis?decisionAt_-motion.stableSince:0;
     packet["sensor_errors"]=physical_.errors;packet["oled_errors"]=oled_.errors();
+    publishIntCapture(packet,real_,physical_.intConfigured,physical_.intThresholdMg);
     auto raw=packet.createNestedArray("raw"),g=packet.createNestedArray("g");
     auto cal=packet.createNestedArray("calibrated_g"),filtered=packet.createNestedArray("filtered_g");
     for(int i=0;i<3;++i) { raw.add(motion.raw[i]);g.add(motion.g[i]);cal.add(motion.calibrated[i]);filtered.add(motion.filtered[i]); }
@@ -323,9 +430,9 @@ void LabController::publish(TimeMs now) {
         lastMotion_=now;
         auto& motion=real_?physical_:simulated_;
 #if FLIPTICK_BUS_BENCH
-        StaticJsonDocument<1536> packet;
+        StaticJsonDocument<2560> packet;
 #else
-        StaticJsonDocument<768> packet;
+        StaticJsonDocument<1536> packet;
 #endif
         packet["type"]="motion";packet["protocol"]="fliptick-lab-v1";
         packet["ms"]=now;packet["sample_ms"]=motion.lastSample;packet["mode"]=real_?"real":"sim";
@@ -333,6 +440,7 @@ void LabController::publish(TimeMs now) {
         packet["stable_ms"]=motion.fresh(now)&&motion.axis?now-motion.stableSince:0;
         packet["tap_ms"]=lastTapAt_;packet["shake_ms"]=lastShakeAt_;packet["settled"]=motionSettled_;
         packet["input_fresh"]=motion.fresh(now);packet["sample_seq"]=motion.samples;
+        publishIntCapture(packet,real_,physical_.intConfigured,physical_.intThresholdMg);
         auto g=packet.createNestedArray("g"),raw=packet.createNestedArray("raw"),cal=packet.createNestedArray("calibrated_g");
         for(int i=0;i<3;++i){g.add(motion.g[i]);raw.add(motion.raw[i]);cal.add(motion.calibrated[i]);}
 #if FLIPTICK_BUS_BENCH
@@ -348,6 +456,9 @@ void LabController::publish(TimeMs now) {
     if(now-lastState_<200)return;
     lastState_=now;
     auto& doc=statePacket_;doc.clear();
+    sleep_.publish(doc);doc["wake_guard"]=wakeGuard_;doc["sleep_blocked"]=sleepBlocked_;
+    doc["sleep_probe_pending"]=probeNextSleep_;
+    doc["sleep_hardware_test"]=sleepHardwareTest_;
     const auto s=app_.snapshot(now);
     auto& motion=real_?physical_:simulated_;
     doc["type"]="state";doc["protocol"]="fliptick-lab-v1";doc["seq"]=++seq_;doc["ms"]=now;
@@ -365,6 +476,8 @@ void LabController::publish(TimeMs now) {
     doc["clock_tilt_deg"]=clockTilt_.angle();doc["clock_tilt_candidate"]=clockTilt_.candidate();
     doc["clock_tilt_armed"]=clockTilt_.armed();
     doc["sensor_ok"]=physical_.available;doc["sensor_fresh"]=physical_.fresh(now);doc["input_fresh"]=motion.fresh(now);
+    publishIntCapture(doc,real_,physical_.intConfigured,physical_.intThresholdMg);
+    doc["int_threshold_mg"]=intThresholdMg_;
     doc["sample_hz"]=sampleHz_;doc["frame_hz"]=frameHz_;doc["i2c_errors"]=physical_.errors+oled_.errors();doc["tx_dropped"]=dropped_;
     doc["oled_ok"]=oled_.available();doc["oled_hz"]=oledHz_;doc["mirror_hz"]=mirrorHz_;
     doc["oled_write_ms"]=oled_.writeMs();

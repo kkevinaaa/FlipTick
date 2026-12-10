@@ -45,6 +45,7 @@ struct InputFrame {
     bool settingsActivity = false;
     bool settingsConnected = false; // Current level, not an edge.
     bool closeSettings = false;
+    bool wakeOnly = false; // Consume the entire wake gesture without business actions.
 };
 
 struct Snapshot {
@@ -89,6 +90,7 @@ public:
     }
     void setAlarmEnabled(bool enabled) { config_.alarmEnabled = enabled; }
     bool takeSoundToggle() { const bool value = soundToggle_; soundToggle_ = false; return value; }
+    void prepareSleep() { displayOn_=false;shakeArmed_=false;clearRepeatTap();waitingSoundTap_=false; }
 
 private:
     bool advanceDeadlines(TimeMs now);

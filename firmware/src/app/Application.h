@@ -41,6 +41,10 @@ public:
     }
     uint32_t screenOffSeconds() const { return lifecycle_.screenOffMs() / 1000; }
     uint32_t completionSeconds() const { return lifecycle_.completionMs() / 1000; }
+    void prepareSleep(TimeMs now) {
+        lifecycle_.prepareSleep();
+        ui_.update(now,snapshot(now),clock_.read(now));
+    }
 private:
     SaveResult saveSound(bool enabled, uint8_t volume, TimeMs now, bool feedback);
     TimeMs soundNoticeUntil_ = 0;
