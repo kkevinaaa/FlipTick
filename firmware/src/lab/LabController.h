@@ -25,6 +25,7 @@ private:
     ClockTilt clockTilt_;
 #if FLIPTICK_BUS_BENCH
     MotionInput replay_;
+    DisplayRotation previewRotation_=DisplayRotation::Unchanged;
 #endif
     bool real_=false;
     int up_=0,reading_=0;

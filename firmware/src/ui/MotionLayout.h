@@ -1,0 +1,52 @@
+#pragma once
+#include "../config/BuildConfig.h"
+#if FLIPTICK_OLED
+#include "UiBackend.h"
+#include <U8g2lib.h>
+
+namespace fliptick {
+// Semantic glyphs move in physical OLED coordinates. Rolling is clipped in each
+// glyph's local coordinates BEFORE that glyph is moved/rotated into the frame.
+class MotionLayout {
+public:
+    static constexpr uint16_t kTurnMs = 760, kRollMs = 220;
+    void reset() { initialized_=turning_=rolling_=false; }
+    bool render(U8G2& display,const UiModel& model,TimeMs now,bool animate);
+    bool turning() const { return turning_; }
+    bool rolling() const { return rolling_; }
+    uint32_t turns() const { return turns_; }
+    float arcLength() const { return arcEnd_-arcStart_; }
+    float turnFraction() const { return fraction_; }
+    void setCooperate(void (*callback)(void*),void* context) { cooperate_=callback;context_=context; }
+private:
+    static constexpr int kDigits=7,kNodes=19;
+    struct Pose {
+        float x,y,angle,alpha;
+        Pose(float px=0,float py=0,float a=0,float opacity=0):x(px),y(py),angle(a),alpha(opacity) {}
+    };
+    struct Digit {
+        uint8_t source[128]={},target[128]={};
+        char value=0; uint8_t width=0,height=0;
+        TimeMs started=0; bool moving=false;
+        bool strip=false;uint8_t steps=1,base=0;int8_t direction=1;uint16_t duration=kRollMs;
+    } digits_[2*kDigits];
+    Pose from_[kNodes],to_[kNodes],current_[kNodes];
+    uint8_t composed_[1024]={};
+    bool initialized_=false,turning_=false,rolling_=false;
+    uint8_t rotation_=0,family_=0; Page page_=Page::Clock;
+    TimeMs turnStarted_=0;
+    uint16_t turnDuration_=kTurnMs;
+    uint8_t firstLength_=0,secondLength_=0;
+    uint32_t turns_=0;
+    int64_t previousValue_=0;
+    bool previousValid_=false;
+    uint8_t digitAtlas_[10][128]={};const uint8_t* atlasFont_=nullptr;
+    float fraction_=1,arcFromStart_=0,arcFromEnd_=0,arcTargetStart_=0,arcStart_=0,arcEnd_=0;
+    void (*cooperate_)(void*)=nullptr;void* context_=nullptr;
+    void glyph(U8G2&,const char*,const uint8_t*,uint8_t*,int&,int&);
+    void digitImage(const Digit&,TimeMs,int,uint8_t*) const;
+    void blit(const uint8_t*,int,int,const Pose&);
+    void ring(float,float);
+};
+}
+#endif

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "behavior": "Each dot is 2x2. Fixed endpoint position and orientation, four pixels disappear/appear in order. Landscape reversal fades at old endpoint then appears at new endpoint.",
+  "i2c_errors": 0,
+  "checks": [
+    "clock_hour_and_minute_carry_during_turn",
+    "clock_midnight_during_turn",
+    "clock_all_four_directions_and_retarget"
+  ],
+  "evidence": "tmp/colon_stationary_20261211/result.json",
+  "preceding_full_regression": "tmp/colon_pixels_20261211/result.json",
+  "visual_review": "Reviewed reconstructed MCU clock_carry contact sheet; colon remains at its original position during disappearance."
+}

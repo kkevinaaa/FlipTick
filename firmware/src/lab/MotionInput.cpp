@@ -102,13 +102,14 @@ void MotionInput::sample(const float* rawG, TimeMs now, bool applyCalibration) {
     const float dt=continuity?float(now-lastSample):0;
     const float alpha=continuity?dt/(150.0f+dt):1;
     for(int i=0;i<3;++i) { calibrated[i]=v[i]; filtered[i]+=alpha*(v[i]-filtered[i]); }
-    activity_=continuity && (delta>.12f*activityScale_ || fabsf(magnitude-1)>.25f*activityScale_);
-    if(activity_) lastActivity_=now;
+    const bool activeNow=continuity && (delta>.12f*activityScale_ || fabsf(magnitude-1)>.25f*activityScale_);
+    activity_|=activeNow; // Page-boundary reads may precede the next business loop.
+    if(activeNow) lastActivity_=now;
     shake_ |= shakeDetector_.sample(v,filtered,now);
     int next=0, strongest=0;
     for(int i=1;i<3;++i) if(fabsf(filtered[i])>fabsf(filtered[strongest])) strongest=i;
     float length=sqrtf(filtered[0]*filtered[0]+filtered[1]*filtered[1]+filtered[2]*filtered[2]);
-    if(magnitude>.65f && magnitude<1.35f && length>.1f && fabsf(filtered[strongest])/length>.88f && !activity_)
+    if(magnitude>.65f && magnitude<1.35f && length>.1f && fabsf(filtered[strongest])/length>.88f && !activeNow)
         next=(strongest+1)*(filtered[strongest]>=0?1:-1);
     if(!continuity || next!=axis) { axis=next; stableSince=now; }
     lastSample=now; sampled_=true; ++samples;

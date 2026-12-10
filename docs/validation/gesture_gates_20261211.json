@@ -1,0 +1,106 @@
+{
+  "date_beijing": "2026-12-11",
+  "verification": "Synthetic input to real ESP32-C3, not physical gesture acceptance",
+  "wake_fix": "Preserve tap/shake as activity before clearing business flags in wake guard",
+  "tilt_reset_ms_before": 250,
+  "tilt_reset_ms_after": 100,
+  "tilt_trigger_degrees": 30,
+  "tilt_direction_dwell_ms": 250,
+  "capture_on_off_checks": [
+    {
+      "capture": false,
+      "check": "awake_settings_exit",
+      "passed": true
+    },
+    {
+      "capture": false,
+      "check": "off_settings_wake_then_exit",
+      "wake_kind": "shake",
+      "passed": true
+    },
+    {
+      "capture": false,
+      "check": "clock_two_directions_with_flat_reset",
+      "passed": true
+    },
+    {
+      "capture": true,
+      "check": "awake_settings_exit",
+      "passed": true
+    },
+    {
+      "capture": true,
+      "check": "off_settings_wake_then_exit",
+      "wake_kind": "shake",
+      "passed": true
+    },
+    {
+      "capture": true,
+      "check": "clock_two_directions_with_flat_reset",
+      "passed": true
+    },
+    {
+      "check": "capture_does_not_wake_or_clear_guard",
+      "passed": true
+    }
+  ],
+  "short_flat_before": {
+    "old_firmware": true,
+    "flat_command_gap_seconds": 0.125,
+    "final_rotation": 1,
+    "final_angle": 34.94380951,
+    "final_armed": false
+  },
+  "short_flat_after": {
+    "old_firmware": false,
+    "flat_command_gap_seconds": 0.10999999998603016,
+    "final_rotation": 3,
+    "final_angle": 34.91968918,
+    "final_armed": false
+  },
+  "tilt_boundaries": [
+    {
+      "rotation": 1,
+      "passed": true
+    },
+    {
+      "rotation": 2,
+      "passed": true
+    },
+    {
+      "rotation": 3,
+      "passed": true
+    },
+    {
+      "rotation": 0,
+      "passed": true
+    },
+    {
+      "rejection": "below_30",
+      "passed": true
+    },
+    {
+      "rejection": "diagonal",
+      "passed": true
+    },
+    {
+      "rejection": "short_tilt",
+      "passed": true
+    }
+  ],
+  "recording_effect": "Matched input gates pass with capture off/on; enabling capture does not wake OLED or clear wake guard",
+  "thresholds_display_binding_volume_match_task_entry": true,
+  "sound_mode": "Clock double-tap may change and persist it during gesture tests; not claimed frozen across the session",
+  "lab_builds_passed": [
+    "lab_debug",
+    "lab_normal",
+    "lab_bus_bench"
+  ],
+  "flashed": "lab_debug on COM11; hash verified",
+  "web_port": 8771,
+  "limits": [
+    "First wake action still only wakes; a new settled action is required for Settings exit",
+    "No failed physical shake trace was captured; not all user-reported symptoms are causally assigned",
+    "User testing of hand gestures after the fix is pending"
+  ]
+}

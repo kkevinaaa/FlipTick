@@ -27,7 +27,9 @@ public:
     virtual void setPower(bool on) = 0;
     // The single entry for page transitions/generated OLED animations.
     // A new call cancels/replaces the old transition; never block until it ends.
-    // Model is already current. None means immediate display (boot/wakeup).
+    // Model is already current. None starts no page effect; semantic rotation
+    // and digit rolls can follow model changes while already visible.
+    // Power-off/wakeup cancels these timelines and exposes the current model.
     virtual void showPage(Page page, Animation animation) = 0;
     // Bind labels, progress and status. This MUST NOT restart page transitions.
     virtual void updateModel(const UiModel& model) = 0;

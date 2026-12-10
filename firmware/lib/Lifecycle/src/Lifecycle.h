@@ -22,7 +22,7 @@ struct RuntimeConfig {
     uint32_t alarmMs = 5000;
     uint32_t completionMs = 5000;
     uint32_t settingsTimeoutMs = 60000;
-    uint32_t shakeCooldownMs = 5000;
+    uint32_t shakeCooldownMs = 3000;
     uint32_t doubleTapMinMs = 180;
     uint32_t doubleTapMaxMs = 600;
     bool alarmEnabled = true;

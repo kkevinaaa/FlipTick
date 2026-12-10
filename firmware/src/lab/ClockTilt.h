@@ -13,6 +13,7 @@ public:
     static constexpr float kResetDegrees = 20;
     static constexpr float kSideLimitDegrees = 60;
     static constexpr TimeMs kStableMs = 250;
+    static constexpr TimeMs kResetStableMs = 100;
 
     void reset() { armed_ = flatPending_ = pending_ = false; candidate_ = -1; angle_ = -1; }
     DisplayRotation update(TimeMs now, bool enabled, const float* gravity, int up, int reading) {
@@ -33,7 +34,7 @@ public:
         if (angle_ <= kResetDegrees) {
             candidate_ = -1; pending_ = false;
             if (!flatPending_) { flatPending_=true; flatSince_=now; }
-            if (now-flatSince_ >= kStableMs) armed_=true;
+            if (now-flatSince_ >= kResetStableMs) armed_=true;
             return DisplayRotation::Unchanged;
         }
         flatPending_=false;

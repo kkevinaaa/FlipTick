@@ -52,6 +52,11 @@ void LabController::begin(TimeMs now) {
     if(intThresholdMg_!=physical_.intThresholdMg && !physical_.setIntThresholdMg(intThresholdMg_))parametersSaved_=false;
     if(up_<-3 || up_>3 || reading_<-3 || reading_>3 || (!up_ && reading_) || (up_ && abs(up_)==abs(reading_))) up_=reading_=0;
     rateSince_=now; oled_.setRefreshHz(oledHz_);
+    oled_.setBetweenPages([](void* context) {
+        auto& lab=*static_cast<LabController*>(context);
+        const TimeMs stamp=esp_timer_get_time()/1000;
+        if(lab.physical_.poll(stamp)&&lab.real_)lab.captureSample(stamp);
+    },this);
 }
 bool LabController::enqueue(JsonDocument& doc, bool telemetry) {
     // Keep the in-flight JSON line intact, but never queue a history of images.
@@ -86,11 +91,14 @@ void LabController::flush() {
 void LabController::command(const char* line,TimeMs now) {
     StaticJsonDocument<768> request;
 #if FLIPTICK_BUS_BENCH
-    StaticJsonDocument<1024> ack;
+    StaticJsonDocument<3072> ack;
 #else
     StaticJsonDocument<384> ack;
 #endif
     ack["type"]="ack"; ack["protocol"]="fliptick-lab-v1";
+#if FLIPTICK_BUS_BENCH
+    ack["command_ms"]=now;
+#endif
     const auto error=deserializeJson(request,line);
     ack["id"]=request["id"] | 0;
     const char* problem=nullptr;
@@ -133,6 +141,33 @@ void LabController::command(const char* line,TimeMs now) {
         }
     }
 #if FLIPTICK_BUS_BENCH
+    else if(!strcmp(cmd,"ui_presets")) {
+        if(real_)problem="simulation_only";else app_.setBenchPresets();
+    }
+    else if(!strcmp(cmd,"ui_duration")) {
+        const int seconds=request["seconds"] | 0;
+        if(real_||seconds<2||seconds>86400)problem="invalid_ui_duration";
+        else app_.setBenchDuration(seconds*1000);
+    }
+    else if(!strcmp(cmd,"ui_trace")) {
+        if(request["start"] | false)oled_.startTrace();
+        if(request["stop"] | false)oled_.stopTrace();
+        ack["count"]=oled_.traceCount();
+        const int index=request["index"] | -1;
+        if(index>=0&&index<oled_.traceCount()) {
+            const auto& f=oled_.traceFrame(index);ack["ms"]=f.ms;ack["fraction"]=f.fraction;
+            ack["turning"]=f.turning;ack["rolling"]=f.rolling;
+            ack["arc_length"]=f.arcLength;
+            ack["page"]=f.page;ack["rotation"]=f.rotation;
+            String hex;hex.reserve(2048);const char* digits="0123456789abcdef";
+            for(auto b:f.pixels){hex+=digits[b>>4];hex+=digits[b&15];}ack["pixels"]=hex;
+        }
+    }
+    else if(!strcmp(cmd,"ui_rotate")) {
+        const int rotation=request["value"] | -1;
+        if(real_||rotation<0||rotation>3)problem="invalid_ui_rotation";
+        else {previewRotation_=DisplayRotation(rotation);event_.activity=true;}
+    }
     else if(!strcmp(cmd,"replay")) {
         if(request["reset"] | false)replay_.reset();
         auto samples=request["samples"].as<JsonArray>();
@@ -276,6 +311,7 @@ InputFrame LabController::poll(TimeMs now) {
     if(real_ && (!up_||!reading_))result=InputFrame{};
     if(event_.activity||event_.shake) { result.activity|=event_.activity;result.tap|=event_.tap;result.shake|=event_.shake;result.settled=false; }
     else result.settled|=event_.settled;
+    if(event_.rotation!=DisplayRotation::Unchanged)result.rotation=event_.rotation;
     result.closeSettings=event_.closeSettings;event_=InputFrame{};
     auto& motion=real_?physical_:simulated_;
     float magnitude=0;
@@ -290,6 +326,9 @@ InputFrame LabController::poll(TimeMs now) {
     // only supplies a display direction; it never fabricates ScreenUp/Ready.
     if(result.rotation==DisplayRotation::Unchanged && rotation!=DisplayRotation::Unchanged)
         result.rotation=rotation;
+#if FLIPTICK_BUS_BENCH
+    if(!real_&&previewRotation_!=DisplayRotation::Unchanged)result.rotation=previewRotation_;
+#endif
     if(result.tap)lastTapAt_=now;
     if(result.shake)lastShakeAt_=now;
     motionSettled_=result.settled;
@@ -300,6 +339,9 @@ InputFrame LabController::poll(TimeMs now) {
         // Ignore the full wake gesture, including a new settled face. Deadlines
         // continue in Lifecycle even while this flag suppresses business input.
         const bool released=result.settled && !result.activity && !result.tap && !result.shake && now-wakeGuardStarted_>=400;
+        // Suppress business gestures without losing their display-wake signal.
+        // A shake/tap event need not share a sample with generic activity.
+        result.activity|=result.tap||result.shake;
         result.wakeOnly=true;result.tap=result.shake=false;
         if(released)wakeGuard_=false;
     }
@@ -481,6 +523,9 @@ void LabController::publish(TimeMs now) {
     doc["sample_hz"]=sampleHz_;doc["frame_hz"]=frameHz_;doc["i2c_errors"]=physical_.errors+oled_.errors();doc["tx_dropped"]=dropped_;
     doc["oled_ok"]=oled_.available();doc["oled_hz"]=oledHz_;doc["mirror_hz"]=mirrorHz_;
     doc["oled_write_ms"]=oled_.writeMs();
+    doc["ui_turning"]=oled_.turning();doc["ui_rolling"]=oled_.rolling();doc["ui_turns"]=oled_.turns();
+    doc["display_rotation"]=oled_.frameRotation(); // Last successful displayed direction, possibly held.
+    doc["oled_render_us"]=oled_.renderUs();
     doc["bus_hz"]=Wire.getClock();doc["oled_payload_bytes"]=oled_.payloadBytes();
 #if FLIPTICK_BUS_BENCH
     doc["oled_frames_total"]=oled_.frames();doc["oled_write_total_ms"]=oled_.writeTotalMs();

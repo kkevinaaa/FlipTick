@@ -23,14 +23,25 @@ Page UiController::pageFor(const Snapshot& s) {
 
 void UiController::update(TimeMs now, const Snapshot& s, const ClockReading& clock) {
     const Page nextPage = pageFor(s);
+    const bool heldPage=nextPage==Page::Complete || nextPage==Page::Cancelled;
+    const bool leavingHeldPage=initialized_ &&
+        (page_==Page::Complete || page_==Page::Cancelled) && nextPage==Page::Clock;
+    // Keep tracking the requested direction in Lifecycle. Only the displayed
+    // direction is held, so all intervening changes collapse to the latest one.
+    // On return, submit Clock once in the old direction; the next update can
+    // start its normal turn. A future exit transition must release at this same
+    // boundary, after its final frame, rather than at the gesture timestamp.
+    const DisplayRotation shownRotation=(initialized_&&heldPage&&nextPage==page_)||leavingHeldPage?
+        rotation_:s.rotation;
     const bool woke = !powered_ && s.displayOn;
     // Hide first on power-off; bind the current page BEFORE exposing it on wake.
     if (!s.displayOn && (!initialized_ || powered_)) backend_.setPower(false);
-    const bool transition = !initialized_ || woke || nextPage != page_ || s.revision != revision_ || s.rotation != rotation_;
+    const bool transition = !initialized_ || woke || nextPage != page_ || s.revision != revision_ || shownRotation != rotation_;
     if (transition || now - lastModelAt_ >= build::kUiModelPeriodMs) {
         UiModel model;
         model.page = nextPage;
         model.device = s;
+        model.device.rotation=shownRotation;
         model.clock = clock;
         model.remainingSeconds = s.remainingMs / 1000 + (s.remainingMs % 1000 != 0);
         if (s.durationMs > 0) {
@@ -46,7 +57,7 @@ void UiController::update(TimeMs now, const Snapshot& s, const ClockReading& clo
     powered_ = s.displayOn;
     page_ = nextPage;
     revision_ = s.revision;
-    rotation_ = s.rotation;
+    rotation_ = shownRotation;
     initialized_ = true;
     backend_.tick(now);
 }

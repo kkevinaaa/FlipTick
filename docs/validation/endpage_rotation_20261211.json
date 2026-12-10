@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-11",
+  "cases": [
+    {
+      "page": "Alarm",
+      "entry_display_rotation": 0,
+      "requested_directions": [
+        1,
+        2,
+        3
+      ],
+      "held_display_directions": [
+        0,
+        0,
+        0
+      ],
+      "first_clock_keeps_entry": true,
+      "latest_only": true,
+      "final_display_rotation": 3,
+      "new_turns": 1,
+      "returned_to_entry": false
+    },
+    {
+      "page": "Cancelled",
+      "entry_display_rotation": 1,
+      "requested_directions": [
+        2,
+        3,
+        0
+      ],
+      "held_display_directions": [
+        1,
+        1,
+        1
+      ],
+      "first_clock_keeps_entry": true,
+      "latest_only": true,
+      "final_display_rotation": 0,
+      "new_turns": 1,
+      "returned_to_entry": false
+    },
+    {
+      "page": "Alarm",
+      "entry_display_rotation": 2,
+      "requested_directions": [
+        3,
+        0,
+        2
+      ],
+      "held_display_directions": [
+        2,
+        2,
+        2
+      ],
+      "first_clock_keeps_entry": true,
+      "latest_only": true,
+      "final_display_rotation": 2,
+      "new_turns": 0,
+      "returned_to_entry": true
+    },
+    {
+      "page": "Cancelled",
+      "entry_display_rotation": 3,
+      "requested_directions": [
+        0,
+        1,
+        3
+      ],
+      "held_display_directions": [
+        3,
+        3,
+        3
+      ],
+      "first_clock_keeps_entry": true,
+      "latest_only": true,
+      "final_display_rotation": 3,
+      "new_turns": 0,
+      "returned_to_entry": true
+    }
+  ],
+  "i2c_errors": 0,
+  "evidence": "tmp/endpage_rotation_20261211/result.json; wire.jsonl",
+  "scope": "Actual MCU Lifecycle, OLED successful frames and sensor reads; diagnostic rotation requests. No new exit animation implemented."
+}

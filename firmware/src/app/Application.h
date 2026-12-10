@@ -5,6 +5,7 @@
 #include "../platform/SettingsStore.h"
 #include "../output/Buzzer.h"
 #include "../ui/UiController.h"
+#include "../config/BuildConfig.h"
 
 namespace fliptick {
 enum class SaveResult : uint8_t { Saved, Unchanged, Invalid, NotInSettings, StorageFailed };
@@ -41,6 +42,20 @@ public:
     }
     uint32_t screenOffSeconds() const { return lifecycle_.screenOffMs() / 1000; }
     uint32_t completionSeconds() const { return lifecycle_.completionMs() / 1000; }
+#if FLIPTICK_BUS_BENCH
+    void setBenchDuration(uint32_t milliseconds) {
+        auto c=runtimeConfig(settings_,build::kShortTimers);
+        for(auto& duration:c.faceDurationMs)duration=milliseconds;
+        c.alarmEnabled=false; // Visual completion probe; never persist sound changes.
+        lifecycle_.configure(c);
+    }
+    void setBenchPresets() {
+        auto c=runtimeConfig(settings_,build::kShortTimers);
+        c.faceDurationMs[0]=300000;c.faceDurationMs[1]=600000;
+        c.faceDurationMs[2]=1500000;c.faceDurationMs[3]=3600000;
+        c.alarmEnabled=false;lifecycle_.configure(c);
+    }
+#endif
     void prepareSleep(TimeMs now) {
         lifecycle_.prepareSleep();
         ui_.update(now,snapshot(now),clock_.read(now));
