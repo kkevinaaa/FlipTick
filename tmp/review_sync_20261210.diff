@@ -1,0 +1,781 @@
+diff --git a/firmware/src/app/Application.cpp b/firmware/src/app/Application.cpp
+index 70fa286..b79dbab 100644
+--- a/firmware/src/app/Application.cpp
++++ b/firmware/src/app/Application.cpp
+@@ -12,10 +12,26 @@ void Application::begin(TimeMs now) {
+ }
+ void Application::update(TimeMs now, const InputFrame& input) {
+     lifecycle_.step(now, input);
+-    const Snapshot state = lifecycle_.snapshot(now);
+-    buzzer_.update(state);
++    if (lifecycle_.takeSoundToggle()) saveSound(!settings_.alarmEnabled, settings_.soundVolume, now, true);
++    const Snapshot state = snapshot(now);
++    if (state.state != AppState::Clock) soundNoticeUntil_ = 0;
++    buzzer_.update(state, settings_.soundVolume);
+     ui_.update(now, state, clock_.read(now));
+ }
++SaveResult Application::saveSound(bool enabled, uint8_t volume, TimeMs now, bool feedback) {
++    Settings candidate = settings_;
++    candidate.alarmEnabled = enabled;
++    candidate.soundVolume = volume;
++    if (!validSettings(candidate)) return SaveResult::Invalid;
++    if (sameSettings(settings_, candidate) && loadResult_ == LoadResult::Loaded) return SaveResult::Unchanged;
++    if (!store_.save(candidate)) { soundStorageError_ = true; return SaveResult::StorageFailed; }
++    settings_ = candidate;
++    loadResult_ = LoadResult::Loaded;
++    soundStorageError_ = false;
++    lifecycle_.setAlarmEnabled(enabled); // Keep active deadlines and Lab overrides.
++    if (feedback) soundNoticeUntil_ = now + build::kSoundNoticeMs;
++    return SaveResult::Saved;
++}
+ SaveResult Application::saveSettings(const Settings& candidate, TimeMs now) {
+     if (!validSettings(candidate)) return SaveResult::Invalid;
+     if (lifecycle_.snapshot(now).state != AppState::Settings) return SaveResult::NotInSettings;
+diff --git a/firmware/src/config/BuildConfig.h b/firmware/src/config/BuildConfig.h
+index f3bb886..88c20ee 100644
+--- a/firmware/src/config/BuildConfig.h
++++ b/firmware/src/config/BuildConfig.h
+@@ -24,10 +24,11 @@ constexpr bool kShortTimers = FLIPTICK_SHORT_TIMERS != 0;
+ constexpr bool kConsoleInput = FLIPTICK_CONSOLE_INPUT != 0;
+ // Data-binding cadence only, not a claim of physical OLED frame rate.
+ constexpr uint32_t kUiModelPeriodMs = 50;
+-// 0 leaves the physical buzzer disabled until the three-beep pulse is measured.
+-constexpr uint16_t kAlarmPulseOnMs = 0;
+-constexpr uint8_t kAlarmBeepsPerSecond = 3;
+-static_assert(kAlarmBeepsPerSecond > 0 && kAlarmBeepsPerSecond <= 1000, "Invalid cadence");
+-static_assert(kAlarmPulseOnMs < 1000 / kAlarmBeepsPerSecond, "Pulse must leave a silent interval");
++// Two 100ms bursts at 0ms and 250ms of each one-second alarm cycle.
++constexpr uint16_t kAlarmPulseOnMs = 100;
++constexpr uint16_t kAlarmSecondPulseMs = 250;
++constexpr uint32_t kSoundNoticeMs = 1000;
++static_assert(kAlarmPulseOnMs < kAlarmSecondPulseMs &&
++    kAlarmSecondPulseMs + kAlarmPulseOnMs < 1000, "Pulse windows must not overlap");
+ }
+ }
+diff --git a/firmware/src/lab/LabController.cpp b/firmware/src/lab/LabController.cpp
+index d5defbc..73ab60d 100644
+--- a/firmware/src/lab/LabController.cpp
++++ b/firmware/src/lab/LabController.cpp
+@@ -15,6 +15,16 @@ const char* stateName(AppState s) {
+     case AppState::Settings:return "Settings"; default:return "Clock";
+     }
+ }
++const char* changeName(Change c) {
++    switch(c) {
++    case Change::Boot:return "Boot"; case Change::SelectDuration:return "SelectDuration";
++    case Change::Start:return "Start";case Change::Pause:return "Pause";case Change::Resume:return "Resume";
++    case Change::Cancel:return "Cancel";case Change::Complete:return "Complete";
++    case Change::PauseExpired:return "PauseExpired";case Change::AlarmFinished:return "AlarmFinished";
++    case Change::OpenSettings:return "OpenSettings";case Change::CloseSettings:return "CloseSettings";
++    case Change::CancelFinished:return "CancelFinished";
++    }return "Unknown";
++}
+ }
+ void LabController::begin(TimeMs now) {
+     physical_.begin();
+@@ -54,6 +64,10 @@ void LabController::flush() {
+     if(sent_>=tx_.length()) {
+         // Commands take priority over the next telemetry packet.
+         if(acknowledgements_.length()) { tx_=acknowledgements_;acknowledgements_=""; }
++        else if(captureCount_) {
++            tx_=captureQueue_[captureHead_];captureQueue_[captureHead_]="";
++            captureHead_=(captureHead_+1)%16;--captureCount_;
++        }
+         else if(pendingState_.length()) { tx_=pendingState_;pendingState_=""; }
+         else { tx_=pendingMotion_;pendingMotion_=""; }
+         sent_=0;
+@@ -66,14 +80,34 @@ void LabController::flush() {
+ }
+ void LabController::command(const char* line,TimeMs now) {
+     StaticJsonDocument<768> request;
++#if FLIPTICK_BUS_BENCH
++    StaticJsonDocument<1024> ack;
++#else
+     StaticJsonDocument<384> ack;
++#endif
+     ack["type"]="ack"; ack["protocol"]="fliptick-lab-v1";
+     const auto error=deserializeJson(request,line);
+     ack["id"]=request["id"] | 0;
+     const char* problem=nullptr;
+     const char* cmd=request["cmd"] | "";
+     if(error) problem="invalid_json";
+-    else if(!strcmp(cmd,"hello")) {}
++    else if(!strcmp(cmd,"hello")) { ack["capture_schema"]=1; }
++    else if(!strcmp(cmd,"capture")) {
++        if(!request["enabled"].is<bool>())problem="invalid_capture";
++        else {
++            const bool enabled=request["enabled"].as<bool>();
++            if(enabled) {
++                ++captureToken_;captureDropped_=0;captureRevision_=UINT32_MAX;
++                captureSeq_=(real_?physical_:simulated_).samples;
++                for(auto& packet:captureQueue_)packet="";
++                captureHead_=captureCount_=0;
++            }
++            capturing_=enabled;
++            ack["ms"]=now;
++            ack["capture_token"]=captureToken_;ack["last_sample_seq"]=captureSeq_;
++            ack["capture_dropped"]=captureDropped_;
++        }
++    }
+ #if FLIPTICK_BUS_BENCH
+     else if(!strcmp(cmd,"replay")) {
+         if(request["reset"] | false)replay_.reset();
+@@ -81,9 +115,12 @@ void LabController::command(const char* line,TimeMs now) {
+         if(samples.size()>8)problem="too_many_samples";
+         else {
+             auto events=ack.createNestedArray("events");
++            auto taps=ack.createNestedArray("tap_events");
+             for(JsonArray a:samples) {
+                 if(a.size()!=4) {problem="invalid_sample";break;}
+-                if(replay_.replayRaw(a[0].as<uint32_t>(),a[1].as<int>(),a[2].as<int>(),a[3].as<int>()))events.add(a[0]);
++                const auto frame=replay_.replayRaw(a[0].as<uint32_t>(),a[1].as<int>(),a[2].as<int>(),a[3].as<int>());
++                if(frame.shake)events.add(a[0]);
++                if(frame.tap) {auto tap=taps.createNestedArray();tap.add(a[0]);tap.add(frame.tapStartedAt);}
+             }
+         }
+     }
+@@ -97,8 +134,8 @@ void LabController::command(const char* line,TimeMs now) {
+     else if(!strcmp(cmd,"mode")) {
+         const char* mode=request["value"] | "";
+         if(strcmp(mode,"real") && strcmp(mode,"sim")) problem="invalid_mode";
+-        else { lastTapAt_=lastShakeAt_=0;real_=!strcmp(mode,"real");app_.resetSession(now);physical_.reset();simulated_.reset();event_=InputFrame{}; vector_[0]=vector_[1]=0;vector_[2]=1; }
+-    } else if(!strcmp(cmd,"reset")) { app_.resetSession(now);physical_.reset();simulated_.reset(); }
++        else { lastTapAt_=lastShakeAt_=0;real_=!strcmp(mode,"real");app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset();event_=InputFrame{}; vector_[0]=vector_[1]=0;vector_[2]=1; }
++    } else if(!strcmp(cmd,"reset")) { app_.resetSession(now);physical_.reset();simulated_.reset();clockTilt_.reset(); }
+     else if(!strcmp(cmd,"vector")) {
+         if(real_) problem="simulation_only";
+         else {
+@@ -133,7 +170,16 @@ void LabController::command(const char* line,TimeMs now) {
+             bool saved=prefs.begin("fliptick-lab",false);
+             if(saved) { saved=prefs.putBytes("binding",binding,sizeof(binding))==sizeof(binding);prefs.end(); }
+             if(!saved)problem="storage_failed";
+-            else { up_=nextUp;reading_=nextRead;app_.resetSession(now);physical_.reset(); }
++            else { up_=nextUp;reading_=nextRead;app_.resetSession(now);physical_.reset();clockTilt_.reset(); }
++        }
++    } else if(!strcmp(cmd,"sound")) {
++        const unsigned volume=request["volume"] | 0U;
++        if(!request["volume"].is<unsigned>() || volume<1 || volume>100)problem="invalid_sound_volume";
++        else {
++            const auto result=app_.setSoundVolume(uint8_t(volume),now);
++            if(result==SaveResult::StorageFailed)problem="storage_failed";
++            else if(result==SaveResult::Invalid)problem="invalid_sound_volume";
++            else { ack["saved"]=true;ack["volume"]=app_.settings().soundVolume; }
+         }
+     } else if(!strcmp(cmd,"rates")) {
+         int a=request["oled"] | 0,b=request["mirror"] | 0;
+@@ -188,18 +234,86 @@ InputFrame LabController::poll(TimeMs now) {
+         else if(c!='\r') { if(received_<sizeof(line_)-1)line_[received_++]=c;else overflow_=true; }
+     }
+     if(now-nextSample_>=20) { nextSample_=now;simulated_.inject(vector_[0],vector_[1],vector_[2],now); }
++    const auto current=app_.snapshot(now);
+     InputFrame result=real_?physical_.input(now,up_,reading_):simulated_.input(now,3,2);
+     // Without completed real calibration, report readings but do not issue business events.
+     if(real_ && (!up_||!reading_))result=InputFrame{};
+     if(event_.activity||event_.shake) { result.activity|=event_.activity;result.tap|=event_.tap;result.shake|=event_.shake;result.settled=false; }
+     else result.settled|=event_.settled;
+     result.closeSettings=event_.closeSettings;event_=InputFrame{};
++    auto& motion=real_?physical_:simulated_;
++    float magnitude=0;
++    for(int i=0;i<3;++i)magnitude+=motion.calibrated[i]*motion.calibrated[i];
++    const bool timerFace=result.stableFace>=FaceId::Face1 && result.stableFace<=FaceId::Face4;
++    const bool tiltEnabled=current.state==AppState::Clock && current.stableFace==FaceId::ScreenUp &&
++        !result.inputUnavailable && !result.shake && !result.tap && !timerFace &&
++        result.stableFace!=FaceId::ScreenDown && magnitude>.65f*.65f && magnitude<1.35f*1.35f;
++    // Dwell advances with sensor samples, not repeated loop reads of one value.
++    const auto rotation=clockTilt_.update(motion.lastSample,tiltEnabled,motion.filtered,real_?up_:3,real_?reading_:2);
++    // Face classification and side-face rotations keep priority. A clock tilt
++    // only supplies a display direction; it never fabricates ScreenUp/Ready.
++    if(result.rotation==DisplayRotation::Unchanged && rotation!=DisplayRotation::Unchanged)
++        result.rotation=rotation;
+     if(result.tap)lastTapAt_=now;
+     if(result.shake)lastShakeAt_=now;
+     motionSettled_=result.settled;
++    lastInput_=result;decisionAt_=now;
+     return result;
+ }
++void LabController::captureSample(TimeMs now) {
++    auto& motion=real_?physical_:simulated_;
++    if(!capturing_ || !motion.fresh(now) || motion.samples==captureSeq_)return;
++    captureSeq_=motion.samples;
++    if(captureCount_==16) { ++captureDropped_;return; }
++    auto& packet=capturePacket_;packet.clear();
++    const auto state=app_.snapshot(decisionAt_);
++    packet["type"]="sample";packet["protocol"]="fliptick-lab-v1";
++    packet["capture_token"]=captureToken_;packet["capture_dropped"]=captureDropped_;
++    packet["sample_ms"]=motion.lastSample;packet["sample_seq"]=motion.samples;
++    packet["decision_ms"]=decisionAt_;packet["observed_ms"]=now;
++    packet["mode"]=real_?"real":"sim";packet["state"]=stateName(state.state);
++    packet["revision"]=state.revision;packet["change"]=changeName(state.change);
++    packet["face"]=unsigned(state.stableFace);packet["candidate"]=unsigned(motion.candidate);
++    packet["input_face"]=unsigned(lastInput_.stableFace);
++    packet["axis"]=motion.axis;packet["rotation"]=unsigned(state.rotation);
++    packet["remaining_ms"]=state.remainingMs;packet["display_on"]=state.displayOn;
++    packet["armed"]=state.shakeArmed;packet["input_fresh"]=motion.fresh(now);
++    packet["repeat_available"]=state.repeatAvailable;packet["repeat_face"]=unsigned(state.repeatFace);
++    packet["repeat_duration_ms"]=state.repeatDurationMs;
++    packet["alarm_enabled"]=state.alarmEnabled;packet["sound_notice"]=state.soundNoticeActive;
++    packet["buzzer_on"]=app_.buzzerOn();packet["buzzer_duty"]=app_.buzzerDuty();
++    packet["activity"]=lastInput_.activity;packet["tap"]=lastInput_.tap;packet["shake"]=lastInput_.shake;
++    packet["tap_started_ms"]=lastInput_.tapStartedAt;
++    packet["tap_vector_g"]=motion.tapVector();packet["tap_detector_phase"]=motion.tapPhase();
++    packet["shake_fraction"]=motion.shakeFraction();packet["shake_reversals"]=motion.shakeReversals();
++    packet["clock_tilt_deg"]=clockTilt_.angle();packet["clock_tilt_candidate"]=clockTilt_.candidate();
++    packet["clock_tilt_armed"]=clockTilt_.armed();
++    packet["settled"]=lastInput_.settled;packet["pose_unstable"]=lastInput_.poseUnstable;
++    packet["stable_ms"]=motion.axis?decisionAt_-motion.stableSince:0;
++    packet["sensor_errors"]=physical_.errors;packet["oled_errors"]=oled_.errors();
++    auto raw=packet.createNestedArray("raw"),g=packet.createNestedArray("g");
++    auto cal=packet.createNestedArray("calibrated_g"),filtered=packet.createNestedArray("filtered_g");
++    for(int i=0;i<3;++i) { raw.add(motion.raw[i]);g.add(motion.g[i]);cal.add(motion.calibrated[i]);filtered.add(motion.filtered[i]); }
++    String& pending=captureQueue_[(captureHead_+captureCount_)%16];
++    serializeJson(packet,pending);pending+='\n';++captureCount_;
++}
+ void LabController::publish(TimeMs now) {
++    if(capturing_) {
++        const auto s=app_.snapshot(decisionAt_);
++        if(s.revision!=captureRevision_ || lastInput_.tap || lastInput_.shake) {
++            StaticJsonDocument<512> event;
++            event["type"]=s.revision!=captureRevision_?"transition":"gesture";
++            event["protocol"]="fliptick-lab-v1";event["capture_token"]=captureToken_;
++            event["decision_ms"]=decisionAt_;event["sample_ms"]=(real_?physical_:simulated_).lastSample;
++            event["state"]=stateName(s.state);event["change"]=changeName(s.change);event["revision"]=s.revision;
++            event["tap"]=lastInput_.tap;event["shake"]=lastInput_.shake;
++            event["tap_started_ms"]=lastInput_.tapStartedAt;
++            event["input_face"]=unsigned(lastInput_.stableFace);event["face"]=unsigned(s.stableFace);
++            event["alarm_enabled"]=s.alarmEnabled;
++            enqueue(event);captureRevision_=s.revision;
++        }
++    }
++    captureSample(now);
+     if(now-rateSince_>=1000) {
+         const float seconds=(now-rateSince_)/1000.0f;
+         sampleHz_=(physical_.samples-lastSamples_)/seconds;frameHz_=(oled_.frames()-lastFrames_)/seconds;
+@@ -233,17 +347,23 @@ void LabController::publish(TimeMs now) {
+     }
+     if(now-lastState_<200)return;
+     lastState_=now;
+-    StaticJsonDocument<4096> doc;
++    auto& doc=statePacket_;doc.clear();
+     const auto s=app_.snapshot(now);
+     auto& motion=real_?physical_:simulated_;
+     doc["type"]="state";doc["protocol"]="fliptick-lab-v1";doc["seq"]=++seq_;doc["ms"]=now;
+     doc["mode"]=real_?"real":"sim";doc["state"]=stateName(s.state);doc["face"]=unsigned(s.stableFace);
++    doc["change"]=changeName(s.change);doc["capture_schema"]=1;
++    doc["repeat_available"]=s.repeatAvailable;doc["repeat_face"]=unsigned(s.repeatFace);
++    doc["repeat_duration_ms"]=s.repeatDurationMs;
++    doc["capture_active"]=capturing_;doc["capture_dropped"]=captureDropped_;
+     doc["candidate"]=unsigned(motion.candidate);doc["axis"]=motion.axis;
+     doc["stable_ms"]=motion.fresh(now)&&motion.axis ? now-motion.stableSince:0;
+     doc["cancel_elapsed_ms"]=s.state==AppState::Cancelled ? now-s.cancelStartedMs : 0;
+     doc["cancel_from_pause"]=s.cancelledFromPause;
+     doc["remaining_ms"]=s.remainingMs;doc["duration_ms"]=s.durationMs;doc["ready_ms"]=s.readyRemainingMs;
+     doc["rotation"]=unsigned(s.rotation);doc["display_on"]=s.displayOn;doc["armed"]=s.shakeArmed;doc["revision"]=s.revision;
++    doc["clock_tilt_deg"]=clockTilt_.angle();doc["clock_tilt_candidate"]=clockTilt_.candidate();
++    doc["clock_tilt_armed"]=clockTilt_.armed();
+     doc["sensor_ok"]=physical_.available;doc["sensor_fresh"]=physical_.fresh(now);doc["input_fresh"]=motion.fresh(now);
+     doc["sample_hz"]=sampleHz_;doc["frame_hz"]=frameHz_;doc["i2c_errors"]=physical_.errors+oled_.errors();doc["tx_dropped"]=dropped_;
+     doc["oled_ok"]=oled_.available();doc["oled_hz"]=oledHz_;doc["mirror_hz"]=mirrorHz_;
+@@ -260,8 +380,15 @@ void LabController::publish(TimeMs now) {
+     doc["parameters_saved"]=parametersSaved_;
+     doc["tap_threshold_mg"]=tapThresholdMg_;
+     doc["screen_off_seconds"]=app_.screenOffSeconds();doc["completion_seconds"]=app_.completionSeconds();
++    doc["alarm_enabled"]=s.alarmEnabled;doc["sound_volume"]=app_.settings().soundVolume;
++    doc["sound_notice"]=s.soundNoticeActive;doc["sound_storage_error"]=app_.soundStorageError();
++    doc["alarm_elapsed_ms"]=s.alarmElapsedMs;doc["alarm_sound_active"]=s.alarmSoundActive;
++    doc["buzzer_ok"]=app_.buzzerAvailable();doc["buzzer_on"]=app_.buzzerOn();
++    doc["buzzer_duty"]=app_.buzzerDuty();doc["buzzer_pulses"]=app_.buzzerPulses();
+     doc["bound_up"]=real_?up_:3;doc["bound_reading"]=real_?reading_:2;doc["short_timers"]=build::kShortTimers;
+     doc["calibration_source"]=real_?motionCalibration::kSource:"simulation_calibrated";
++    auto bias=doc.createNestedArray("calibration_bias"),scale=doc.createNestedArray("calibration_scale");
++    for(int i=0;i<3;++i) { bias.add(real_?motionCalibration::kBias[i]:0.f);scale.add(real_?motionCalibration::kScale[i]:1.f); }
+     JsonArray corrected=doc.createNestedArray("calibrated_g");
+     for(int i=0;i<3;++i)corrected.add(motion.calibrated[i]);
+     JsonArray g=doc.createNestedArray("g"),raw=doc.createNestedArray("raw");
+diff --git a/software/fliptick-lab/app.js b/software/fliptick-lab/app.js
+index 3747995..7b4d8a0 100644
+--- a/software/fliptick-lab/app.js
++++ b/software/fliptick-lab/app.js
+@@ -1,3 +1,4 @@
++import {initRecording} from './recording-ui.js';
+ const $=id=>document.getElementById(id);
+ const names=['—','面 1','面 2','面 3','面 4','朝上','朝下'];
+ const states={Clock:'时钟',Ready:'确认',Countdown:'计时',Paused:'暂停',Alarm:'完成',Settings:'设置',Cancelled:'取消'};
+@@ -9,6 +10,7 @@ const decisionValues=s=>s?.calibrated_g||(s?.mode==='real'?calibratedValues(s.g)
+ let calibratedSource=true;
+ let snapshot={},state=null,cursor=0,generation=-1,rows=[],busy=false,vector=[0,0,1],lastEvents='',lastPixels='',drag=null,dragVector=null,hitFaces=[],vectorSentAt=0,pendingVector=null,parametersDirty=false,pendingParameters=null,parametersLoaded=false,lastBoardMs=null;
+ let motionSnapshot=null,motionReceived=0,motionPolling=false;
++let volumeDirty=false,pendingVolume=null,recordingActive=false;
+ function shownMotion(){return motionSnapshot?.connected&&!motionSnapshot.stale&&performance.now()-motionReceived<300&&motionSnapshot.generation===snapshot.generation&&motionSnapshot.motion?.mode===state?.mode?motionSnapshot.motion:state}
+ let poseFiltered=null,poseSampleMs=null;
+ function updatePoseTarget(m){
+@@ -73,6 +75,13 @@ $('bindUp').onclick=()=>command({cmd:'bind',value:'up'});
+ $('bindRead').onclick=()=>command({cmd:'bind',value:'reading'});
+ for(const action of ['tap','shake','settled','exit'])$(action).onclick=()=>command({cmd:'action',value:action});
+ $('inject').onclick=()=>sendVector(['gx','gy','gz'].map(id=>Number($(id).value)));
++$('soundVolume').oninput=()=>{volumeDirty=true;pendingVolume=null;$('soundVolumeValue').textContent=`${$('soundVolume').value}%`};
++$('soundVolume').onchange=async()=>{
++ const volume=Math.min(100,Math.max(1,Math.round(Number($('soundVolume').value))));
++ pendingVolume=volume;
++ if(await command({cmd:'sound',volume}))notify('音量已保存到设备');
++ else{volumeDirty=false;pendingVolume=null}
++};
+ const parameterFields={screenOffSeconds:'screen_off_seconds',oledHz:'oled_hz',mirrorHz:'mirror_hz',tapThreshold:'tap_threshold_mg',activitySensitivity:'activity_sensitivity'};
+ function showTapThreshold(){$('activityThresholdValue').textContent=`变化 ${(12/Number($('activitySensitivity').value)).toFixed(3)} g / 合量偏离 ${(25/Number($('activitySensitivity').value)).toFixed(3)} g`;$('tapThresholdValue').textContent=`触发阈值 ${(Number($('tapThreshold').value)/1000).toFixed(2)} g`}
+ function clampParameter(id){
+@@ -97,9 +106,10 @@ function controls(){
+  $('connect').disabled=busy;$('ports').disabled=busy;$('port').disabled=busy||snapshot.connected;
+  for(const id of ['real','sim','reset','clock'])$(id).disabled=busy||!ready;
+  // Keep recovery settings usable while telemetry is late.
+- for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||!snapshot.connected||!parametersLoaded;
++ for(const id of ['applyParameters',...Object.keys(parameterFields)])$(id).disabled=busy||recordingActive||!snapshot.connected||!parametersLoaded;
++ $('soundVolume').disabled=busy||recordingActive||!snapshot.connected||!Number.isInteger(state?.sound_volume);
+  for(const el of [...document.querySelectorAll('.pose-target'),...['tap','shake','settled','exit','inject','gx','gy','gz'].map($)])el.disabled=busy||!ready||state?.mode!=='sim';
+- $('bindUp').disabled=busy||!ready||state?.mode!=='real'||!state?.sensor_fresh;
++ $('bindUp').disabled=busy||recordingActive||!ready||state?.mode!=='real'||!state?.sensor_fresh;
+  $('bindRead').disabled=$('bindUp').disabled||!state?.bound_up;
+ }
+ const signedAxis=n=>n?`${n>0?'+':'−'}${axes[Math.abs(n)-1]}`:'—';
+@@ -121,7 +131,7 @@ function update(){
+  for(const el of $('faceChips').children)el.classList.toggle('active',ready&&Number(el.dataset.face)===state?.face);
+  for(const el of $('states').children)el.classList.toggle('active',ready&&el.dataset.state===state?.state);
+  if(ready&&state) {
+-  if(lastBoardMs!==null&&state.ms<lastBoardMs){parametersLoaded=false;parametersDirty=false;pendingParameters=null}
++  if(lastBoardMs!==null&&state.ms<lastBoardMs){parametersLoaded=false;parametersDirty=false;pendingParameters=null;volumeDirty=false;pendingVolume=null}
+   lastBoardMs=state.ms;
+   if(!parametersLoaded&&Object.values(parameterFields).every(key=>Number.isInteger(state[key]))) {
+    for(const [id,key] of Object.entries(parameterFields))$(id).value=state[key];
+@@ -134,6 +144,11 @@ function update(){
+   if(pendingParameters&&Object.entries(pendingParameters).every(([key,value])=>state[key]===value)){pendingParameters=null;parametersDirty=false}
+   if(!parametersDirty)for(const [id,key] of Object.entries(parameterFields))if(document.activeElement!==$(id)&&Number.isInteger(state[key]))$(id).value=state[key];
+   showTapThreshold();
++  if(pendingVolume===state.sound_volume){volumeDirty=false;pendingVolume=null}
++  if(!volumeDirty&&Number.isInteger(state.sound_volume))$('soundVolume').value=state.sound_volume;
++  $('soundVolumeValue').textContent=`${$('soundVolume').value}%`;
++  $('soundState').textContent=typeof state.alarm_enabled==='boolean'?(state.alarm_enabled?'响铃':'静音'):'等待声音参数';
++  if(state.sound_storage_error)$('soundState').textContent+=' · 保存失败';
+   $('screenOffCurrent').textContent=Number.isInteger(state.screen_off_seconds)?`当前 ${state.screen_off_seconds} 秒`:'等待板端参数';
+   const seconds=Math.ceil(state.remaining_ms/1000);$('remaining').textContent=['Ready','Countdown','Paused'].includes(state.state)?`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`:states[state.state];
+   $('readyTime').textContent=state.state==='Ready'?`${Math.ceil(state.ready_ms/1000)} s`:'';
+@@ -331,7 +346,9 @@ $('cube').addEventListener('pointerup',e=>{
+ $('cube').addEventListener('pointercancel',()=>{drag=null;dragVector=null;setCubeTarget(pendingVector||decisionValues(state),true);drawCube()});
+ window.addEventListener('resize',()=>{drawCube();drawChart()});
+ let polling=false;
+-async function poll(){if(polling)return;polling=true;try{const next=await api(`/api/state?after=${cursor}`);if(next.generation!==generation){generation=next.generation;motionSnapshot=null;poseFiltered=null;poseSampleMs=null;cubeQ=null;cubeTarget=null;drag=null;dragVector=null;rows=[];cursor=0;lastPixels='';lastEvents='';vector=[0,0,1];pendingVector=null;parametersDirty=false;pendingParameters=null;parametersLoaded=false;lastBoardMs=null;$('oled').getContext('2d').clearRect(0,0,128,64)}snapshot=next;for(const r of next.rows||[]){if(r.id>cursor){rows.push(r);cursor=r.id}}rows=rows.slice(-600);update()}catch{pendingVector=null;snapshot={...snapshot,connected:false,stale:true};update()}finally{polling=false}}
++async function poll(){if(polling)return;polling=true;try{const next=await api(`/api/state?after=${cursor}`);if(next.generation!==generation){generation=next.generation;volumeDirty=false;pendingVolume=null;motionSnapshot=null;poseFiltered=null;poseSampleMs=null;cubeQ=null;cubeTarget=null;drag=null;dragVector=null;rows=[];cursor=0;lastPixels='';lastEvents='';vector=[0,0,1];pendingVector=null;parametersDirty=false;pendingParameters=null;parametersLoaded=false;lastBoardMs=null;$('oled').getContext('2d').clearRect(0,0,128,64)}snapshot=next;for(const r of next.rows||[]){if(r.id>cursor){rows.push(r);cursor=r.id}}rows=rows.slice(-600);update()}catch{pendingVector=null;snapshot={...snapshot,connected:false,stale:true};update()}finally{polling=false}}
+ document.addEventListener('visibilitychange',()=>{lastCubeTime=0;cubeNeedsDraw=true});
+ requestAnimationFrame(animateCube);
+ await ports();await poll();setInterval(poll,200);await pollMotion();setInterval(pollMotion,40);
++
++initRecording({getDevice:()=>({snapshot,state,busy}),notify,onActive:active=>{recordingActive=active;controls()}});
+diff --git a/software/fliptick-lab/launch.py b/software/fliptick-lab/launch.py
+index baaa045..ccbea31 100644
+--- a/software/fliptick-lab/launch.py
++++ b/software/fliptick-lab/launch.py
+@@ -1,4 +1,3 @@
+-from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ import hashlib
+ import json
+@@ -6,12 +5,14 @@ import socket
+ import subprocess
+ import sys
+ import time
++from urllib.error import HTTPError
+ from urllib.request import Request, urlopen
+ import webbrowser
+ 
+ ROOT = Path(__file__).resolve().parent
+ PROTOCOL = 'fliptick-lab-v1'
+-PORTS = range(8767, 8777)
++PORT = 8771
++PORTS = (PORT,)
+ 
+ 
+ def request(url, path, body=None):
+@@ -22,12 +23,18 @@ def request(url, path, body=None):
+         return json.load(response)
+ 
+ 
+-def identity(url):
++def listening(port):
+     try:
+-        # Skip unused localhost ports promptly, including Windows retry delays.
+-        port = int(url.rsplit(':', 1)[1])
+         with socket.create_connection(('127.0.0.1', port), timeout=.15):
+-            pass
++            return True
++    except OSError:
++        return False
++
++
++def identity(url):
++    try:
++        if not listening(int(url.rsplit(':', 1)[1])):
++            return {}
+         value = request(url, '/api/identity')
+         return value if isinstance(value, dict) else {}
+     except (OSError, ValueError):
+@@ -40,63 +47,53 @@ def compatible(info, revision):
+             and Path(info.get('root', '')).resolve() == ROOT)
+ 
+ 
+-def free_port(port):
+-    with socket.socket() as sock:
+-        try:
+-            sock.bind(('127.0.0.1', port))
+-            return True
+-        except OSError:
+-            return False
++def start_server(target, revision):
++    with (ROOT / 'server.stdout.log').open('ab') as out, (ROOT / 'server.stderr.log').open('ab') as err:
++        child = subprocess.Popen(
++            [sys.executable, '-u', str(ROOT / 'server.py'), '--port', str(PORT)],
++            cwd=ROOT, stdout=out, stderr=err,
++            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
++    for _ in range(40):
++        if compatible(identity(target), revision):
++            return
++        if child.poll() is not None:
++            raise RuntimeError('启动失败，请查看 server.stderr.log')
++        time.sleep(.2)
++    raise RuntimeError('服务启动超时')
+ 
+ 
+ def ensure_server():
+-    revision = hashlib.sha256((ROOT / 'server.py').read_bytes()).hexdigest()
+-    old = []
+-    target = None
+-    urls = [f'http://127.0.0.1:{port}' for port in PORTS]
+-    with ThreadPoolExecutor(max_workers=10) as pool:
+-        identities = list(pool.map(identity, urls))
+-    for url, info in zip(urls, identities):
+-        if compatible(info, revision):
+-            target = target or url
+-        elif info.get('app') == PROTOCOL and (
+-                not info.get('root') or Path(info['root']).resolve() == ROOT):
+-            old.append(url)
+-    if target is None:
+-        port = next((p for p in PORTS if free_port(p)), None)
+-        if port is None:
+-            raise RuntimeError('8767–8776端口均被占用，请关闭不再使用的Lab后台后重试')
+-        target = f'http://127.0.0.1:{port}'
+-        with (ROOT / 'server.stdout.log').open('ab') as out, (ROOT / 'server.stderr.log').open('ab') as err:
+-            child = subprocess.Popen(
+-                [sys.executable, '-u', str(ROOT / 'server.py'), '--port', str(port)],
+-                cwd=ROOT, stdout=out, stderr=err,
+-                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+-        for _ in range(40):
+-            if compatible(identity(target), revision):
+-                break
+-            if child.poll() is not None:
+-                raise RuntimeError('启动失败，请查看 server.stderr.log')
+-            time.sleep(.2)
+-        else:
+-            raise RuntimeError('服务启动超时')
+-    # Use the serial protocol to release the old connection; never kill processes.
+-    current = request(target, '/api/state?after=999999999')
+-    if not current.get('connected'):
+-        for url in old:
+-            previous = request(url, '/api/state?after=999999999')
+-            if not previous.get('connected') or not previous.get('port'):
+-                continue
+-            request(url, '/api/disconnect', {})
+-            try:
+-                request(target, '/api/connect', {'port': previous['port']})
+-            except Exception:
+-                try:
+-                    request(url, '/api/connect', {'port': previous['port']})
+-                except Exception:
+-                    pass
+-                raise RuntimeError('串口迁移失败，请在页面重新连接串口')
+-            break
++    revision = hashlib.sha256(b''.join((ROOT/name).read_bytes() for name in ('server.py','recordings.py'))).hexdigest()
++    target = f'http://127.0.0.1:{PORT}'
++    info = identity(target)
++    if compatible(info, revision):
++        return target
++    previous = None
++    if info:
++        if info.get('app') != PROTOCOL or Path(info.get('root', '')).resolve() != ROOT:
++            raise RuntimeError('8771端口被其他服务占用')
++        if request(target, '/api/recordings').get('active'):
++            raise RuntimeError('正在录制，请结束录制后再更新网页服务')
++        previous = request(target, '/api/state?after=999999999')
++        try:
++            request(target, '/api/shutdown', {})
++        except HTTPError as exc:
++            if exc.code != 404:
++                raise
++            raise RuntimeError('旧后台不支持原端口更新，请关闭旧后台后重新启动') from exc
++        end = time.monotonic() + 8
++        while listening(PORT) and time.monotonic() < end:
++            time.sleep(.1)
++        if listening(PORT):
++            raise RuntimeError('旧后台尚未释放8771端口')
++    elif listening(PORT):
++        raise RuntimeError('8771端口被其他服务占用')
++    start_server(target, revision)
++    if previous and previous.get('connected') and previous.get('port'):
++        request(target, '/api/connect', {'port': previous['port']})
++        mode = (previous.get('state') or {}).get('mode')
++        if mode in ('real', 'sim'):
++            request(target, '/api/command', {'cmd': 'mode', 'value': mode})
+     return target
+ 
+ 
+diff --git a/software/fliptick-lab/server.py b/software/fliptick-lab/server.py
+index 6dd0420..667ead9 100644
+--- a/software/fliptick-lab/server.py
++++ b/software/fliptick-lab/server.py
+@@ -11,14 +11,15 @@ import time
+ from urllib.parse import urlparse, parse_qs
+ import serial
+ from serial.tools import list_ports
++from recordings import Recordings
+ 
+ ROOT = Path(__file__).resolve().parent
+ PROTOCOL = 'fliptick-lab-v1'
+ # Capture at process startup: disk updates must not disguise an old process.
+-SERVER_REVISION = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++SERVER_REVISION = hashlib.sha256(b''.join((ROOT/name).read_bytes() for name in ('server.py','recordings.py'))).hexdigest()
+ 
+ class Bridge:
+-    def __init__(self):
++    def __init__(self, recordings=None):
+         self.lock = threading.RLock()
+         self.operation = threading.Lock()
+         self.ser = None
+@@ -40,13 +41,20 @@ class Bridge:
+         self.generation = 0
+         self.last_transition = None
+         self.motion = self.motion_rx = None
++        self.recordings = recordings
++        self.last_capture = None
++        self.capture_schema = 0
+ 
+     def event(self, kind, text):
+         with self.lock:
+             self.event_id += 1
+             self.events.append(dict(id=self.event_id, time=time.time(), kind=kind, text=text))
++            if self.recordings:
++                self.recordings.append(dict(type='event', kind=kind, text=text, host_time=time.time()))
+ 
+     def _close(self):
++        if self.recordings:
++            self.recordings.stop('disconnected')
+         self.stop.set()
+         if self.worker:
+             self.worker.join(timeout=1)
+@@ -79,13 +87,17 @@ class Bridge:
+                 self.error = ''
+                 self.state = self.frame = self.last_rx = self.last_transition = None
+                 self.motion = self.motion_rx = None
++                self.last_capture = None
+                 self.acks.clear()
+                 self.rows.clear()
+                 self.generation += 1
+             self.worker = threading.Thread(target=self._read, args=(device, self.stop), daemon=True)
+             self.worker.start()
+             try:
+-                self._send({'cmd':'hello'}, timeout=6)
++                hello = self._send({'cmd':'hello'}, timeout=6)
++                self.capture_schema = hello.get('capture_schema', 0)
++                if self.capture_schema == 1:
++                    self._send({'cmd':'capture','enabled':False})
+             except Exception:
+                 self._close()
+                 raise ValueError('未收到 FlipTick Lab 固件回应')
+@@ -114,6 +126,14 @@ class Bridge:
+                         if len(self.acks) > 64:
+                             self.acks.pop(next(iter(self.acks)))
+                         self.condition.notify_all()
++                    elif value.get('type') == 'sample':
++                        self.last_capture = value
++                        if self.recordings:
++                            self.recordings.append(value)
++                        self.condition.notify_all()
++                    elif value.get('type') in ('transition', 'gesture'):
++                        if self.recordings:
++                            self.recordings.append(value)
+                     elif value.get('type') == 'motion':
+                         if self.motion and (value.get('mode') != self.motion.get('mode') or value.get('ms',0)<self.motion.get('ms',0)):
+                             self.rows.clear()
+@@ -123,6 +143,8 @@ class Bridge:
+                         self.rows.append(dict(value,id=self.row_id))
+                     elif value.get('type') == 'state':
+                         if self.state and (value.get('mode') != self.state.get('mode') or value.get('ms',0) < self.state.get('ms',0)):
++                            if self.recordings:
++                                self.recordings.stop('mode_changed' if value.get('mode') != self.state.get('mode') else 'mcu_reset')
+                             self.rows.clear()
+                             self.frame = None
+                             self.generation += 1
+@@ -135,6 +157,9 @@ class Bridge:
+                             except ValueError:
+                                 pass
+                         self.state = value
++                        self.condition.notify_all()
++                        if self.recordings:
++                            self.recordings.append(value)
+                         self.last_rx = time.monotonic()
+                         if self.motion is None:
+                             self.row_id += 1
+@@ -149,6 +174,8 @@ class Bridge:
+                     self.error = str(exc)
+                 self.event('error', '串口连接中断')
+         finally:
++            if self.recordings:
++                self.recordings.stop('serial_interrupted')
+             with self.condition:
+                 self.connected = False
+                 self.condition.notify_all()
+@@ -181,14 +208,76 @@ class Bridge:
+             return ack
+ 
+     def send(self, body):
+-        allowed = {'mode','reset','vector','action','bind','rates','clock'}
++        allowed = {'mode','reset','vector','action','bind','rates','clock','sound'}
+         if body.get('cmd') not in allowed:
+             raise ValueError('未知操作')
+         if len(json.dumps(body, allow_nan=False)) > 400:
+             raise ValueError('操作数据过长')
+         with self.operation:
++            if body.get('cmd') in ('rates','sound') and self.recordings and self.recordings.active:
++                raise ValueError('请先停止录制再调整参数')
++            if body.get('cmd') in ('mode','bind') and self.recordings and self.recordings.active:
++                self._stop_recording('mode_changed')
+             return self._send(body)
+ 
++    def start_recording(self, action):
++        with self.operation:
++            if not self.recordings or self.recordings.active:
++                raise ValueError('已有录制正在进行')
++            with self.lock:
++                if not self.connected or self.last_rx is None or time.monotonic()-self.last_rx>1.5:
++                    raise ValueError('请先连接开发板')
++                if self.capture_schema != 1:
++                    raise ValueError('请更新采集固件')
++                if not self.state or not self.state.get('input_fresh'):
++                    raise ValueError('等待传感器数据')
++                context = dict(self.state)
++                context.update(port=self.port, sensor='SC7A20H', odr_hz=50, range_g=2, raw_per_g=16384)
++            ack = self._send({'cmd':'capture','enabled':True})
++            try:
++                end = time.monotonic()+2
++                with self.condition:
++                    while self.connected and time.monotonic()<end and (not self.state or self.state.get('ms',0)<ack['ms']):
++                        self.condition.wait(timeout=.05)
++                    if not self.state or self.state.get('ms',0)<ack['ms']:
++                        raise ValueError('等待新的设备状态')
++                    context = dict(self.state)
++                    context.update(port=self.port, sensor='SC7A20H', odr_hz=50, range_g=2, raw_per_g=16384)
++                identity = self.recordings.start(context, action, ack['capture_token'])
++            except Exception:
++                self._send({'cmd':'capture','enabled':False})
++                raise
++            self.event('recording','开始录制')
++            return identity
++
++    def _stop_recording(self, reason='user'):
++        if not self.recordings or not self.recordings.active:
++            return
++        try:
++            ack = self._send({'cmd':'capture','enabled':False})
++            end = time.monotonic()+2
++            with self.condition:
++                while self.connected and time.monotonic()<end and not (
++                        self.last_capture and self.last_capture.get('capture_token')==ack['capture_token'] and
++                        self.last_capture.get('sample_seq',0)>=ack['last_sample_seq']):
++                    self.condition.wait(timeout=.05)
++            tail = bool(self.last_capture and self.last_capture.get('capture_token')==ack['capture_token'] and
++                        self.last_capture.get('sample_seq',0)>=ack['last_sample_seq'])
++            self.recordings.stop(reason, capture_dropped=ack.get('capture_dropped',0), tail_received=tail)
++        except (ValueError, OSError):
++            self.recordings.stop('stream_interrupted')
++            raise
++
++    def stop_recording(self):
++        with self.operation:
++            self._stop_recording()
++
++    def mark_recording(self):
++        with self.lock:
++            if not self.recordings:
++                raise ValueError('没有正在进行的录制')
++            self.recordings.mark((self.last_capture or {}).get('sample_ms'))
++
+     def motion_snapshot(self):
+         with self.lock:
+             age=None if self.motion_rx is None else time.monotonic()-self.motion_rx
+@@ -205,7 +294,7 @@ class Bridge:
+                         age=age, stale=age is None or age>1.5, generation=self.generation,
+                         state=self.state, frame=frame, rows=[r for r in self.rows if r['id']>after], events=list(self.events))
+ 
+-bridge = Bridge()
++bridge = Bridge(Recordings(ROOT / 'captures'))
+ 
+ class Handler(BaseHTTPRequestHandler):
+     def log_message(self,*args):
+@@ -233,13 +322,16 @@ class Handler(BaseHTTPRequestHandler):
+             return self.send(200,dict(ports=[p.device for p in list_ports.comports()]))
+         if url.path == '/api/motion':
+             return self.send(200,bridge.motion_snapshot())
++        if url.path == '/api/recordings':
++            return self.send(200,bridge.recordings.snapshot())
+         if url.path == '/api/state':
+             try:
+                 after = max(0,int(parse_qs(url.query).get('after',['0'])[0]))
+             except ValueError:
+                 return self.send(400,dict(error='invalid cursor'))
+             return self.send(200,bridge.snapshot(after))
+-        assets = {'/':'index.html','/app.js':'app.js','/style.css':'style.css','/icons.svg':'icons.svg'}
++        assets = {'/':'index.html','/app.js':'app.js','/style.css':'style.css','/icons.svg':'icons.svg',
++                  '/recording-ui.js':'recording-ui.js'}
+         if url.path not in assets:
+             return self.send(404,dict(error='not found'))
+         path = ROOT/assets[url.path]
+@@ -256,7 +348,7 @@ class Handler(BaseHTTPRequestHandler):
+             return self.send(415,dict(error='JSON required'))
+         try:
+             count = int(self.headers.get('Content-Length','0'))
+-            if count < 0 or count > 2048:
++            if count < 0 or count > (16384 if self.path=='/api/recordings/export' else 2048):
+                 raise ValueError('invalid length')
+             body = json.loads(self.rfile.read(count) or b'{}')
+             if not isinstance(body,dict):
+@@ -265,17 +357,34 @@ class Handler(BaseHTTPRequestHandler):
+                 bridge.connect(str(body.get('port','')))
+             elif self.path == '/api/disconnect':
+                 bridge.disconnect()
++            elif self.path == '/api/shutdown':
++                if bridge.recordings and bridge.recordings.active:
++                    raise ValueError('正在录制，请结束录制后再更新网页服务')
++                self.send(200,dict(ok=True))
++                threading.Thread(target=self.server.shutdown,daemon=True).start()
++                return
+             elif self.path == '/api/command':
+                 return self.send(200,bridge.send(body))
++            elif self.path == '/api/recordings/start':
++                return self.send(200,dict(id=bridge.start_recording(body.get('action',''))))
++            elif self.path == '/api/recordings/stop':
++                bridge.stop_recording()
++            elif self.path == '/api/recordings/mark':
++                bridge.mark_recording()
++            elif self.path == '/api/recordings/export':
++                identity=body.get('id','');format=body.get('format','csv')
++                bridge.recordings.note(identity,body.get('note',''))
++                data=bridge.recordings.export(identity,format)
++                return self.send(200,data,'text/csv; charset=utf-8' if format=='csv' else 'application/json; charset=utf-8')
+             else:
+                 return self.send(404,dict(error='not found'))
+             self.send(200,dict(ok=True))
+-        except (ValueError,TypeError,serial.SerialException,OSError) as exc:
++        except (ValueError,TypeError,KeyError,serial.SerialException,OSError) as exc:
+             self.send(400,dict(error=str(exc)))
+ 
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('--port',type=int,default=8767)
++    parser.add_argument('--port',type=int,default=8771)
+     args = parser.parse_args()
+     server = ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+     print(f'FlipTick Lab http://127.0.0.1:{args.port}',flush=True)

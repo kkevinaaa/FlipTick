@@ -1,0 +1,28 @@
+[
+  {
+    "clock_double_tap": true,
+    "single_and_late_taps_ignored": true
+  },
+  {
+    "wake_pair": true
+  },
+  {
+    "ready_and_pause_do_not_toggle": true,
+    "session_reset_keeps_sound": true
+  },
+  {
+    "muted_alarm_has_no_pulses": true
+  },
+  {
+    "audible_alarm_requested_pulses": 10,
+    "observed_active_duties_at_35_percent": [
+      12
+    ]
+  },
+  {
+    "completed_face_double_tap_restarts": true
+  },
+  {
+    "restored": true
+  }
+]

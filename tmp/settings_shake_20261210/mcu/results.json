@@ -1,0 +1,15 @@
+[
+  {
+    "settings_exit_after_cooldown_and_settle": true,
+    "same_continued_motion_does_not_exit": true,
+    "side_does_not_auto_start_on_exit": true
+  },
+  {
+    "five_second_cooldown_blocks_reentry_before_5s": true,
+    "new_shake_after_5s_reenters": true
+  },
+  {
+    "screen_off_first_shake_only_wakes": true,
+    "next_settled_shake_exits": true
+  }
+]

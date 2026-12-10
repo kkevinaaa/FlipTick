@@ -1,0 +1,101 @@
+Processing lab_debug (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Retrieving maximum program size .pio\build\lab_debug\firmware.elf
+Checking size .pio\build\lab_debug\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   8.6% (used 28184 bytes from 327680 bytes)
+Flash: [====      ]  41.7% (used 546758 bytes from 1310720 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM11
+Uploading .pio\build\lab_debug\firmware.bin
+esptool.py v4.11.0
+Serial port COM11
+Connecting...
+Chip is ESP32-C3 (QFN32) (revision v0.4)
+Features: WiFi, BLE
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 20:d5:c2:74:10:50
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 921600
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x0009afff...
+SHA digest in image updated
+Compressed 13248 bytes to 9562...
+Writing at 0x00000000... (100 %)
+Wrote 13248 bytes (9562 compressed) at 0x00000000 in 0.2 seconds (effective 638.5 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.1 seconds (effective 236.1 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 628.9 kbit/s)...
+Hash of data verified.
+Compressed 568688 bytes to 358382...
+Writing at 0x00010000... (4 %)
+Writing at 0x00015700... (9 %)
+Writing at 0x0001add2... (13 %)
+Writing at 0x00020591... (18 %)
+Writing at 0x00025e5c... (22 %)
+Writing at 0x0002b7a1... (27 %)
+Writing at 0x00030c08... (31 %)
+Writing at 0x000364d5... (36 %)
+Writing at 0x0003bb29... (40 %)
+Writing at 0x0004125b... (45 %)
+Writing at 0x00048c49... (50 %)
+Writing at 0x00053898... (54 %)
+Writing at 0x0005ad47... (59 %)
+Writing at 0x00060fc0... (63 %)
+Writing at 0x00066e1c... (68 %)
+Writing at 0x0006ceea... (72 %)
+Writing at 0x00074591... (77 %)
+Writing at 0x0007a724... (81 %)
+Writing at 0x00080936... (86 %)
+Writing at 0x00086862... (90 %)
+Writing at 0x0008c983... (95 %)
+Writing at 0x00094e37... (100 %)
+Wrote 568688 bytes (358382 compressed) at 0x00010000 in 2.3 seconds (effective 1947.1 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 17.14 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+lab_debug      SUCCESS   00:00:17.137
+========================= 1 succeeded in 00:00:17.137 =========================

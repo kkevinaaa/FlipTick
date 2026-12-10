@@ -1,0 +1,333 @@
+Processing esp32-c3-devkitm-1 (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 34 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\esp32-c3-devkitm-1\src\app\Application.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\config\Settings.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\lab\LabController.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\lab\MotionInput.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\main.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\output\Buzzer.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\src\ui\UiController.cpp.o
+Compiling .pio\build\esp32-c3-devkitm-1\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\esp32-c3-devkitm-1\lib6d7\libLifecycle.a
+Linking .pio\build\esp32-c3-devkitm-1\firmware.elf
+Retrieving maximum program size .pio\build\esp32-c3-devkitm-1\firmware.elf
+Checking size .pio\build\esp32-c3-devkitm-1\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   4.5% (used 14692 bytes from 327680 bytes)
+Flash: [==        ]  20.3% (used 265498 bytes from 1310720 bytes)
+Building .pio\build\esp32-c3-devkitm-1\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\esp32-c3-devkitm-1\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 9.08 seconds =========================
+
+Processing debug_logic (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 34 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\debug_logic\src\app\Application.cpp.o
+Compiling .pio\build\debug_logic\src\config\Settings.cpp.o
+Compiling .pio\build\debug_logic\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\debug_logic\src\lab\LabController.cpp.o
+Compiling .pio\build\debug_logic\src\lab\MotionInput.cpp.o
+Compiling .pio\build\debug_logic\src\main.cpp.o
+Compiling .pio\build\debug_logic\src\output\Buzzer.cpp.o
+Compiling .pio\build\debug_logic\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\debug_logic\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\debug_logic\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\debug_logic\src\ui\UiController.cpp.o
+Compiling .pio\build\debug_logic\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\debug_logic\lib6d7\libLifecycle.a
+Linking .pio\build\debug_logic\firmware.elf
+Retrieving maximum program size .pio\build\debug_logic\firmware.elf
+Checking size .pio\build\debug_logic\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [          ]   4.5% (used 14692 bytes from 327680 bytes)
+Flash: [==        ]  20.3% (used 265854 bytes from 1310720 bytes)
+Building .pio\build\debug_logic\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\debug_logic\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 8.72 seconds =========================
+
+Processing oled_debug (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\oled_debug\src\app\Application.cpp.o
+Compiling .pio\build\oled_debug\src\config\Settings.cpp.o
+Compiling .pio\build\oled_debug\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\oled_debug\src\lab\LabController.cpp.o
+Compiling .pio\build\oled_debug\src\lab\MotionInput.cpp.o
+Compiling .pio\build\oled_debug\src\main.cpp.o
+Compiling .pio\build\oled_debug\src\output\Buzzer.cpp.o
+Compiling .pio\build\oled_debug\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\oled_debug\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\oled_debug\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\oled_debug\src\ui\UiController.cpp.o
+Compiling .pio\build\oled_debug\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\oled_debug\lib6d7\libLifecycle.a
+Linking .pio\build\oled_debug\firmware.elf
+Retrieving maximum program size .pio\build\oled_debug\firmware.elf
+Checking size .pio\build\oled_debug\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.3% (used 17376 bytes from 327680 bytes)
+Flash: [====      ]  39.2% (used 513376 bytes from 1310720 bytes)
+Building .pio\build\oled_debug\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\oled_debug\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 11.75 seconds =========================
+
+Processing oled_normal (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\oled_normal\src\app\Application.cpp.o
+Compiling .pio\build\oled_normal\src\config\Settings.cpp.o
+Compiling .pio\build\oled_normal\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\oled_normal\src\lab\LabController.cpp.o
+Compiling .pio\build\oled_normal\src\lab\MotionInput.cpp.o
+Compiling .pio\build\oled_normal\src\main.cpp.o
+Compiling .pio\build\oled_normal\src\output\Buzzer.cpp.o
+Compiling .pio\build\oled_normal\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\oled_normal\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\oled_normal\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\oled_normal\src\ui\UiController.cpp.o
+Compiling .pio\build\oled_normal\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\oled_normal\lib6d7\libLifecycle.a
+Linking .pio\build\oled_normal\firmware.elf
+Retrieving maximum program size .pio\build\oled_normal\firmware.elf
+Checking size .pio\build\oled_normal\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   5.3% (used 17376 bytes from 327680 bytes)
+Flash: [====      ]  39.2% (used 513376 bytes from 1310720 bytes)
+Building .pio\build\oled_normal\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\oled_normal\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 11.55 seconds =========================
+
+Processing lab_debug (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\lab_debug\src\app\Application.cpp.o
+Compiling .pio\build\lab_debug\src\config\Settings.cpp.o
+Compiling .pio\build\lab_debug\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\lab_debug\src\lab\LabController.cpp.o
+Compiling .pio\build\lab_debug\src\lab\MotionInput.cpp.o
+Compiling .pio\build\lab_debug\src\main.cpp.o
+Compiling .pio\build\lab_debug\src\output\Buzzer.cpp.o
+Compiling .pio\build\lab_debug\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\lab_debug\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\lab_debug\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\lab_debug\src\ui\UiController.cpp.o
+Compiling .pio\build\lab_debug\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\lab_debug\lib6d7\libLifecycle.a
+Linking .pio\build\lab_debug\firmware.elf
+Retrieving maximum program size .pio\build\lab_debug\firmware.elf
+Checking size .pio\build\lab_debug\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   8.6% (used 28280 bytes from 327680 bytes)
+Flash: [====      ]  41.8% (used 547302 bytes from 1310720 bytes)
+Building .pio\build\lab_debug\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\lab_debug\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 13.46 seconds =========================
+
+Processing lab_normal (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Compiling .pio\build\lab_normal\src\app\Application.cpp.o
+Compiling .pio\build\lab_normal\src\config\Settings.cpp.o
+Compiling .pio\build\lab_normal\src\input\ConsoleInput.cpp.o
+Compiling .pio\build\lab_normal\src\lab\LabController.cpp.o
+Compiling .pio\build\lab_normal\src\lab\MotionInput.cpp.o
+Compiling .pio\build\lab_normal\src\main.cpp.o
+Compiling .pio\build\lab_normal\src\output\Buzzer.cpp.o
+Compiling .pio\build\lab_normal\src\platform\SettingsStore.cpp.o
+Compiling .pio\build\lab_normal\src\ui\OledUiBackend.cpp.o
+Compiling .pio\build\lab_normal\src\ui\SerialUiBackend.cpp.o
+Compiling .pio\build\lab_normal\src\ui\UiController.cpp.o
+Compiling .pio\build\lab_normal\lib6d7\Lifecycle\Lifecycle.cpp.o
+Archiving .pio\build\lab_normal\lib6d7\libLifecycle.a
+Linking .pio\build\lab_normal\firmware.elf
+Retrieving maximum program size .pio\build\lab_normal\firmware.elf
+Checking size .pio\build\lab_normal\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   8.6% (used 28280 bytes from 327680 bytes)
+Flash: [====      ]  41.8% (used 547302 bytes from 1310720 bytes)
+Building .pio\build\lab_normal\firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32c3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 4MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio\build\lab_normal\firmware.bin
+esptool.py v4.11.0
+Creating esp32c3 image...
+Merged 2 ELF sections
+Successfully created esp32c3 image.
+========================= [SUCCESS] Took 13.81 seconds =========================
+
+Processing lab_bus_bench (platform: espressif32@7.0.1; board: esp32-c3-devkitm-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-c3-devkitm-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 160MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-builtin, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 36 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- U8g2 @ 2.36.5
+|-- ArduinoJson @ 6.21.5
+|-- Preferences @ 2.0.0
+|-- Wire @ 2.0.0
+|-- Lifecycle
+Building in release mode
+Retrieving maximum program size .pio\build\lab_bus_bench\firmware.elf
+Checking size .pio\build\lab_bus_bench\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   9.4% (used 30856 bytes from 327680 bytes)
+Flash: [====      ]  41.9% (used 549630 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 9.10 seconds =========================
+
+Environment         Status    Duration
+------------------  --------  ------------
+esp32-c3-devkitm-1  SUCCESS   00:00:09.085
+debug_logic         SUCCESS   00:00:08.722
+oled_debug          SUCCESS   00:00:11.751
+oled_normal         SUCCESS   00:00:11.551
+lab_debug           SUCCESS   00:00:13.455
+lab_normal          SUCCESS   00:00:13.812
+lab_bus_bench       SUCCESS   00:00:09.099
+========================= 7 succeeded in 00:01:17.475 =========================

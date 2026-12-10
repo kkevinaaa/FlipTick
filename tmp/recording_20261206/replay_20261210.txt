@@ -1,0 +1,48 @@
+20261210_200141_d662f7d5 静置  observed 0 mismatch [] [] variants {'debounce100': 0, 'debounce80': 0, 'quiet40': 0, 'quiet40_db100': 0, 'onset_db180': 0, 'pulse160': 0, 'onset180_pulse160': 0, 'threshold150': 0} reason {}
+20261210_200231_778096c3 单次轻拍 较重 observed 2 mismatch [] [] variants {'debounce100': 2, 'debounce80': 2, 'quiet40': 2, 'quiet40_db100': 2, 'onset_db180': 2, 'pulse160': 6, 'onset180_pulse160': 6, 'threshold150': 4} reason {'no_prequiet': 10, 'pulse_start': 6, 'pulse_timeout': 4, 'accepted': 2}
+20261210_200308_79fd8feb 单次轻拍 较轻 observed 14 mismatch [] [] variants {'debounce100': 14, 'debounce80': 14, 'quiet40': 14, 'quiet40_db100': 14, 'onset_db180': 14, 'pulse160': 14, 'onset180_pulse160': 14, 'threshold150': 15} reason {'pulse_start': 14, 'accepted': 14}
+20261210_200416_ec9f49c0 单次轻拍 最轻 observed 11 mismatch [] [] variants {'debounce100': 11, 'debounce80': 11, 'quiet40': 11, 'quiet40_db100': 11, 'onset_db180': 11, 'pulse160': 11, 'onset180_pulse160': 11, 'threshold150': 13} reason {'pulse_start': 11, 'accepted': 11}
+20261210_200510_0e2c5da3 双轻拍 较轻 observed 7 mismatch [] [] variants {'debounce100': 7, 'debounce80': 7, 'quiet40': 7, 'quiet40_db100': 7, 'onset_db180': 7, 'pulse160': 7, 'onset180_pulse160': 7, 'threshold150': 8} reason {'pulse_start': 7, 'accepted': 7}
+  burst 4.803 4.803 [(4.803, 0.71)]
+  burst 7.184 7.184 [(7.184, 0.35)]
+  burst 9.236 9.236 [(9.236, 0.28)]
+  burst 11.068 11.068 [(11.068, 0.26)]
+  burst 13.284 13.284 [(13.284, 0.56)]
+  burst 15.114 15.114 [(15.114, 0.84)]
+  burst 17.008 17.008 [(17.008, 0.31)]
+  trace [(4.803, 'pulse_start', None), (4.843, 'accepted', None), (7.184, 'pulse_start', 2341.0), (7.199, 'accepted', None), (9.236, 'pulse_start', 2037.0), (9.256, 'accepted', None), (11.068, 'pulse_start', 1812.0), (11.108, 'accepted', None), (13.284, 'pulse_start', 2176.0), (13.324, 'accepted', None), (15.114, 'pulse_start', 1790.0), (15.154, 'accepted', None), (17.008, 'pulse_start', 1854.0), (17.028, 'accepted', None)]
+20261210_200541_789ab6d2 双轻拍 较重 observed 6 mismatch [] [] variants {'debounce100': 8, 'debounce80': 9, 'quiet40': 7, 'quiet40_db100': 9, 'onset_db180': 9, 'pulse160': 7, 'onset180_pulse160': 11, 'threshold150': 6} reason {'pulse_start': 7, 'accepted': 6, 'debounce': 4, 'no_prequiet': 17, 'pulse_timeout': 1}
+  burst 1.404 1.648 [(1.438, 0.58), (1.468, 0.49), (1.588, 0.74), (1.628, 0.57)]
+  burst 3.398 3.623 [(3.438, 0.84), (3.623, 0.84)]
+  burst 5.394 5.619 [(5.434, 0.76), (5.599, 0.84)]
+  burst 7.285 7.551 [(7.285, 0.56), (7.491, 0.57), (7.531, 0.53)]
+  burst 9.155 9.4 [(9.195, 0.52), (9.38, 0.73)]
+  burst 11.07 11.335 [(11.07, 0.54), (11.295, 0.69)]
+  burst 12.981 13.227 [(13.001, 0.45), (13.227, 0.51)]
+  trace [(1.404, 'pulse_start', None), (1.508, 'accepted', None), (1.588, 'debounce', 80.0), (3.398, 'pulse_start', 1890.0), (3.523, 'pulse_timeout', None), (5.394, 'pulse_start', 3886.0), (5.514, 'accepted', None), (7.285, 'pulse_start', 1771.0), (7.365, 'accepted', None), (7.491, 'debounce', 126.0), (9.155, 'pulse_start', 1790.0), (9.26, 'accepted', None), (11.07, 'pulse_start', 1810.0), (11.17, 'accepted', None), (11.27, 'debounce', 100.0), (12.981, 'pulse_start', 1811.0), (13.081, 'accepted', None), (13.187, 'debounce', 106.0)]
+20261210_200702_c1f5965e 单次轻拍 侧面，指甲敲击铜柱 observed 6 mismatch [] [] variants {'debounce100': 6, 'debounce80': 6, 'quiet40': 6, 'quiet40_db100': 6, 'onset_db180': 6, 'pulse160': 6, 'onset180_pulse160': 6, 'threshold150': 9} reason {'pulse_start': 6, 'accepted': 6, 'no_prequiet': 3}
+20261210_200741_5cb1326d 单次轻拍 侧面，整只手拍设备 observed 13 mismatch [] [] variants {'debounce100': 13, 'debounce80': 13, 'quiet40': 13, 'quiet40_db100': 13, 'onset_db180': 13, 'pulse160': 13, 'onset180_pulse160': 13, 'threshold150': 13} reason {'pulse_start': 14, 'accepted': 13, 'no_prequiet': 4, 'direction_reject': 1}
+20261210_200818_4594569f 双轻拍 侧面，整只手拍设备 observed 16 mismatch [] [] variants {'debounce100': 20, 'debounce80': 20, 'quiet40': 16, 'quiet40_db100': 20, 'onset_db180': 20, 'pulse160': 16, 'onset180_pulse160': 20, 'threshold150': 18} reason {'pulse_start': 16, 'accepted': 16, 'debounce': 5}
+  burst 3.417 3.602 [(3.417, 0.34), (3.602, 1.34)]
+  burst 5.188 5.188 [(5.188, 0.26)]
+  burst 6.999 6.999 [(6.999, 0.36)]
+  burst 8.279 8.484 [(8.279, 1.1), (8.484, 0.69)]
+  burst 9.763 9.967 [(9.763, 0.31), (9.967, 0.48)]
+  burst 11.275 11.474 [(11.275, 1.22), (11.474, 0.99)]
+  burst 12.774 13.009 [(12.774, 0.63), (13.009, 0.44)]
+  burst 14.282 14.282 [(14.282, 0.57)]
+  burst 15.826 15.826 [(15.826, 1.95)]
+  burst 17.339 17.558 [(17.339, 0.77), (17.558, 1.23)]
+  burst 18.919 19.103 [(18.919, 0.25), (19.103, 1.3)]
+  burst 22.032 22.032 [(22.032, 1.87)]
+  burst 23.274 23.499 [(23.274, 0.47), (23.499, 0.48)]
+  trace [(3.417, 'pulse_start', None), (3.451, 'accepted', None), (3.602, 'debounce', 151.0), (5.188, 'pulse_start', 1737.0), (5.228, 'accepted', None), (6.999, 'pulse_start', 1771.0), (7.019, 'accepted', None), (8.279, 'pulse_start', 1260.0), (8.299, 'accepted', None), (8.484, 'pulse_start', 185.0), (8.524, 'accepted', None), (9.763, 'pulse_start', 1239.0), (9.845, 'accepted', None), (9.967, 'debounce', 122.0), (11.275, 'pulse_start', 1430.0), (11.34, 'accepted', None), (11.474, 'debounce', 134.0), (12.774, 'pulse_start', 1434.0), (12.797, 'accepted', None), (13.009, 'pulse_start', 212.0), (13.019, 'accepted', None), (14.282, 'pulse_start', 1263.0), (14.302, 'accepted', None), (15.826, 'pulse_start', 1524.0), (15.891, 'accepted', None), (17.339, 'pulse_start', 1448.0), (17.354, 'accepted', None), (17.558, 'pulse_start', 204.0), (17.578, 'accepted', None), (18.919, 'pulse_start', 1341.0), (18.939, 'accepted', None), (19.103, 'debounce', 164.0), (22.032, 'pulse_start', 3093.0), (22.052, 'accepted', None), (23.274, 'pulse_start', 1222.0), (23.334, 'accepted', None), (23.499, 'debounce', 165.0)]
+20261210_200924_7b1f37a2 连续敲击 指甲敲，较重 observed 8 mismatch [] [] variants {'debounce100': 10, 'debounce80': 10, 'quiet40': 9, 'quiet40_db100': 11, 'onset_db180': 10, 'pulse160': 10, 'onset180_pulse160': 13, 'threshold150': 9} reason {'no_prequiet': 27, 'pulse_start': 10, 'accepted': 8, 'debounce': 2, 'pulse_timeout': 2}
+20261210_200954_501f8950 连续敲击 指尖敲，较轻 observed 13 mismatch [] [] variants {'debounce100': 18, 'debounce80': 18, 'quiet40': 13, 'quiet40_db100': 18, 'onset_db180': 18, 'pulse160': 13, 'onset180_pulse160': 18, 'threshold150': 13} reason {'pulse_start': 13, 'accepted': 13, 'debounce': 5, 'no_prequiet': 2}
+20261210_201107_5f002859 拨动翻面／回摆 平稳 observed 3 mismatch [] [] variants {'debounce100': 3, 'debounce80': 3, 'quiet40': 3, 'quiet40_db100': 3, 'onset_db180': 3, 'pulse160': 3, 'onset180_pulse160': 3, 'threshold150': 4} reason {'pulse_start': 3, 'accepted': 3, 'no_prequiet': 1}
+20261210_201223_b4bc61b0 拨动翻面／回摆 自然翻动，带回摆 observed 0 mismatch [] [] variants {'debounce100': 0, 'debounce80': 0, 'quiet40': 0, 'quiet40_db100': 0, 'onset_db180': 0, 'pulse160': 0, 'onset180_pulse160': 0, 'threshold150': 0} reason {'no_prequiet': 104}
+20261210_201413_ec598141 静置 拍桌子 observed 5 mismatch [] [] variants {'debounce100': 5, 'debounce80': 5, 'quiet40': 5, 'quiet40_db100': 5, 'onset_db180': 5, 'pulse160': 5, 'onset180_pulse160': 5, 'threshold150': 7} reason {'no_prequiet': 2, 'pulse_start': 5, 'accepted': 5}
+20261210_201437_a472940f 静置 拿起放下 observed 2 mismatch [] [] variants {'debounce100': 3, 'debounce80': 3, 'quiet40': 3, 'quiet40_db100': 4, 'onset_db180': 2, 'pulse160': 3, 'onset180_pulse160': 3, 'threshold150': 2} reason {'no_prequiet': 48, 'pulse_start': 4, 'accepted': 2, 'debounce': 1, 'pulse_timeout': 2}
+20261210_201508_5231cba8 静置 在桌上滑动 observed 0 mismatch [] [] variants {'debounce100': 0, 'debounce80': 0, 'quiet40': 1, 'quiet40_db100': 1, 'onset_db180': 0, 'pulse160': 0, 'onset180_pulse160': 0, 'threshold150': 2} reason {'no_prequiet': 17}
+20261210_201541_a2b9ead7 静置 轻一些的摇晃 observed 1 mismatch [] [] variants {'debounce100': 1, 'debounce80': 1, 'quiet40': 3, 'quiet40_db100': 3, 'onset_db180': 1, 'pulse160': 1, 'onset180_pulse160': 1, 'threshold150': 1} reason {'no_prequiet': 316, 'pulse_start': 1, 'accepted': 1}
+20261210_201635_d48562f9 真实摇晃 重一些的摇晃 observed 1 mismatch [] [] variants {'debounce100': 1, 'debounce80': 1, 'quiet40': 2, 'quiet40_db100': 2, 'onset_db180': 1, 'pulse160': 1, 'onset180_pulse160': 1, 'threshold150': 2} reason {'no_prequiet': 278, 'pulse_start': 1, 'accepted': 1}

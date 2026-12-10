@@ -1,0 +1,172 @@
+{
+  "file": "fliptick-20261210_212032_03bd0f51.csv",
+  "sha256": "d101c36eaf89ee6b3064059c8823c7361d94cb6485aad9397f5db6c10d9e3ff2",
+  "samples": 1720,
+  "duration_s": 35.156,
+  "current_replay": [
+    {
+      "t": 3.806,
+      "rotation": 1,
+      "angle": 38.630919735198034
+    },
+    {
+      "t": 5.96,
+      "rotation": 2,
+      "angle": 31.993186134329502
+    },
+    {
+      "t": 8.707,
+      "rotation": 0,
+      "angle": 31.173688259082205
+    },
+    {
+      "t": 10.621,
+      "rotation": 3,
+      "angle": 35.30471847599606
+    },
+    {
+      "t": 12.146,
+      "rotation": 1,
+      "angle": 38.28836316391304
+    },
+    {
+      "t": 21.158,
+      "rotation": 2,
+      "angle": 38.40048559532479
+    },
+    {
+      "t": 23.357,
+      "rotation": 1,
+      "angle": 39.760482743150945
+    },
+    {
+      "t": 25.451,
+      "rotation": 3,
+      "angle": 36.0971497310079
+    },
+    {
+      "t": 27.18,
+      "rotation": 0,
+      "angle": 36.50682075204544
+    },
+    {
+      "t": 29.078,
+      "rotation": 2,
+      "angle": 36.392842192440334
+    }
+  ],
+  "reset100_replay": [
+    {
+      "t": 3.806,
+      "rotation": 1,
+      "angle": 38.630919735198034
+    },
+    {
+      "t": 5.96,
+      "rotation": 2,
+      "angle": 31.993186134329502
+    },
+    {
+      "t": 8.707,
+      "rotation": 0,
+      "angle": 31.173688259082205
+    },
+    {
+      "t": 10.621,
+      "rotation": 3,
+      "angle": 35.30471847599606
+    },
+    {
+      "t": 12.146,
+      "rotation": 1,
+      "angle": 38.28836316391304
+    },
+    {
+      "t": 13.629,
+      "rotation": 2,
+      "angle": 31.852783753817015
+    },
+    {
+      "t": 21.158,
+      "rotation": 2,
+      "angle": 38.40048559532479
+    },
+    {
+      "t": 23.357,
+      "rotation": 1,
+      "angle": 39.760482743150945
+    },
+    {
+      "t": 25.451,
+      "rotation": 3,
+      "angle": 36.0971497310079
+    },
+    {
+      "t": 27.18,
+      "rotation": 0,
+      "angle": 36.50682075204544
+    },
+    {
+      "t": 29.078,
+      "rotation": 2,
+      "angle": 36.392842192440334
+    }
+  ],
+  "actual_changes": [
+    {
+      "t": 3.806,
+      "rotation": 1.0,
+      "state": "Clock"
+    },
+    {
+      "t": 5.96,
+      "rotation": 2.0,
+      "state": "Clock"
+    },
+    {
+      "t": 8.707,
+      "rotation": 0.0,
+      "state": "Clock"
+    },
+    {
+      "t": 10.621,
+      "rotation": 3.0,
+      "state": "Clock"
+    },
+    {
+      "t": 12.146,
+      "rotation": 1.0,
+      "state": "Clock"
+    },
+    {
+      "t": 21.158,
+      "rotation": 2.0,
+      "state": "Clock"
+    },
+    {
+      "t": 23.357,
+      "rotation": 1.0,
+      "state": "Clock"
+    },
+    {
+      "t": 25.451,
+      "rotation": 3.0,
+      "state": "Clock"
+    },
+    {
+      "t": 27.18,
+      "rotation": 0.0,
+      "state": "Clock"
+    },
+    {
+      "t": 29.078,
+      "rotation": 2.0,
+      "state": "Clock"
+    },
+    {
+      "t": 33.306,
+      "rotation": 1.0,
+      "state": "Ready"
+    }
+  ]
+}

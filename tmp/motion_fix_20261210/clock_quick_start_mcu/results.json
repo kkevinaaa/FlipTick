@@ -1,0 +1,17 @@
+[
+  {
+    "clock_side_without_completed_history": true,
+    "single_tap_does_not_start": true
+  },
+  {
+    "cancel_display_not_skipped": true,
+    "clock_after_cancel_quick_start": true,
+    "full_preset_not_remainder": true
+  },
+  {
+    "different_side_uses_current_side_preset": true
+  },
+  {
+    "screen_up_down_do_not_side_start": true
+  }
+]

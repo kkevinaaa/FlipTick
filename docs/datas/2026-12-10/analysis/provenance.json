@@ -1,0 +1,32 @@
+{
+  "python": "3.12.6",
+  "numpy": "2.4.4",
+  "matplotlib": "3.11.2",
+  "raw_files": 18,
+  "rows": 17464,
+  "transformations": [
+    "calibrated vector norm minus 1g, absolute value",
+    "sample fraction with norm deviation >0.15g in preceding 600ms",
+    "Python translation of TapDetector.h checked against all emitted tap samples"
+  ],
+  "source_sha256": {
+    "fliptick-20261210_200141_d662f7d5.csv": "74745e526ac2f228d8ee6a721e8dfc3a833f80800bd36f07e6ca90449121f692",
+    "fliptick-20261210_200231_778096c3.csv": "1ca079630badb241e5406b133875a69572fa5d2d2ecf1c02a702632cc77260e3",
+    "fliptick-20261210_200308_79fd8feb.csv": "f1a7ca423c33c278e06c0a7dec80b73dda2d64a779ab025cc236944c6395c46d",
+    "fliptick-20261210_200416_ec9f49c0.csv": "e90c48b1bc9b4bbd2f67783b674efc6f08723b6b18c32cf48a954a1f6404840a",
+    "fliptick-20261210_200510_0e2c5da3.csv": "9df1b77ada3676affa374d33b3d8cadbc309366d0afe9eabd2335a353738468c",
+    "fliptick-20261210_200541_789ab6d2.csv": "1b82f450ead7f716ed89bae45861515cd348d6f904fd96e5347a48ff3bd2a411",
+    "fliptick-20261210_200702_c1f5965e.csv": "0a8c671c82f0eb020b5cdcc53eb49967d2297db80ea09604dc357d093cc52590",
+    "fliptick-20261210_200741_5cb1326d.csv": "7f31416ea223aeacbb257b13bd5693a6e313fa4f4417df26be9cb1ef71764cfe",
+    "fliptick-20261210_200818_4594569f.csv": "27e0f2784d4c818fe24778dab5b94d89482cd5d002cc2ebf3e12e9ccfa4920b1",
+    "fliptick-20261210_200924_7b1f37a2.csv": "bff13f4cabf6045e9e8cbdd086f5430b9e888e196440c420733d0c51693344f0",
+    "fliptick-20261210_200954_501f8950.csv": "f718f9f722765725870fab21382007dcba667f3260ae269f1af115ba06526b4f",
+    "fliptick-20261210_201107_5f002859.csv": "ce6f8b44d50828c10e3e75bec1ac81a3ff9d841590a6d0112be0909d9a12d16c",
+    "fliptick-20261210_201223_b4bc61b0.csv": "6c0c8b2a62468b76b3abaf3f832cd5767794b76040971a131f3fde0dfeea9ac4",
+    "fliptick-20261210_201413_ec598141.csv": "cdaec0ddc207c8f856bcc30965a9d97f806694d53ac38d2918c225e066ff0b6d",
+    "fliptick-20261210_201437_a472940f.csv": "f014fbdddaf81353b2083e6725c73de03429a8dac9d5c678054151abf724cb6b",
+    "fliptick-20261210_201508_5231cba8.csv": "00fe10d0ba9fb509f38e72b67a2026ec6ca1e6a86f1d9bdc82fe17a8c28a3b3d",
+    "fliptick-20261210_201541_a2b9ead7.csv": "775c20c0f990a2f1fcd7a9e2a793efaac109d2fe59a654329ce91a4bae1c2d68",
+    "fliptick-20261210_201635_d48562f9.csv": "10fb0c8812392f96eb42d204e20aeab33b014af15817a1c1eb78987f7d8a00f8"
+  }
+}

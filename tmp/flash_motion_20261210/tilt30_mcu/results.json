@@ -1,0 +1,34 @@
+[
+  {
+    "direction": 1,
+    "clock_only_and_flat_retention": true
+  },
+  {
+    "direction": 2,
+    "clock_only_and_flat_retention": true
+  },
+  {
+    "direction": 3,
+    "clock_only_and_flat_retention": true
+  },
+  {
+    "direction": 0,
+    "clock_only_and_flat_retention": true
+  },
+  {
+    "one_change_per_tilt": true,
+    "below_threshold_ignored": true,
+    "diagonal_ignored": true,
+    "brief_crossing_ignored": true
+  },
+  {
+    "side_starts_ready": true,
+    "countdown_and_pause_ignore_clock_tilt": true
+  },
+  {
+    "screen_down_does_not_arm": true
+  },
+  {
+    "restored": true
+  }
+]

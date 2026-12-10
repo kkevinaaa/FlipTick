@@ -1,0 +1,25 @@
+200141 tap 0 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+200231 tap 2 -> 6 pairs 0 -> 0 shake 0 prototype_match True
+200308 tap 14 -> 16 pairs 0 -> 0 shake 0 prototype_match True
+200416 tap 11 -> 11 pairs 0 -> 0 shake 0 prototype_match True
+200510 tap 7 -> 9 pairs 0 -> 1 shake 0 prototype_match True
+200541 tap 6 -> 12 pairs 0 -> 6 shake 0 prototype_match True
+200702 tap 6 -> 14 pairs 0 -> 0 shake 0 prototype_match True
+200741 tap 13 -> 20 pairs 0 -> 0 shake 0 prototype_match True
+200818 tap 16 -> 27 pairs 3 -> 13 shake 0 prototype_match True
+200924 tap 8 -> 21 pairs 2 -> 8 shake 0 prototype_match True
+200954 tap 13 -> 23 pairs 5 -> 10 shake 0 prototype_match True
+201107 tap 3 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+201223 tap 0 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+201413 tap 5 -> 9 pairs 0 -> 0 shake 0 prototype_match True
+201437 tap 2 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+201508 tap 0 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+201541 tap 1 -> 0 pairs 0 -> 0 shake 5 prototype_match True
+201635 tap 1 -> 0 pairs 0 -> 0 shake 4 prototype_match True
+210301 tap 9 -> 22 pairs 2 -> 11 shake 0 prototype_match True
+210411 tap 14 -> 27 pairs 4 -> 12 shake 0 prototype_match True
+210449 tap 19 -> 22 pairs 8 -> 11 shake 0 prototype_match True
+210508 tap 14 -> 22 pairs 4 -> 11 shake 0 prototype_match True
+212032 tap 3 -> 0 pairs 0 -> 0 shake 0 prototype_match True
+212410 tap 9 -> 26 pairs 2 -> 13 shake 1 prototype_match True
+PASS: vector tap regression gates on actual MCU

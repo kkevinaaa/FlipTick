@@ -1,0 +1,533 @@
+{
+  "connected": true,
+  "port": "COM11",
+  "error": "",
+  "age": 0.17199999996228144,
+  "stale": false,
+  "generation": 5,
+  "state": {
+    "type": "state",
+    "protocol": "fliptick-lab-v1",
+    "seq": 413,
+    "ms": 82888,
+    "mode": "real",
+    "state": "Clock",
+    "face": 5,
+    "change": "Boot",
+    "capture_schema": 1,
+    "repeat_available": false,
+    "repeat_face": 0,
+    "repeat_duration_ms": 0,
+    "capture_active": false,
+    "capture_dropped": 0,
+    "candidate": 5,
+    "axis": -3,
+    "stable_ms": 27231,
+    "cancel_elapsed_ms": 0,
+    "cancel_from_pause": false,
+    "remaining_ms": 0,
+    "duration_ms": 0,
+    "ready_ms": 0,
+    "rotation": 0,
+    "display_on": false,
+    "armed": false,
+    "revision": 1,
+    "clock_tilt_deg": 3.274971485,
+    "clock_tilt_candidate": -1,
+    "clock_tilt_armed": true,
+    "sensor_ok": true,
+    "sensor_fresh": true,
+    "input_fresh": true,
+    "sample_hz": 49,
+    "frame_hz": 0,
+    "i2c_errors": 0,
+    "tx_dropped": 1122,
+    "oled_ok": true,
+    "oled_hz": 15,
+    "mirror_hz": 2,
+    "oled_write_ms": 1,
+    "bus_hz": 400000,
+    "oled_payload_bytes": 16,
+    "oled_frame_valid": true,
+    "oled_errors": 0,
+    "sensor_errors": 0,
+    "tx_pending_bytes": 0,
+    "activity_sensitivity": 50,
+    "parameters_saved": true,
+    "tap_threshold_mg": 250,
+    "screen_off_seconds": 5,
+    "completion_seconds": 5,
+    "alarm_enabled": false,
+    "sound_volume": 100,
+    "sound_notice": false,
+    "sound_storage_error": false,
+    "alarm_elapsed_ms": 0,
+    "alarm_sound_active": false,
+    "buzzer_ok": true,
+    "buzzer_on": false,
+    "buzzer_duty": 0,
+    "buzzer_pulses": 0,
+    "bound_up": -3,
+    "bound_reading": 2,
+    "short_timers": true,
+    "calibration_source": "20261201_224944_6797c87d",
+    "calibration_bias": [
+      -0.01171875,
+      0.126953125,
+      0.138671875
+    ],
+    "calibration_scale": [
+      1,
+      0.994140625,
+      0.994140625
+    ],
+    "calibrated_g": [
+      -0.043945313,
+      0.024557957,
+      -1.025540233
+    ],
+    "g": [
+      -0.055664063,
+      0.151367188,
+      -0.880859375
+    ],
+    "raw": [
+      -912,
+      2480,
+      -14432
+    ],
+    "frame_seq": 92,
+    "frame_rotation": 0,
+    "frame_on": false
+  },
+  "frame": {
+    "pixels": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010f01000f04040f000f00000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000030000030001020201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080e0f0703838383870f0e08000000000000080c0e0f8f8f80000000000000000000000000000000080c0e0f8f8f800000000000080e0f0703838383870f0e080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0f07000080c0f0f87f1f07000000000000030301ffffff00000000000000000000000000000000030301ffffff000000000000ffffffe070707070f0e1c1010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080c0f0fc7e1f070300000000000000000000000000ffffff00000000000000000000000000000000000000ffffff0000000000007fffff800000000080ffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007070707070707070707070700000000000000000007070700000000000000000000000000000000000000070707000000000000000103030707070703030100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000808000000000000000000080000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111f10001118141300080402010000111f1000000f100f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "rotation": 0,
+    "on": false,
+    "seq": 92,
+    "age": 0.17199999996228144
+  },
+  "rows": [],
+  "events": [
+    {
+      "id": 1,
+      "time": 1796908477.745364,
+      "kind": "sent",
+      "text": "hello "
+    },
+    {
+      "id": 2,
+      "time": 1796908477.746867,
+      "kind": "ack",
+      "text": "hello · 已接受"
+    },
+    {
+      "id": 3,
+      "time": 1796908477.746867,
+      "kind": "sent",
+      "text": "capture "
+    },
+    {
+      "id": 4,
+      "time": 1796908477.7498796,
+      "kind": "ack",
+      "text": "capture · 已接受"
+    },
+    {
+      "id": 5,
+      "time": 1796908477.7498796,
+      "kind": "connection",
+      "text": "已连接 COM11"
+    },
+    {
+      "id": 6,
+      "time": 1796908477.8051267,
+      "kind": "connection",
+      "text": "串口已断开"
+    },
+    {
+      "id": 7,
+      "time": 1796908564.1823468,
+      "kind": "sent",
+      "text": "hello "
+    },
+    {
+      "id": 8,
+      "time": 1796908564.1833503,
+      "kind": "ack",
+      "text": "hello · 已接受"
+    },
+    {
+      "id": 9,
+      "time": 1796908564.1833503,
+      "kind": "sent",
+      "text": "capture "
+    },
+    {
+      "id": 10,
+      "time": 1796908564.185856,
+      "kind": "ack",
+      "text": "capture · 已接受"
+    },
+    {
+      "id": 11,
+      "time": 1796908564.185856,
+      "kind": "connection",
+      "text": "已连接 COM11"
+    },
+    {
+      "id": 12,
+      "time": 1796908564.3522177,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 13,
+      "time": 1796908564.9038265,
+      "kind": "sent",
+      "text": "mode real"
+    },
+    {
+      "id": 14,
+      "time": 1796908564.9369378,
+      "kind": "ack",
+      "text": "mode · 已接受"
+    },
+    {
+      "id": 15,
+      "time": 1796908564.956112,
+      "kind": "state",
+      "text": "real · Clock"
+    },
+    {
+      "id": 16,
+      "time": 1796908565.1552844,
+      "kind": "sent",
+      "text": "mode sim"
+    },
+    {
+      "id": 17,
+      "time": 1796908565.1567442,
+      "kind": "ack",
+      "text": "mode · 已接受"
+    },
+    {
+      "id": 18,
+      "time": 1796908565.1582484,
+      "kind": "sent",
+      "text": "vector [0, 1, 0]"
+    },
+    {
+      "id": 19,
+      "time": 1796908565.1602545,
+      "kind": "ack",
+      "text": "vector · 已接受"
+    },
+    {
+      "id": 20,
+      "time": 1796908565.3770235,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 21,
+      "time": 1796908565.765031,
+      "kind": "state",
+      "text": "sim · Ready"
+    },
+    {
+      "id": 22,
+      "time": 1796908565.7712827,
+      "kind": "sent",
+      "text": "action shake"
+    },
+    {
+      "id": 23,
+      "time": 1796908565.7800496,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 24,
+      "time": 1796908565.9766266,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 25,
+      "time": 1796908566.011098,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 26,
+      "time": 1796908566.0133626,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 27,
+      "time": 1796908566.8669422,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 28,
+      "time": 1796908566.869454,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 29,
+      "time": 1796908567.1214917,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 30,
+      "time": 1796908567.1224973,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 31,
+      "time": 1796908567.224894,
+      "kind": "state",
+      "text": "sim · Ready"
+    },
+    {
+      "id": 32,
+      "time": 1796908572.1794398,
+      "kind": "state",
+      "text": "sim · Countdown"
+    },
+    {
+      "id": 33,
+      "time": 1796908573.2114208,
+      "kind": "sent",
+      "text": "action shake"
+    },
+    {
+      "id": 34,
+      "time": 1796908573.2318013,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 35,
+      "time": 1796908573.353592,
+      "kind": "state",
+      "text": "sim · Cancelled"
+    },
+    {
+      "id": 36,
+      "time": 1796908573.3787875,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 37,
+      "time": 1796908573.3934877,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 38,
+      "time": 1796908573.6585655,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 39,
+      "time": 1796908573.6616914,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 40,
+      "time": 1796908578.3550167,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 41,
+      "time": 1796908578.4237351,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 42,
+      "time": 1796908578.4247327,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 43,
+      "time": 1796908578.6766188,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 44,
+      "time": 1796908578.6786232,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 45,
+      "time": 1796908578.7553473,
+      "kind": "state",
+      "text": "sim · Ready"
+    },
+    {
+      "id": 46,
+      "time": 1796908578.777626,
+      "kind": "sent",
+      "text": "vector [-1, 0, 0]"
+    },
+    {
+      "id": 47,
+      "time": 1796908578.7786238,
+      "kind": "ack",
+      "text": "vector · 已接受"
+    },
+    {
+      "id": 48,
+      "time": 1796908579.354085,
+      "kind": "state",
+      "text": "sim · Ready"
+    },
+    {
+      "id": 49,
+      "time": 1796908579.416797,
+      "kind": "sent",
+      "text": "action shake"
+    },
+    {
+      "id": 50,
+      "time": 1796908579.42681,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 51,
+      "time": 1796908579.5541766,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 52,
+      "time": 1796908579.6318276,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 53,
+      "time": 1796908579.6330657,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 54,
+      "time": 1796908579.898721,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 55,
+      "time": 1796908579.900194,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 56,
+      "time": 1796908579.9530709,
+      "kind": "state",
+      "text": "sim · Ready"
+    },
+    {
+      "id": 57,
+      "time": 1796908579.9767826,
+      "kind": "sent",
+      "text": "vector [0, 0, 1]"
+    },
+    {
+      "id": 58,
+      "time": 1796908579.9914982,
+      "kind": "ack",
+      "text": "vector · 已接受"
+    },
+    {
+      "id": 59,
+      "time": 1796908580.5530055,
+      "kind": "state",
+      "text": "sim · Clock"
+    },
+    {
+      "id": 60,
+      "time": 1796908580.5976832,
+      "kind": "sent",
+      "text": "vector [0, 0, -1]"
+    },
+    {
+      "id": 61,
+      "time": 1796908580.598683,
+      "kind": "ack",
+      "text": "vector · 已接受"
+    },
+    {
+      "id": 62,
+      "time": 1796908581.1951113,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 63,
+      "time": 1796908581.2090304,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 64,
+      "time": 1796908581.4600823,
+      "kind": "sent",
+      "text": "action tap"
+    },
+    {
+      "id": 65,
+      "time": 1796908581.462791,
+      "kind": "ack",
+      "text": "action · 已接受"
+    },
+    {
+      "id": 66,
+      "time": 1796908581.8657513,
+      "kind": "sent",
+      "text": "mode real"
+    },
+    {
+      "id": 67,
+      "time": 1796908581.866762,
+      "kind": "ack",
+      "text": "mode · 已接受"
+    },
+    {
+      "id": 68,
+      "time": 1796908581.8863888,
+      "kind": "sent",
+      "text": "clock "
+    },
+    {
+      "id": 69,
+      "time": 1796908581.9105368,
+      "kind": "ack",
+      "text": "clock · 已接受"
+    },
+    {
+      "id": 70,
+      "time": 1796908581.9697382,
+      "kind": "state",
+      "text": "real · Clock"
+    }
+  ]
+}

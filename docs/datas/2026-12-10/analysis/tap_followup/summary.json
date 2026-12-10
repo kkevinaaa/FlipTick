@@ -1,0 +1,1949 @@
+[
+  {
+    "file": "fliptick-20261210_210301_55d1565b.csv",
+    "sha256": "d837b490043dd67bcdf5ed970eb9060bb8c3d38e93c8db57488276c0f8845c02",
+    "note": "侧面，指甲，目前一直没有触发重新计时",
+    "samples": 790,
+    "duration_s": 16.054,
+    "hz": 49.14663012333375,
+    "sequence_gaps": 0,
+    "queue_drops": 0,
+    "max_gap_ms": 37.0,
+    "missing": 0,
+    "errors": {
+      "sensor_errors": 0.0,
+      "oled_errors": 0.0
+    },
+    "initial": {
+      "state": "Clock",
+      "change": "CancelFinished",
+      "face": 1,
+      "tap_threshold_mg": 250,
+      "activity_sensitivity": 50
+    },
+    "tap_times": [
+      2.443,
+      4.803,
+      5.068,
+      6.288,
+      8.893,
+      9.993,
+      12.678,
+      14.018,
+      14.283
+    ],
+    "valid_pairs": [
+      {
+        "first_ms": 374378.0,
+        "second_ms": 374599.0,
+        "interval_ms": 221.0,
+        "output_elapsed_s": 5.068
+      },
+      {
+        "first_ms": 383593.0,
+        "second_ms": 383818.0,
+        "interval_ms": 225.0,
+        "output_elapsed_s": 14.283
+      }
+    ],
+    "sound_changes": [],
+    "shake_times": [],
+    "current": {
+      "times": [
+        2.443,
+        4.803,
+        5.068,
+        6.288,
+        8.893,
+        9.993,
+        12.678,
+        14.018,
+        14.283
+      ],
+      "reasons": {
+        "no_prequiet": 5,
+        "pulse_start": 10,
+        "accepted": 9,
+        "direction_reject": 1
+      },
+      "trace": [
+        {
+          "t": 1.159,
+          "reason": "no_prequiet",
+          "quiet_ms": 20.0,
+          "since_tap": null
+        },
+        {
+          "t": 1.184,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": null
+        },
+        {
+          "t": 2.403,
+          "reason": "pulse_start",
+          "quiet_ms": 185.0,
+          "since_tap": null
+        },
+        {
+          "t": 2.443,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.398,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 995.0
+        },
+        {
+          "t": 4.763,
+          "reason": "pulse_start",
+          "quiet_ms": 1098.0,
+          "since_tap": 2360.0
+        },
+        {
+          "t": 4.803,
+          "reason": "accepted"
+        },
+        {
+          "t": 4.984,
+          "reason": "pulse_start",
+          "quiet_ms": 181.0,
+          "since_tap": 221.0
+        },
+        {
+          "t": 5.068,
+          "reason": "accepted"
+        },
+        {
+          "t": 6.208,
+          "reason": "pulse_start",
+          "quiet_ms": 125.0,
+          "since_tap": 1224.0
+        },
+        {
+          "t": 6.288,
+          "reason": "accepted"
+        },
+        {
+          "t": 8.833,
+          "reason": "pulse_start",
+          "quiet_ms": 145.0,
+          "since_tap": 2625.0
+        },
+        {
+          "t": 8.893,
+          "reason": "accepted"
+        },
+        {
+          "t": 9.928,
+          "reason": "pulse_start",
+          "quiet_ms": 1035.0,
+          "since_tap": 1095.0
+        },
+        {
+          "t": 9.993,
+          "reason": "accepted"
+        },
+        {
+          "t": 10.153,
+          "reason": "no_prequiet",
+          "quiet_ms": 20.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 11.499,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 1571.0
+        },
+        {
+          "t": 12.613,
+          "reason": "pulse_start",
+          "quiet_ms": 1054.0,
+          "since_tap": 2685.0
+        },
+        {
+          "t": 12.678,
+          "reason": "accepted"
+        },
+        {
+          "t": 12.838,
+          "reason": "pulse_start",
+          "quiet_ms": 160.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 12.858,
+          "reason": "direction_reject"
+        },
+        {
+          "t": 13.978,
+          "reason": "pulse_start",
+          "quiet_ms": 1120.0,
+          "since_tap": 1365.0
+        },
+        {
+          "t": 14.018,
+          "reason": "accepted"
+        },
+        {
+          "t": 14.203,
+          "reason": "pulse_start",
+          "quiet_ms": 185.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 14.283,
+          "reason": "accepted"
+        }
+      ]
+    },
+    "variants": {
+      "quiet40": [
+        2.443,
+        4.803,
+        5.068,
+        6.288,
+        8.893,
+        9.993,
+        12.678,
+        14.018,
+        14.283
+      ],
+      "quiet20": [
+        2.443,
+        4.803,
+        5.068,
+        6.288,
+        8.893,
+        9.993,
+        12.678,
+        14.018,
+        14.283
+      ],
+      "threshold150": [
+        1.019,
+        2.443,
+        3.42,
+        3.665,
+        4.803,
+        5.068,
+        6.288,
+        7.388,
+        7.588,
+        8.893,
+        9.993,
+        11.313,
+        11.559,
+        12.678,
+        14.018,
+        14.283
+      ],
+      "quiet40_threshold150": [
+        1.019,
+        2.443,
+        3.42,
+        3.665,
+        4.803,
+        5.068,
+        6.288,
+        7.388,
+        7.588,
+        8.893,
+        9.993,
+        11.313,
+        11.559,
+        12.678,
+        14.018,
+        14.283
+      ]
+    },
+    "bursts": [
+      {
+        "start_s": 0.957,
+        "end_s": 1.184,
+        "accepted_times": [],
+        "reasons": {
+          "no_prequiet": 2
+        }
+      },
+      {
+        "start_s": 2.178,
+        "end_s": 2.423,
+        "accepted_times": [
+          2.443
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 3.378,
+        "end_s": 3.625,
+        "accepted_times": [],
+        "reasons": {
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 4.763,
+        "end_s": 5.048,
+        "accepted_times": [
+          4.803,
+          5.068
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 6.063,
+        "end_s": 6.268,
+        "accepted_times": [
+          6.288
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 7.328,
+        "end_s": 7.548,
+        "accepted_times": [],
+        "reasons": {}
+      },
+      {
+        "start_s": 8.648,
+        "end_s": 8.873,
+        "accepted_times": [
+          8.893
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 9.928,
+        "end_s": 10.193,
+        "accepted_times": [
+          9.993
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1,
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 11.293,
+        "end_s": 11.539,
+        "accepted_times": [],
+        "reasons": {
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 12.613,
+        "end_s": 12.838,
+        "accepted_times": [
+          12.678
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 1,
+          "direction_reject": 1
+        }
+      },
+      {
+        "start_s": 13.978,
+        "end_s": 14.263,
+        "accepted_times": [
+          14.018,
+          14.283
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      }
+    ],
+    "magnitude_deviation_quantiles": [
+      0.029397884044047418,
+      0.15818131053618661,
+      0.734920508457702,
+      1.5694005516408476
+    ],
+    "vector_residual_quantiles": [
+      0.019197774356300365,
+      0.34625524490891973,
+      0.9005178265229684,
+      2.871438555173926
+    ]
+  },
+  {
+    "file": "fliptick-20261210_210411_c5c39536.csv",
+    "sha256": "594f6db11f180112871594b392ca409958493d160fff3dd811d2387a3eedce41",
+    "note": "侧放，指尖，依旧没有触发重新计时",
+    "samples": 794,
+    "duration_s": 16.137,
+    "hz": 49.14172398834975,
+    "sequence_gaps": 0,
+    "queue_drops": 0,
+    "max_gap_ms": 28.0,
+    "missing": 0,
+    "errors": {
+      "sensor_errors": 0.0,
+      "oled_errors": 0.0
+    },
+    "initial": {
+      "state": "Clock",
+      "change": "CancelFinished",
+      "face": 1,
+      "tap_threshold_mg": 250,
+      "activity_sensitivity": 50
+    },
+    "tap_times": [
+      0.98,
+      1.181,
+      2.035,
+      3.361,
+      4.436,
+      8.263,
+      11.149,
+      12.066,
+      12.31,
+      13.045,
+      14.006,
+      14.246,
+      15.017,
+      15.221
+    ],
+    "valid_pairs": [
+      {
+        "first_ms": 441377.0,
+        "second_ms": 441578.0,
+        "interval_ms": 201.0,
+        "output_elapsed_s": 1.181
+      },
+      {
+        "first_ms": 452483.0,
+        "second_ms": 452727.0,
+        "interval_ms": 244.0,
+        "output_elapsed_s": 12.31
+      },
+      {
+        "first_ms": 454415.0,
+        "second_ms": 454638.0,
+        "interval_ms": 223.0,
+        "output_elapsed_s": 14.246
+      },
+      {
+        "first_ms": 455393.0,
+        "second_ms": 455619.0,
+        "interval_ms": 226.0,
+        "output_elapsed_s": 15.221
+      }
+    ],
+    "sound_changes": [],
+    "shake_times": [],
+    "current": {
+      "times": [
+        0.98,
+        1.181,
+        2.035,
+        3.361,
+        4.436,
+        8.263,
+        11.149,
+        12.066,
+        12.31,
+        13.045,
+        14.006,
+        14.246,
+        15.017,
+        15.221
+      ],
+      "reasons": {
+        "pulse_start": 14,
+        "accepted": 14
+      },
+      "trace": [
+        {
+          "t": 0.94,
+          "reason": "pulse_start",
+          "quiet_ms": 940.0,
+          "since_tap": null
+        },
+        {
+          "t": 0.98,
+          "reason": "accepted"
+        },
+        {
+          "t": 1.141,
+          "reason": "pulse_start",
+          "quiet_ms": 161.0,
+          "since_tap": 201.0
+        },
+        {
+          "t": 1.181,
+          "reason": "accepted"
+        },
+        {
+          "t": 2.015,
+          "reason": "pulse_start",
+          "quiet_ms": 834.0,
+          "since_tap": 874.0
+        },
+        {
+          "t": 2.035,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.336,
+          "reason": "pulse_start",
+          "quiet_ms": 159.0,
+          "since_tap": 1321.0
+        },
+        {
+          "t": 3.361,
+          "reason": "accepted"
+        },
+        {
+          "t": 4.401,
+          "reason": "pulse_start",
+          "quiet_ms": 205.0,
+          "since_tap": 1065.0
+        },
+        {
+          "t": 4.436,
+          "reason": "accepted"
+        },
+        {
+          "t": 8.243,
+          "reason": "pulse_start",
+          "quiet_ms": 775.0,
+          "since_tap": 3842.0
+        },
+        {
+          "t": 8.263,
+          "reason": "accepted"
+        },
+        {
+          "t": 11.109,
+          "reason": "pulse_start",
+          "quiet_ms": 670.0,
+          "since_tap": 2866.0
+        },
+        {
+          "t": 11.149,
+          "reason": "accepted"
+        },
+        {
+          "t": 12.046,
+          "reason": "pulse_start",
+          "quiet_ms": 671.0,
+          "since_tap": 937.0
+        },
+        {
+          "t": 12.066,
+          "reason": "accepted"
+        },
+        {
+          "t": 12.29,
+          "reason": "pulse_start",
+          "quiet_ms": 224.0,
+          "since_tap": 244.0
+        },
+        {
+          "t": 12.31,
+          "reason": "accepted"
+        },
+        {
+          "t": 13.0,
+          "reason": "pulse_start",
+          "quiet_ms": 690.0,
+          "since_tap": 710.0
+        },
+        {
+          "t": 13.045,
+          "reason": "accepted"
+        },
+        {
+          "t": 13.978,
+          "reason": "pulse_start",
+          "quiet_ms": 712.0,
+          "since_tap": 978.0
+        },
+        {
+          "t": 14.006,
+          "reason": "accepted"
+        },
+        {
+          "t": 14.201,
+          "reason": "pulse_start",
+          "quiet_ms": 195.0,
+          "since_tap": 223.0
+        },
+        {
+          "t": 14.246,
+          "reason": "accepted"
+        },
+        {
+          "t": 14.956,
+          "reason": "pulse_start",
+          "quiet_ms": 710.0,
+          "since_tap": 755.0
+        },
+        {
+          "t": 15.017,
+          "reason": "accepted"
+        },
+        {
+          "t": 15.182,
+          "reason": "pulse_start",
+          "quiet_ms": 165.0,
+          "since_tap": 226.0
+        },
+        {
+          "t": 15.221,
+          "reason": "accepted"
+        }
+      ]
+    },
+    "variants": {
+      "quiet40": [
+        0.98,
+        1.181,
+        2.035,
+        3.361,
+        4.436,
+        8.263,
+        11.149,
+        12.066,
+        12.31,
+        13.045,
+        14.006,
+        14.246,
+        15.017,
+        15.221
+      ],
+      "quiet20": [
+        0.98,
+        1.181,
+        2.035,
+        3.361,
+        4.436,
+        8.263,
+        11.149,
+        12.066,
+        12.31,
+        13.045,
+        14.006,
+        14.246,
+        15.017,
+        15.221
+      ],
+      "threshold150": [
+        0.98,
+        1.181,
+        2.035,
+        2.26,
+        3.361,
+        4.436,
+        5.272,
+        8.263,
+        9.239,
+        10.439,
+        11.149,
+        11.375,
+        12.066,
+        12.31,
+        13.045,
+        14.006,
+        14.246,
+        15.017,
+        15.221
+      ],
+      "quiet40_threshold150": [
+        0.98,
+        1.181,
+        2.035,
+        2.26,
+        3.361,
+        4.436,
+        5.272,
+        8.263,
+        9.239,
+        10.439,
+        11.149,
+        11.375,
+        12.066,
+        12.31,
+        13.045,
+        14.006,
+        14.246,
+        15.017,
+        15.221
+      ]
+    },
+    "bursts": [
+      {
+        "start_s": 0.94,
+        "end_s": 1.161,
+        "accepted_times": [
+          0.98,
+          1.181
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 2.015,
+        "end_s": 2.24,
+        "accepted_times": [
+          2.035
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 3.117,
+        "end_s": 3.336,
+        "accepted_times": [
+          3.361
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 4.173,
+        "end_s": 4.416,
+        "accepted_times": [
+          4.436
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 5.252,
+        "end_s": 5.473,
+        "accepted_times": [],
+        "reasons": {}
+      },
+      {
+        "start_s": 6.267,
+        "end_s": 6.267,
+        "accepted_times": [],
+        "reasons": {}
+      },
+      {
+        "start_s": 8.243,
+        "end_s": 8.243,
+        "accepted_times": [
+          8.263
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 9.219,
+        "end_s": 9.219,
+        "accepted_times": [],
+        "reasons": {}
+      },
+      {
+        "start_s": 10.404,
+        "end_s": 10.419,
+        "accepted_times": [],
+        "reasons": {}
+      },
+      {
+        "start_s": 11.109,
+        "end_s": 11.355,
+        "accepted_times": [
+          11.149
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 12.046,
+        "end_s": 12.29,
+        "accepted_times": [
+          12.066,
+          12.31
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 13.0,
+        "end_s": 13.246,
+        "accepted_times": [
+          13.045
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 13.978,
+        "end_s": 14.221,
+        "accepted_times": [
+          14.006,
+          14.246
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 14.956,
+        "end_s": 15.206,
+        "accepted_times": [
+          15.017,
+          15.221
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      }
+    ],
+    "magnitude_deviation_quantiles": [
+      0.028700786629711206,
+      0.07704939969354109,
+      0.5653568300158934,
+      1.4532839553586565
+    ],
+    "vector_residual_quantiles": [
+      0.022944249483163162,
+      0.193731967141082,
+      0.9172050436271539,
+      1.6163682463784868
+    ]
+  },
+  {
+    "file": "fliptick-20261210_210449_efbc38d6.csv",
+    "sha256": "79f78bf0cccaec9ba115928f6b6b85692cfd4b0e5274502bf34e440bd5ebf579",
+    "note": "指尖",
+    "samples": 632,
+    "duration_s": 12.838,
+    "hz": 49.15095809316093,
+    "sequence_gaps": 0,
+    "queue_drops": 0,
+    "max_gap_ms": 30.0,
+    "missing": 0,
+    "errors": {
+      "sensor_errors": 0.0,
+      "oled_errors": 0.0
+    },
+    "initial": {
+      "state": "Clock",
+      "change": "CancelFinished",
+      "face": 5,
+      "tap_threshold_mg": 250,
+      "activity_sensitivity": 50
+    },
+    "tap_times": [
+      1.118,
+      1.93,
+      2.155,
+      2.99,
+      3.17,
+      3.991,
+      4.208,
+      5.226,
+      6.042,
+      6.246,
+      7.036,
+      7.28,
+      8.076,
+      9.092,
+      9.317,
+      10.129,
+      10.353,
+      11.195,
+      11.39
+    ],
+    "valid_pairs": [
+      {
+        "first_ms": 479360.0,
+        "second_ms": 479585.0,
+        "interval_ms": 225.0,
+        "output_elapsed_s": 2.155
+      },
+      {
+        "first_ms": 480395.0,
+        "second_ms": 480620.0,
+        "interval_ms": 225.0,
+        "output_elapsed_s": 3.17
+      },
+      {
+        "first_ms": 481417.0,
+        "second_ms": 481636.0,
+        "interval_ms": 219.0,
+        "output_elapsed_s": 4.208
+      },
+      {
+        "first_ms": 483472.0,
+        "second_ms": 483671.0,
+        "interval_ms": 199.0,
+        "output_elapsed_s": 6.246
+      },
+      {
+        "first_ms": 484486.0,
+        "second_ms": 484712.0,
+        "interval_ms": 226.0,
+        "output_elapsed_s": 7.28
+      },
+      {
+        "first_ms": 486542.0,
+        "second_ms": 486767.0,
+        "interval_ms": 225.0,
+        "output_elapsed_s": 9.317
+      },
+      {
+        "first_ms": 487559.0,
+        "second_ms": 487808.0,
+        "interval_ms": 249.0,
+        "output_elapsed_s": 10.353
+      },
+      {
+        "first_ms": 488615.0,
+        "second_ms": 488840.0,
+        "interval_ms": 225.0,
+        "output_elapsed_s": 11.39
+      }
+    ],
+    "sound_changes": [
+      2.155,
+      3.17,
+      4.208,
+      6.246,
+      7.28,
+      9.317,
+      10.353,
+      11.39
+    ],
+    "shake_times": [],
+    "current": {
+      "times": [
+        1.118,
+        1.93,
+        2.155,
+        2.99,
+        3.17,
+        3.991,
+        4.208,
+        5.226,
+        6.042,
+        6.246,
+        7.036,
+        7.28,
+        8.076,
+        9.092,
+        9.317,
+        10.129,
+        10.353,
+        11.195,
+        11.39
+      ],
+      "reasons": {
+        "pulse_start": 19,
+        "accepted": 19
+      },
+      "trace": [
+        {
+          "t": 1.078,
+          "reason": "pulse_start",
+          "quiet_ms": 165.0,
+          "since_tap": null
+        },
+        {
+          "t": 1.118,
+          "reason": "accepted"
+        },
+        {
+          "t": 1.89,
+          "reason": "pulse_start",
+          "quiet_ms": 772.0,
+          "since_tap": 812.0
+        },
+        {
+          "t": 1.93,
+          "reason": "accepted"
+        },
+        {
+          "t": 2.115,
+          "reason": "pulse_start",
+          "quiet_ms": 185.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 2.155,
+          "reason": "accepted"
+        },
+        {
+          "t": 2.925,
+          "reason": "pulse_start",
+          "quiet_ms": 770.0,
+          "since_tap": 810.0
+        },
+        {
+          "t": 2.99,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.15,
+          "reason": "pulse_start",
+          "quiet_ms": 160.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 3.17,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.947,
+          "reason": "pulse_start",
+          "quiet_ms": 777.0,
+          "since_tap": 797.0
+        },
+        {
+          "t": 3.991,
+          "reason": "accepted"
+        },
+        {
+          "t": 4.166,
+          "reason": "pulse_start",
+          "quiet_ms": 175.0,
+          "since_tap": 219.0
+        },
+        {
+          "t": 4.208,
+          "reason": "accepted"
+        },
+        {
+          "t": 5.206,
+          "reason": "pulse_start",
+          "quiet_ms": 184.0,
+          "since_tap": 1040.0
+        },
+        {
+          "t": 5.226,
+          "reason": "accepted"
+        },
+        {
+          "t": 6.002,
+          "reason": "pulse_start",
+          "quiet_ms": 731.0,
+          "since_tap": 796.0
+        },
+        {
+          "t": 6.042,
+          "reason": "accepted"
+        },
+        {
+          "t": 6.201,
+          "reason": "pulse_start",
+          "quiet_ms": 159.0,
+          "since_tap": 199.0
+        },
+        {
+          "t": 6.246,
+          "reason": "accepted"
+        },
+        {
+          "t": 7.016,
+          "reason": "pulse_start",
+          "quiet_ms": 770.0,
+          "since_tap": 815.0
+        },
+        {
+          "t": 7.036,
+          "reason": "accepted"
+        },
+        {
+          "t": 7.242,
+          "reason": "pulse_start",
+          "quiet_ms": 206.0,
+          "since_tap": 226.0
+        },
+        {
+          "t": 7.28,
+          "reason": "accepted"
+        },
+        {
+          "t": 8.056,
+          "reason": "pulse_start",
+          "quiet_ms": 776.0,
+          "since_tap": 814.0
+        },
+        {
+          "t": 8.076,
+          "reason": "accepted"
+        },
+        {
+          "t": 9.072,
+          "reason": "pulse_start",
+          "quiet_ms": 751.0,
+          "since_tap": 1016.0
+        },
+        {
+          "t": 9.092,
+          "reason": "accepted"
+        },
+        {
+          "t": 9.297,
+          "reason": "pulse_start",
+          "quiet_ms": 205.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 9.317,
+          "reason": "accepted"
+        },
+        {
+          "t": 10.089,
+          "reason": "pulse_start",
+          "quiet_ms": 772.0,
+          "since_tap": 792.0
+        },
+        {
+          "t": 10.129,
+          "reason": "accepted"
+        },
+        {
+          "t": 10.338,
+          "reason": "pulse_start",
+          "quiet_ms": 209.0,
+          "since_tap": 249.0
+        },
+        {
+          "t": 10.353,
+          "reason": "accepted"
+        },
+        {
+          "t": 11.145,
+          "reason": "pulse_start",
+          "quiet_ms": 792.0,
+          "since_tap": 807.0
+        },
+        {
+          "t": 11.195,
+          "reason": "accepted"
+        },
+        {
+          "t": 11.37,
+          "reason": "pulse_start",
+          "quiet_ms": 175.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 11.39,
+          "reason": "accepted"
+        }
+      ]
+    },
+    "variants": {
+      "quiet40": [
+        1.118,
+        1.93,
+        2.155,
+        2.99,
+        3.17,
+        3.991,
+        4.208,
+        5.226,
+        6.042,
+        6.246,
+        7.036,
+        7.28,
+        8.076,
+        9.092,
+        9.317,
+        10.129,
+        10.353,
+        11.195,
+        11.39
+      ],
+      "quiet20": [
+        1.118,
+        1.93,
+        2.155,
+        2.99,
+        3.17,
+        3.991,
+        4.208,
+        5.226,
+        6.042,
+        6.246,
+        7.036,
+        7.28,
+        8.076,
+        9.092,
+        9.317,
+        10.129,
+        10.353,
+        11.195,
+        11.39
+      ],
+      "threshold150": [
+        0.913,
+        1.118,
+        1.93,
+        2.155,
+        2.99,
+        3.17,
+        3.991,
+        4.208,
+        5.226,
+        6.042,
+        6.246,
+        7.036,
+        7.28,
+        8.076,
+        9.092,
+        9.317,
+        10.129,
+        10.353,
+        11.195,
+        11.39
+      ],
+      "quiet40_threshold150": [
+        0.913,
+        1.118,
+        1.93,
+        2.155,
+        2.99,
+        3.17,
+        3.991,
+        4.208,
+        5.226,
+        6.042,
+        6.246,
+        7.036,
+        7.28,
+        8.076,
+        9.092,
+        9.317,
+        10.129,
+        10.353,
+        11.195,
+        11.39
+      ]
+    },
+    "bursts": [
+      {
+        "start_s": 0.484,
+        "end_s": 1.098,
+        "accepted_times": [
+          1.118
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 1.89,
+        "end_s": 2.135,
+        "accepted_times": [
+          1.93,
+          2.155
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 2.925,
+        "end_s": 3.15,
+        "accepted_times": [
+          2.99,
+          3.17
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 3.947,
+        "end_s": 4.186,
+        "accepted_times": [
+          3.991,
+          4.208
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 4.981,
+        "end_s": 5.206,
+        "accepted_times": [
+          5.226
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 6.002,
+        "end_s": 6.221,
+        "accepted_times": [
+          6.042,
+          6.246
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 7.016,
+        "end_s": 7.27,
+        "accepted_times": [
+          7.036,
+          7.28
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 8.056,
+        "end_s": 8.276,
+        "accepted_times": [
+          8.076
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 9.072,
+        "end_s": 9.297,
+        "accepted_times": [
+          9.092,
+          9.317
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 10.089,
+        "end_s": 10.338,
+        "accepted_times": [
+          10.129,
+          10.353
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 11.145,
+        "end_s": 11.37,
+        "accepted_times": [
+          11.195,
+          11.39
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      }
+    ],
+    "magnitude_deviation_quantiles": [
+      0.0299054237715477,
+      0.1000684140377249,
+      0.8310443548507952,
+      1.5212819523011234
+    ],
+    "vector_residual_quantiles": [
+      0.022230560887039275,
+      0.2615537341955244,
+      1.0701998067277927,
+      2.242448171883917
+    ]
+  },
+  {
+    "file": "fliptick-20261210_210508_c87df406.csv",
+    "sha256": "d0903dd177392abf0da453d65dbf5b3aa0bf0d5be4eede69bf215067cdff9f8c",
+    "note": "指甲\n",
+    "samples": 729,
+    "duration_s": 14.817,
+    "hz": 49.132752918944455,
+    "sequence_gaps": 0,
+    "queue_drops": 0,
+    "max_gap_ms": 34.0,
+    "missing": 0,
+    "errors": {
+      "sensor_errors": 0.0,
+      "oled_errors": 0.0
+    },
+    "initial": {
+      "state": "Clock",
+      "change": "CancelFinished",
+      "face": 5,
+      "tap_threshold_mg": 250,
+      "activity_sensitivity": 50
+    },
+    "tap_times": [
+      2.708,
+      3.724,
+      4.966,
+      5.086,
+      6.166,
+      6.327,
+      7.65,
+      8.649,
+      8.789,
+      9.766,
+      10.948,
+      12.33,
+      13.205,
+      13.428
+    ],
+    "valid_pairs": [
+      {
+        "first_ms": 501538.0,
+        "second_ms": 501738.0,
+        "interval_ms": 200.0,
+        "output_elapsed_s": 5.086
+      },
+      {
+        "first_ms": 502754.0,
+        "second_ms": 502959.0,
+        "interval_ms": 205.0,
+        "output_elapsed_s": 6.327
+      },
+      {
+        "first_ms": 505216.0,
+        "second_ms": 505421.0,
+        "interval_ms": 205.0,
+        "output_elapsed_s": 8.789
+      },
+      {
+        "first_ms": 509837.0,
+        "second_ms": 510059.0,
+        "interval_ms": 222.0,
+        "output_elapsed_s": 13.428
+      }
+    ],
+    "sound_changes": [
+      5.086,
+      6.327,
+      8.789,
+      13.428
+    ],
+    "shake_times": [],
+    "current": {
+      "times": [
+        2.708,
+        3.724,
+        4.966,
+        5.086,
+        6.166,
+        6.327,
+        7.65,
+        8.649,
+        8.789,
+        9.766,
+        10.948,
+        12.33,
+        13.205,
+        13.428
+      ],
+      "reasons": {
+        "no_prequiet": 14,
+        "pulse_start": 15,
+        "accepted": 14,
+        "direction_reject": 1
+      },
+      "trace": [
+        {
+          "t": 1.336,
+          "reason": "no_prequiet",
+          "quiet_ms": 34.0,
+          "since_tap": null
+        },
+        {
+          "t": 1.507,
+          "reason": "no_prequiet",
+          "quiet_ms": 20.0,
+          "since_tap": null
+        },
+        {
+          "t": 1.527,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": null
+        },
+        {
+          "t": 2.462,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": null
+        },
+        {
+          "t": 2.482,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": null
+        },
+        {
+          "t": 2.648,
+          "reason": "pulse_start",
+          "quiet_ms": 126.0,
+          "since_tap": null
+        },
+        {
+          "t": 2.708,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.664,
+          "reason": "pulse_start",
+          "quiet_ms": 956.0,
+          "since_tap": 1016.0
+        },
+        {
+          "t": 3.724,
+          "reason": "accepted"
+        },
+        {
+          "t": 3.91,
+          "reason": "no_prequiet",
+          "quiet_ms": 25.0,
+          "since_tap": 246.0
+        },
+        {
+          "t": 3.93,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 266.0
+        },
+        {
+          "t": 4.866,
+          "reason": "pulse_start",
+          "quiet_ms": 916.0,
+          "since_tap": 1202.0
+        },
+        {
+          "t": 4.966,
+          "reason": "accepted"
+        },
+        {
+          "t": 5.066,
+          "reason": "pulse_start",
+          "quiet_ms": 100.0,
+          "since_tap": 200.0
+        },
+        {
+          "t": 5.086,
+          "reason": "accepted"
+        },
+        {
+          "t": 5.107,
+          "reason": "no_prequiet",
+          "quiet_ms": 21.0,
+          "since_tap": 41.0
+        },
+        {
+          "t": 6.082,
+          "reason": "pulse_start",
+          "quiet_ms": 955.0,
+          "since_tap": 1016.0
+        },
+        {
+          "t": 6.166,
+          "reason": "accepted"
+        },
+        {
+          "t": 6.287,
+          "reason": "pulse_start",
+          "quiet_ms": 121.0,
+          "since_tap": 205.0
+        },
+        {
+          "t": 6.327,
+          "reason": "accepted"
+        },
+        {
+          "t": 7.389,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 1102.0
+        },
+        {
+          "t": 7.405,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 1118.0
+        },
+        {
+          "t": 7.57,
+          "reason": "pulse_start",
+          "quiet_ms": 120.0,
+          "since_tap": 1283.0
+        },
+        {
+          "t": 7.65,
+          "reason": "accepted"
+        },
+        {
+          "t": 8.544,
+          "reason": "pulse_start",
+          "quiet_ms": 894.0,
+          "since_tap": 974.0
+        },
+        {
+          "t": 8.649,
+          "reason": "accepted"
+        },
+        {
+          "t": 8.749,
+          "reason": "pulse_start",
+          "quiet_ms": 100.0,
+          "since_tap": 205.0
+        },
+        {
+          "t": 8.789,
+          "reason": "accepted"
+        },
+        {
+          "t": 9.666,
+          "reason": "pulse_start",
+          "quiet_ms": 877.0,
+          "since_tap": 917.0
+        },
+        {
+          "t": 9.766,
+          "reason": "accepted"
+        },
+        {
+          "t": 9.929,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 263.0
+        },
+        {
+          "t": 10.843,
+          "reason": "pulse_start",
+          "quiet_ms": 854.0,
+          "since_tap": 1177.0
+        },
+        {
+          "t": 10.948,
+          "reason": "accepted"
+        },
+        {
+          "t": 11.068,
+          "reason": "pulse_start",
+          "quiet_ms": 120.0,
+          "since_tap": 225.0
+        },
+        {
+          "t": 11.088,
+          "reason": "direction_reject"
+        },
+        {
+          "t": 11.108,
+          "reason": "no_prequiet",
+          "quiet_ms": 20.0,
+          "since_tap": 265.0
+        },
+        {
+          "t": 12.065,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 1222.0
+        },
+        {
+          "t": 12.085,
+          "reason": "no_prequiet",
+          "quiet_ms": 0,
+          "since_tap": 1242.0
+        },
+        {
+          "t": 12.25,
+          "reason": "pulse_start",
+          "quiet_ms": 125.0,
+          "since_tap": 1407.0
+        },
+        {
+          "t": 12.33,
+          "reason": "accepted"
+        },
+        {
+          "t": 13.165,
+          "reason": "pulse_start",
+          "quiet_ms": 835.0,
+          "since_tap": 915.0
+        },
+        {
+          "t": 13.205,
+          "reason": "accepted"
+        },
+        {
+          "t": 13.387,
+          "reason": "pulse_start",
+          "quiet_ms": 182.0,
+          "since_tap": 222.0
+        },
+        {
+          "t": 13.428,
+          "reason": "accepted"
+        }
+      ]
+    },
+    "variants": {
+      "quiet40": [
+        2.708,
+        3.724,
+        4.966,
+        5.086,
+        6.166,
+        6.327,
+        7.65,
+        8.649,
+        8.789,
+        9.766,
+        10.948,
+        12.33,
+        13.205,
+        13.428
+      ],
+      "quiet20": [
+        2.708,
+        3.724,
+        4.966,
+        5.086,
+        6.166,
+        6.327,
+        7.65,
+        8.649,
+        8.789,
+        9.766,
+        10.948,
+        11.148,
+        12.33,
+        13.205,
+        13.428
+      ],
+      "threshold150": [
+        2.522,
+        2.708,
+        3.724,
+        4.966,
+        5.086,
+        6.166,
+        6.327,
+        7.45,
+        7.65,
+        8.649,
+        8.789,
+        9.766,
+        10.948,
+        12.33,
+        13.205,
+        13.428
+      ],
+      "quiet40_threshold150": [
+        2.522,
+        2.708,
+        3.724,
+        4.966,
+        5.086,
+        6.166,
+        6.327,
+        7.45,
+        7.65,
+        8.649,
+        8.789,
+        9.766,
+        10.948,
+        12.33,
+        13.205,
+        13.428
+      ]
+    },
+    "bursts": [
+      {
+        "start_s": 1.336,
+        "end_s": 1.567,
+        "accepted_times": [],
+        "reasons": {
+          "no_prequiet": 3
+        }
+      },
+      {
+        "start_s": 2.442,
+        "end_s": 2.688,
+        "accepted_times": [
+          2.708
+        ],
+        "reasons": {
+          "no_prequiet": 2,
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 3.664,
+        "end_s": 3.93,
+        "accepted_times": [
+          3.724
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1,
+          "no_prequiet": 2
+        }
+      },
+      {
+        "start_s": 4.866,
+        "end_s": 5.107,
+        "accepted_times": [
+          4.966,
+          5.086
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2,
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 6.082,
+        "end_s": 6.307,
+        "accepted_times": [
+          6.166,
+          6.327
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 7.364,
+        "end_s": 7.63,
+        "accepted_times": [
+          7.65
+        ],
+        "reasons": {
+          "no_prequiet": 2,
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 8.544,
+        "end_s": 8.769,
+        "accepted_times": [
+          8.649,
+          8.789
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      },
+      {
+        "start_s": 9.666,
+        "end_s": 9.929,
+        "accepted_times": [
+          9.766
+        ],
+        "reasons": {
+          "pulse_start": 1,
+          "accepted": 1,
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 10.843,
+        "end_s": 11.128,
+        "accepted_times": [
+          10.948
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 1,
+          "direction_reject": 1,
+          "no_prequiet": 1
+        }
+      },
+      {
+        "start_s": 12.045,
+        "end_s": 12.31,
+        "accepted_times": [
+          12.33
+        ],
+        "reasons": {
+          "no_prequiet": 2,
+          "pulse_start": 1,
+          "accepted": 1
+        }
+      },
+      {
+        "start_s": 13.165,
+        "end_s": 13.407,
+        "accepted_times": [
+          13.205,
+          13.428
+        ],
+        "reasons": {
+          "pulse_start": 2,
+          "accepted": 2
+        }
+      }
+    ],
+    "magnitude_deviation_quantiles": [
+      0.03159039823369669,
+      0.34578046177036525,
+      0.819130755673078,
+      1.228641079504127
+    ],
+    "vector_residual_quantiles": [
+      0.027403343180984484,
+      0.6161524002898504,
+      1.4576517475124198,
+      2.4349060787881087
+    ]
+  }
+]

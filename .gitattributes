@@ -1,0 +1,3 @@
+# Preserve the byte hashes recorded by the motion-data regression reports.
+/docs/datas/2026-12-10/*.csv -text
+/software/fliptick-lab/captures/**/packets.jsonl -text
