@@ -107,14 +107,55 @@ void MotionLayout::ring(float start,float end) {
                 composed_[((iy+dy)/8)*128+ix+dx]|=1<<((iy+dy)%8);
     }
 }
+void MotionLayout::updatePause(Page page, bool fresh, bool portrait, TimeMs now) {
+    const bool paused = page == Page::Paused;
+    const float target = paused ? 1 : 0;
+    if (fresh || (page != Page::Countdown && !paused)) {
+        pauseMoving_ = false;
+        pauseDigits_ = {target};
+        pauseIcon_ = target;
+        return;
+    }
+    auto digitsAt = [&](float goal, TimeMs age) {
+        const float digitTravel = pausePortrait_ ? 14 : 8;
+        const float scale = clamp(goal-pauseDigitsFrom_.position, -1, 1) / digitTravel;
+        return rebound::sample(pauseDigitsFrom_, goal, scale*rebound::firstPixels(pausePortrait_),
+                               scale*rebound::secondPixels(pausePortrait_), rebound::kDigitRiseMs, pausePortrait_, age);
+    };
+    if ((paused && page_ == Page::Countdown) || (page == Page::Countdown && page_ == Page::Paused)) {
+        if (pauseMoving_) pauseDigits_ = digitsAt(page_ == Page::Paused ? 1 : 0, now-pauseMotionAt_);
+        pauseDigitsFrom_ = pauseDigits_;
+        pausePortrait_ = portrait;
+        pauseMotionAt_ = now;
+        pauseMoving_ = true;
+        pauseIconFrom_ = pauseIcon_;
+    }
+    if (!pauseMoving_) return;
+    const TimeMs elapsed = now - pauseMotionAt_;
+    constexpr unsigned exitMs = 400;
+    pauseDigits_ = digitsAt(target, elapsed);
+    unsigned iconMs = exitMs;
+    if (paused) {
+        const float travel = pausePortrait_ ? 28 : 19; // Logical bottom edge to the top of the bars.
+        const float scale = (1-pauseIconFrom_) / travel;
+        pauseIcon_ = rebound::sample({pauseIconFrom_}, 1, scale*rebound::firstPixels(pausePortrait_),
+                                     scale*rebound::secondPixels(pausePortrait_), rebound::kEntryRiseMs,
+                                     pausePortrait_, elapsed).position;
+        iconMs = rebound::duration(rebound::kEntryRiseMs, pausePortrait_);
+    } else {
+        pauseIcon_ = mix(pauseIconFrom_, 0, easing::easeOutCubic(easing::progress(elapsed, exitMs)));
+    }
+    pauseMoving_ = elapsed < max(rebound::duration(rebound::kDigitRiseMs, pausePortrait_), iconMs);
+}
 bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     const uint8_t family=m.page==Page::Clock?1:
         (m.page==Page::Countdown||m.page==Page::Ready||m.page==Page::Paused?2:0);
     if(!family){reset();return false;}
     const unsigned rotation=unsigned(m.device.rotation);
-    const bool portrait=rotation&1,paused=m.page==Page::Paused;
+    const bool portrait=rotation&1;
     const int logicalWidth=portrait?64:128;
     const bool fresh=!initialized_ || family_!=family || !animate;
+    updatePause(m.page, fresh, portrait, now);
     char first[8]="--",second[8]="--",date[16]="--/--";
     const char* weekday="---";
     int64_t value=m.remainingSeconds;
@@ -147,7 +188,7 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     const int ascent=d.getAscent(),height=d.getAscent()-d.getDescent()+1;
     char full[20];snprintf(full,sizeof(full),"%s:%s",first,second);
     const int leftWidth=d.getStrWidth(first),colonWidth=d.getStrWidth(":"),textWidth=d.getStrWidth(full);
-    const int baseline=portrait?(family==1?53:paused?45:59):(paused?35:43);
+    const int baseline=portrait?(family==1?53:59):43;
     Pose target[kNodes];
     auto pose=[&](int id,float x,float y,int w,int h,float alpha=1) {
         x+=(w-1)*.5f;y+=(h-1)*.5f;physical(x,y,rotation);
@@ -226,7 +267,7 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     small(15,weekday,portrait?16:10,family==1?1:0);
     small(16,date,portrait?119:61,family==1?1:0);
     small(17,"READY",portrait?19:13,m.page==Page::Ready?1:0);
-    pose(18,logicalWidth/2-7,portrait?100:45,14,10,paused?1:0);
+    pose(18,logicalWidth/2-7,portrait?100:45,14,10);
     const float remaining=m.device.durationMs?clamp(float(m.device.remainingMs)/m.device.durationMs,0,1)*perimeter:0;
     if(fresh) {
         for(int i=0;i<kNodes;++i)from_[i]=to_[i]=current_[i]=target[i];
@@ -288,17 +329,27 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     rolling_=false;for(const auto& digit:digits_)rolling_|=digit.moving;
     initialized_=true;family_=family;rotation_=rotation;page_=m.page;previousValue_=value;previousValid_=valid;
     firstLength_=strlen(first);secondLength_=strlen(second);
-    if(!turning_&&!rolling_)return false;
+    if(!turning_&&!rolling_&&!pauseMoving_)return false;
+    // Apply pause displacement in the glyph's local vertical direction after
+    // composing its turn. Keep unshifted poses for continuous turn retargeting.
+    auto shiftDown=[](Pose p,float landscape,float portrait,float amount) {
+        if (amount==0) return p;
+        const float s=sinf(p.angle),c=cosf(p.angle);
+        const float distance=mix(landscape,portrait,s*s)*amount;
+        p.x-=s*distance;p.y+=c*distance;
+        return p;
+    };
     memset(composed_,0,sizeof(composed_));
     if(family==2)ring(arcStart_,arcEnd_);
     for(int i=0;i<2*kDigits;++i)if(digits_[i].value) {
-        digitImage(digits_[i],now,direction,bitmap);blit(bitmap,digits_[i].width,digits_[i].height,current_[i]);
+        digitImage(digits_[i],now,direction,bitmap);
+        blit(bitmap,digits_[i].width,digits_[i].height,shiftDown(current_[i],-8,-14,pauseDigits_.position));
         if(cooperate_)cooperate_(context_);
     }
     // Quantize visibility in LOCAL pixel order, never with a screen-space
     // dither mask: rotation must not make isolated specks pop in/out.
     d.setFont(font);w=d.getStrWidth(":")+2;h=height;
-    const auto& colon=current_[14];
+    const Pose colon=shiftDown(current_[14],-8,-14,pauseDigits_.position);
     const int count=int(clamp(floorf(colon.alpha*4+.5f),0,4));
     const bool compact=font==u8g2_font_logisoso16_tn;
     const float c=cosf(colon.angle),s=sinf(colon.angle);
@@ -325,7 +376,7 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     glyph(d,"READY",u8g2_font_5x7_tf,bitmap,w,h);fit(current_[17]);blit(bitmap,w,h,current_[17]);
     memset(bitmap,0,32);
     for(int y=0;y<10;++y)for(int x=0;x<14;++x)if(x<4||x>=10)set(bitmap,x,y,14);
-    blit(bitmap,14,10,current_[18]);
+    if (pauseIcon_ > 0) blit(bitmap,14,10,shiftDown(current_[18],19,28,1-pauseIcon_));
     memcpy(d.getBufferPtr(),composed_,sizeof(composed_));return true;
 }
 }

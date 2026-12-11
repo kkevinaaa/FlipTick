@@ -52,9 +52,11 @@ private:
     void thickLine(int x0, int y0, int x1, int y1);
     void progress(uint32_t remainingMs, uint32_t durationMs);
     void renderCancellation(TimeMs now);
+    void renderCompletion(TimeMs elapsed, bool portrait);
     U8G2_SSD1306_128X64_NONAME_F_HW_I2C display_{U8G2_R0, U8X8_PIN_NONE};
     SerialUiBackend diagnostics_;
     UiModel model_;
+    float cancelledPauseIcon_ = 0, cancelledPauseText_ = 0;
     TimeMs nextFrameAt_ = 0;
     uint32_t writeMs_ = 0;
     uint32_t renderUs_=0;

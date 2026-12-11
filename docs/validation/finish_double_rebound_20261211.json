@@ -1,0 +1,367 @@
+{
+  "source": "MCU OLED writes, simulated 2 s countdown",
+  "i2c_errors": 0,
+  "frames": [
+    {
+      "rotation": 0,
+      "completion_frames": 26,
+      "counter_overshoot_px": 1,
+      "text_offset_px_by_ms": [
+        [
+          495,
+          10
+        ],
+        [
+          528,
+          7
+        ],
+        [
+          561,
+          4
+        ],
+        [
+          594,
+          2
+        ],
+        [
+          627,
+          -1
+        ],
+        [
+          660,
+          -2
+        ],
+        [
+          693,
+          -3
+        ],
+        [
+          759,
+          -2
+        ],
+        [
+          792,
+          -2
+        ],
+        [
+          825,
+          -1
+        ],
+        [
+          858,
+          0
+        ],
+        [
+          891,
+          1
+        ],
+        [
+          924,
+          1
+        ],
+        [
+          957,
+          1
+        ],
+        [
+          990,
+          0
+        ],
+        [
+          1023,
+          0
+        ]
+      ],
+      "final_matches_static": true,
+      "pixel_counts_during_fade": [
+        616,
+        591,
+        546,
+        459,
+        366,
+        282,
+        197,
+        104,
+        37,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 3,
+      "first_frame_ms": 0,
+      "last_frame_ms": 1023
+    },
+    {
+      "rotation": 1,
+      "completion_frames": 27,
+      "counter_overshoot_px": 2,
+      "text_offset_px_by_ms": [
+        [
+          495,
+          15
+        ],
+        [
+          528,
+          11
+        ],
+        [
+          561,
+          6
+        ],
+        [
+          594,
+          2
+        ],
+        [
+          627,
+          -2
+        ],
+        [
+          660,
+          -4
+        ],
+        [
+          693,
+          -5
+        ],
+        [
+          759,
+          -4
+        ],
+        [
+          792,
+          -3
+        ],
+        [
+          825,
+          -2
+        ],
+        [
+          858,
+          -1
+        ],
+        [
+          891,
+          1
+        ],
+        [
+          925,
+          2
+        ],
+        [
+          958,
+          2
+        ],
+        [
+          991,
+          2
+        ],
+        [
+          1024,
+          1
+        ],
+        [
+          1090,
+          0
+        ]
+      ],
+      "final_matches_static": true,
+      "pixel_counts_during_fade": [
+        608,
+        588,
+        538,
+        452,
+        360,
+        280,
+        194,
+        102,
+        32,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 5,
+      "first_frame_ms": 0,
+      "last_frame_ms": 1090
+    },
+    {
+      "rotation": 2,
+      "completion_frames": 26,
+      "counter_overshoot_px": 1,
+      "text_offset_px_by_ms": [
+        [
+          496,
+          10
+        ],
+        [
+          529,
+          7
+        ],
+        [
+          562,
+          4
+        ],
+        [
+          595,
+          2
+        ],
+        [
+          628,
+          -1
+        ],
+        [
+          661,
+          -2
+        ],
+        [
+          694,
+          -3
+        ],
+        [
+          761,
+          -2
+        ],
+        [
+          794,
+          -1
+        ],
+        [
+          827,
+          0
+        ],
+        [
+          860,
+          0
+        ],
+        [
+          893,
+          1
+        ],
+        [
+          926,
+          1
+        ],
+        [
+          959,
+          1
+        ],
+        [
+          992,
+          0
+        ],
+        [
+          1025,
+          0
+        ]
+      ],
+      "final_matches_static": true,
+      "pixel_counts_during_fade": [
+        616,
+        591,
+        546,
+        459,
+        366,
+        282,
+        197,
+        104,
+        37,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 3,
+      "first_frame_ms": 0,
+      "last_frame_ms": 1025
+    },
+    {
+      "rotation": 3,
+      "completion_frames": 27,
+      "counter_overshoot_px": 2,
+      "text_offset_px_by_ms": [
+        [
+          496,
+          15
+        ],
+        [
+          529,
+          10
+        ],
+        [
+          566,
+          5
+        ],
+        [
+          599,
+          1
+        ],
+        [
+          632,
+          -2
+        ],
+        [
+          665,
+          -4
+        ],
+        [
+          698,
+          -5
+        ],
+        [
+          764,
+          -4
+        ],
+        [
+          797,
+          -3
+        ],
+        [
+          830,
+          -2
+        ],
+        [
+          863,
+          0
+        ],
+        [
+          896,
+          1
+        ],
+        [
+          929,
+          2
+        ],
+        [
+          962,
+          2
+        ],
+        [
+          995,
+          2
+        ],
+        [
+          1028,
+          1
+        ],
+        [
+          1061,
+          0
+        ]
+      ],
+      "final_matches_static": true,
+      "pixel_counts_during_fade": [
+        608,
+        588,
+        538,
+        448,
+        360,
+        280,
+        190,
+        102,
+        32,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 5,
+      "first_frame_ms": 0,
+      "last_frame_ms": 1061
+    }
+  ],
+  "raw": "tmp/ui_double_rebound_20261211/result.json"
+}

@@ -12,7 +12,7 @@ import time
 from run_shared_bus_bench import api, upload, open_port, restore
 
 
-def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False):
+def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,finish_only=False,pause_only=False):
     out.mkdir(parents=True,exist_ok=True)
     before=api('/api/state?after=999999999')
     assert before['connected'] and not before['stale'] and before['state']['state']=='Clock'
@@ -85,6 +85,66 @@ def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False)
         def epoch(hour,minute,second):
             return int(datetime(2026,12,11,hour,minute,second,tzinfo=timezone(timedelta(hours=8))).timestamp())
         time.sleep(.6);cmd('hello');cmd('mode',value='sim');cmd('sleep',idle_seconds=60)
+        if pause_only:
+            side=[0,1,0]
+            up=[0,0,1]
+            def pose(vector):
+                cmd('vector',value=vector)
+            for rotation in range(4):
+                cmd('mode',value='sim')
+                cmd('ui_duration',seconds=59)
+                pose(side)
+                wait(lambda s:s['state']=='Ready')
+                cmd('ui_rotate',value=rotation)
+                wait(lambda s:s['state']=='Countdown')
+                trace(f'pause_{rotation}',lambda:pose(up),1.75)
+                paused=wait(lambda s:s['state']=='Paused')
+                held=wait(lambda s:s['state']=='Paused' and s['ms']>=paused['ms']+220)
+                assert held['remaining_ms']==paused['remaining_ms']
+                resume=trace(f'resume_{rotation}',lambda:pose(side),1.65)
+                running=wait(lambda s:s['state']=='Countdown')
+                resumed_at=running['ms']+running['remaining_ms']-paused['remaining_ms']
+                first_resume=next(f['ms'] for f in resume if f['page']==2)
+                assert abs(resumed_at-first_resume)<=50
+                later=wait(lambda s:s['state']=='Countdown' and s['ms']>=running['ms']+220)
+                assert abs((later['remaining_ms']+later['ms'])-(running['remaining_ms']+running['ms']))<=1
+                checks.append(dict(rotation=rotation,frozen_ms=paused['remaining_ms'],
+                                   resumed_ms=running['remaining_ms']))
+            cmd('ui_rotate',value=0)
+            pose(up)
+            wait(lambda s:s['state']=='Paused')
+            # Keep the 32-frame cache centred on the reversal itself.
+            frames=trace('pause_reverse_during_turn',lambda:pose(side),1.15)
+            assert any(f['page']==3 for f in frames) and any(f['turning'] for f in frames)
+            assert any(f['page']==2 for f in frames[1+next(i for i,f in enumerate(frames) if f['page']==3):])
+            wait(lambda s:s['state']=='Countdown' and not s['ui_turning'])
+            assert all(s['i2c_errors']==0 for s in packets if s.get('type')=='state')
+            pause_result='pause.json' if finish_only else 'result.json'
+            (out/pause_result).write_text(json.dumps(dict(checks=checks,frames=framesets,i2c_errors=0)))
+            if not finish_only:
+                return
+            checks.clear()
+            framesets.clear()
+        if finish_only:
+            for rotation in range(4):
+                cmd('mode', value='sim')
+                cmd('ui_duration', seconds=2)
+                cmd('vector', value=[0,1,0])
+                wait(lambda s: s['state']=='Ready')
+                cmd('ui_rotate', value=rotation)
+                countdown=wait(lambda s: s['state']=='Countdown')
+                time.sleep(max(0,(countdown['remaining_ms']-170)/1000))
+                frames=trace('finish_'+str(rotation), lambda: None, 1.5)
+                alarm=wait(lambda s: s['state']=='Alarm')
+                entry=[f for f in frames if f['page']==4]
+                assert len(entry)>=10 and all(f['rotation']==rotation for f in entry)
+                assert alarm['remaining_ms']==0 and alarm['display_on']
+                checks.append(dict(rotation=rotation, frames=len(entry),
+                                   deadline_ms=alarm['ms']-alarm['alarm_elapsed_ms']))
+            states=[s for s in packets if s.get('type')=='state']
+            assert all(s['i2c_errors']==0 for s in states)
+            (out/'result.json').write_text(json.dumps(dict(checks=checks,frames=framesets,i2c_errors=0)))
+            return
         if ready_only:
             cmd('ui_presets');cmd('ui_rotate',value=0);cmd('vector',value=[0,1,0])
             wait(lambda s:s['state']=='Ready' and s['duration_ms']==300000)
@@ -260,4 +320,6 @@ if __name__=='__main__':
     parser.add_argument('--cancel-only',action='store_true')
     parser.add_argument('--lock-only',action='store_true')
     parser.add_argument('--ready-only',action='store_true')
-    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only)
+    parser.add_argument('--finish-only',action='store_true')
+    parser.add_argument('--pause-only',action='store_true')
+    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only,args.finish_only,args.pause_only)

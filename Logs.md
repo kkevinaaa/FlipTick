@@ -238,3 +238,11 @@ MCU模拟输入复现：Settings息屏后，独立shake事件在唤醒隔离中�
 数字单步滚轮改为easeOutQuart，Ready多格滚动、布局换向和取消进度归零改为easeInOutQuart；条带换向保留easeOutBack。数字末段叠加最多2px回弹，Ready不按滚动跨度放大，越过终点后只绘制目标字形；透明度、原地冒号及取消归零不回弹。用户认可数字滚动，反馈520ms布局回弹时间和幅度偏小；布局调整为760ms、6%末段脉冲，90°换向实际峰值约越位4.2°，用户确认保留。数字仍220ms，Ready约520–700ms。
 
 纯Quart、520ms回弹版和最终760ms版分别保存证据。最终版11项MCU检查覆盖四方向、进位/借位重叠、中途改向、暂停、唤醒、校时、100→99分钟及到零打断，截止时间保持，I²C错误0。Ready检查含5→60、60→10、10→25和快速改选，补采收尾帧，最终按完整所选时长启动。见[纯Quart](docs/validation/quart_20261211.json)、[数字回弹](docs/validation/quart_rebound_20261211.json)及[最终换向](docs/validation/quart_rebound_760_20261211.json)。
+
+### 倒计时归零到完成页
+
+归零数字停留150ms后用320ms网点渐隐。首版文字四次缓入400ms，用户反馈回弹生硬，竖屏连续上移8、7px后骤停。第二版改为560ms飞入，峰值处平滑折返；对勾在归零后610ms起笔，用540ms五次缓入缓出绘完。本轮文字回程增加一次反向越位，和暂停图标共用曲线。四方向发送帧测得横屏两次越位3／1px、竖屏5／2px，终帧与静态完成页逐像素一致。见[首版](docs/validation/finish_fade_20261211.json)、[单次过冲](docs/validation/finish_smooth_20261211.json)及[两次过冲验证](docs/validation/finish_double_rebound_20261211.json)。
+
+### 暂停与恢复
+
+首版数字用400ms二次缓入缓出，用户反馈加减速不明显。横屏8px行程，实际每次只移1px，首次位移后连续7次间隔约33ms。新版数字470ms抵达第一峰，完成文字与暂停图标560ms抵达第一峰。三者静止起步的速度按时间四次方起增，横屏先越位3px、回程越位1px，竖屏分别5px、2px，再回到落点。两峰间隔横屏200ms、竖屏250ms，最后回落150／180ms。数字中途改向保留原位置、速度与加速度；暂停图标退出400ms easeOutCubic。用户认可本轮两次过冲的效果。四方向上板验证测得上述两级幅度，提前恢复及倒计时期限核对通过，I²C错误0。见[首版](docs/validation/pause_motion_20261211.json)及[新版验证](docs/validation/pause_double_rebound_20261211.json)。

@@ -1,0 +1,57 @@
+{
+  "raw": "tmp/pause_motion_20261211/result.json",
+  "checks": [
+    {
+      "rotation": 0,
+      "entry_frames": 21,
+      "exit_frames": 20,
+      "digit_shift_px": 8,
+      "icon_peak_px": 3
+    },
+    {
+      "rotation": 1,
+      "entry_frames": 24,
+      "exit_frames": 20,
+      "digit_shift_px": 14,
+      "icon_peak_px": 5
+    },
+    {
+      "rotation": 2,
+      "entry_frames": 22,
+      "exit_frames": 21,
+      "digit_shift_px": 8,
+      "icon_peak_px": 3
+    },
+    {
+      "rotation": 3,
+      "entry_frames": 23,
+      "exit_frames": 18,
+      "digit_shift_px": 14,
+      "icon_peak_px": 5
+    }
+  ],
+  "timers": [
+    {
+      "rotation": 0,
+      "frozen_ms": 58445,
+      "resumed_ms": 56878
+    },
+    {
+      "rotation": 1,
+      "frozen_ms": 58425,
+      "resumed_ms": 56899
+    },
+    {
+      "rotation": 2,
+      "frozen_ms": 58449,
+      "resumed_ms": 56895
+    },
+    {
+      "rotation": 3,
+      "frozen_ms": 58450,
+      "resumed_ms": 57095
+    }
+  ],
+  "retarget_during_turn": true,
+  "i2c_errors": 0
+}

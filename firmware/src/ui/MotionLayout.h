@@ -2,6 +2,7 @@
 #include "../config/BuildConfig.h"
 #if FLIPTICK_OLED
 #include "UiBackend.h"
+#include "ReboundMotion.h"
 #include <U8g2lib.h>
 
 namespace fliptick {
@@ -10,10 +11,13 @@ namespace fliptick {
 class MotionLayout {
 public:
     static constexpr uint16_t kTurnMs = 760, kRollMs = 220;
-    void reset() { initialized_=turning_=rolling_=false; }
+    void reset() { initialized_=turning_=rolling_=pauseMoving_=false; }
     bool render(U8G2& display,const UiModel& model,TimeMs now,bool animate);
     bool turning() const { return turning_; }
     bool rolling() const { return rolling_; }
+    bool pauseMoving() const { return pauseMoving_; }
+    float pauseIconPosition() const { return pauseIcon_; }
+    float pauseTextPosition() const { return pauseDigits_.position; }
     uint32_t turns() const { return turns_; }
     float arcLength() const { return arcEnd_-arcStart_; }
     float turnFraction() const { return fraction_; }
@@ -30,6 +34,11 @@ private:
         TimeMs started=0; bool moving=false;
         bool strip=false;uint8_t steps=1,base=0;int8_t direction=1;uint16_t duration=kRollMs;
     } digits_[2*kDigits];
+    void updatePause(Page page, bool fresh, bool portrait, TimeMs now);
+    rebound::Sample pauseDigits_, pauseDigitsFrom_;
+    TimeMs pauseMotionAt_ = 0;
+    bool pauseMoving_ = false, pausePortrait_ = false;
+    float pauseIcon_ = 0, pauseIconFrom_ = 0;
     Pose from_[kNodes],to_[kNodes],current_[kNodes];
     uint8_t composed_[1024]={};
     bool initialized_=false,turning_=false,rolling_=false;

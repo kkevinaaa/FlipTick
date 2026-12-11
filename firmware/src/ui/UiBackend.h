@@ -12,6 +12,7 @@ struct UiModel {
     Page page = Page::Clock;
     Snapshot device;
     ClockReading clock;
+    TimeMs completionStartedAt = 0;
     uint32_t remainingSeconds = 0;
     uint16_t progressPermille = 0; // Elapsed fraction, 0..1000.
 };

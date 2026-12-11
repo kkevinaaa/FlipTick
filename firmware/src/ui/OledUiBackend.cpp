@@ -1,6 +1,7 @@
 #include "OledUiBackend.h"
 #include "ColonPixels.h"
 #include "Easing.h"
+#include "ReboundMotion.h"
 #if FLIPTICK_OLED
 #include "../config/BoardConfig.h"
 #include <Wire.h>
@@ -13,6 +14,15 @@
 namespace fliptick {
 namespace {
 uint32_t oledErrors = 0;
+constexpr unsigned kZeroHoldMs = 150, kZeroFadeMs = 320;
+constexpr unsigned kCheckStartMs = kZeroHoldMs + 460;
+constexpr unsigned kCheckDrawMs = 540;
+constexpr unsigned kCompletionEntryMs = kCheckStartMs + kCheckDrawMs;
+
+float phase(TimeMs elapsed, unsigned start, unsigned duration) {
+    if (elapsed <= start) return 0;
+    return elapsed >= start + duration ? 1.0f : float(elapsed - start) / duration;
+}
 uint8_t checkedBytes(u8x8_t*, uint8_t message, uint8_t count, void* data) {
     switch (message) {
     case U8X8_MSG_BYTE_INIT: return 1;
@@ -64,6 +74,12 @@ void OledUiBackend::showPage(Page page, Animation animation) {
     dirty_ = true; // Cancellation uses its absolute business timestamp, never restarts here.
 }
 void OledUiBackend::updateModel(const UiModel& model) {
+    if (model.page == Page::Cancelled && model_.page != Page::Cancelled) {
+        const bool fromTimer = visible_ && frameValid_ &&
+            (model_.page == Page::Countdown || model_.page == Page::Paused);
+        cancelledPauseIcon_ = fromTimer ? motionLayout_.pauseIconPosition() : float(model.device.cancelledFromPause);
+        cancelledPauseText_ = fromTimer ? motionLayout_.pauseTextPosition() : float(model.device.cancelledFromPause);
+    }
     if(model.device.rotation!=model_.device.rotation || model.page!=model_.page)nextFrameAt_=0;
     model_ = model;
     diagnostics_.updateModel(model);
@@ -167,8 +183,7 @@ void OledUiBackend::renderCancellation(TimeMs now) {
         const uint32_t value=(model_.device.cancelledRemainingMs+999)/1000;
         snprintf(minutes,sizeof(minutes),"%02lu",(unsigned long)(value/60));
         snprintf(seconds,sizeof(seconds),"%02lu",(unsigned long)(value%60));
-        timeText(minutes,seconds,portrait?(model_.device.cancelledFromPause?45:59):
-            (model_.device.cancelledFromPause?35:43),true);
+        timeText(minutes,seconds,lroundf((portrait?59:43)-(portrait?14:8)*cancelledPauseText_),true);
         memcpy(source,display_.getBufferPtr(),sizeof(source));display_.clearBuffer();
     }
     if(elapsed<1000) {
@@ -176,8 +191,9 @@ void OledUiBackend::renderCancellation(TimeMs now) {
         const float eased=easing::easeInOutQuart(t);
         progress(uint32_t(model_.device.cancelledRemainingMs*(1-eased)),model_.device.durationMs);
     }
-    if(model_.device.cancelledFromPause&&elapsed<400) {
-        const int y0=portrait?100:45,y=y0+int(elapsed)*(h-y0+10)/400;
+    if(cancelledPauseIcon_>0&&elapsed<400) {
+        const float visible=cancelledPauseIcon_*(1-easing::easeOutCubic(easing::progress(elapsed,400)));
+        const int y=lroundf(h-(portrait?28:19)*visible);
         for(int dy=0;dy<10;++dy)for(int dx=0;dx<4;++dx) {
             if(y+dy<h) {display_.drawPixel(w/2-7+dx,y+dy);display_.drawPixel(w/2+3+dx,y+dy);}
         }
@@ -224,6 +240,55 @@ void OledUiBackend::renderCancellation(TimeMs now) {
             const int x=left+int(n%unsigned(right-left)),y=top+int((n>>8)%unsigned(bottom-top));
             for(int k=0;k<2+strength;++k)if(k%4!=3)pixel(x+k,y);
         }
+    }
+}
+
+void OledUiBackend::renderCompletion(TimeMs elapsed, bool portrait) {
+    const int width = display_.getDisplayWidth();
+    if (elapsed < kZeroHoldMs + kZeroFadeMs) {
+        const int baseline = portrait ? 59 : 43;
+        timeText("00", "00", baseline, true);
+        if (elapsed > kZeroHoldMs) {
+            // Stable spatial thresholds: each lit pixel disappears only once.
+            // Rows overlap in time, with the lower rows of each glyph fading first.
+            static constexpr uint8_t bayer[4][4] = {
+                {0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}
+            };
+            const int ascent = display_.getAscent();
+            const int height = ascent - display_.getDescent() + 1;
+            const float fade = phase(elapsed, kZeroHoldMs, kZeroFadeMs);
+            display_.setDrawColor(0);
+            for (int row = 0; row < (portrait ? 2 : 1); ++row) {
+                for (int dy = 0; dy < height; ++dy) {
+                    const int y = baseline + row * 34 - ascent + dy;
+                    const float cutoff = fade * 22 - 6.0f * (height - 1 - dy) / (height - 1);
+                    for (int x = 0; x < width; ++x) {
+                        if (bayer[dy & 3][x & 3] + 0.5f < cutoff) display_.drawPixel(x, y);
+                    }
+                    if (betweenPages_ && dy % 8 == 0) betweenPages_(pageContext_);
+                }
+            }
+            display_.setDrawColor(1);
+        }
+    }
+
+    display_.setFont(u8g2_font_helvB12_tf);
+    const int landing = portrait ? 111 : 58;
+    const int start = display_.getDisplayHeight() + display_.getAscent();
+    const TimeMs slideAge = elapsed > kZeroHoldMs ? elapsed - kZeroHoldMs : 0;
+    const int baseline = lroundf(rebound::sample({float(start)}, landing, -rebound::firstPixels(portrait),
+                                -rebound::secondPixels(portrait), rebound::kEntryRiseMs, portrait, slideAge).position);
+    centered(portrait ? "FIN" : "FINISH", baseline);
+
+    if (elapsed <= kCheckStartMs) return;
+    const int cx = width / 2, y = portrait ? 50 : 23;
+    const float first = hypotf(11, 11), second = hypotf(24, 26);
+    const float distance = (first + second) * easing::easeInOutQuint(phase(elapsed, kCheckStartMs, kCheckDrawMs));
+    const float down = fminf(1, distance / first);
+    thickLine(cx - 16, y, cx - 16 + lroundf(11 * down), y + lroundf(11 * down));
+    if (distance > first) {
+        const float up = (distance - first) / second;
+        thickLine(cx - 5, y + 11, cx - 5 + lroundf(24 * up), y + 11 - lroundf(26 * up));
     }
 }
 
@@ -280,12 +345,7 @@ void OledUiBackend::render(TimeMs now) {
     } else if (model_.page == Page::Cancelled) {
         renderCancellation(now);
     } else if (model_.page == Page::Complete) {
-        const int cx = display_.getDisplayWidth() / 2;
-        const int y = portrait ? 50 : 23;
-        thickLine(cx-16, y, cx-5, y+11);
-        thickLine(cx-5, y+11, cx+19, y-15);
-        display_.setFont(u8g2_font_helvB12_tf);
-        centered(portrait ? "FIN" : "FINISH", portrait ? 111 : 58);
+        renderCompletion(now - model_.completionStartedAt, portrait);
     } else {
         display_.setFont(u8g2_font_5x7_tf);
         centered("SETTINGS", portrait ? 61 : 31); // Placeholder, design deferred.
@@ -307,6 +367,8 @@ void OledUiBackend::tick(TimeMs now) {
     }
     const int64_t renderStarted=esp_timer_get_time();
     render(now);renderUs_=esp_timer_get_time()-renderStarted;
+    const bool enteringCompletion = model_.page == Page::Complete && now - model_.completionStartedAt < kCompletionEntryMs;
+    const uint32_t period = (turning() || rolling() || motionLayout_.pauseMoving() || enteringCompletion) ? 33 : framePeriod_;
     const auto* buffer = display_.getBufferPtr();
     if (dirty_ || !frameValid_ || memcmp(previous_, buffer, sizeof(previous_)) != 0) {
         const auto before = oledErrors;
@@ -341,7 +403,6 @@ void OledUiBackend::tick(TimeMs now) {
         writeTotalMs_ += writeMs_;payloadTotalBytes_ += payloadBytes_;
         // Page callbacks sample between completed transactions. Backends with
         // no sampler still leave a sampling window after large shared writes.
-        const uint32_t period=(turning()||rolling())?33:framePeriod_;
         nextFrameAt_ = max(now + period, finished + (FLIPTICK_LAB&&!betweenPages_ ? 20 : 0));
         if (oledErrors != before) {
             // A partial transfer leaves unknown pixels on the physical OLED.
@@ -364,7 +425,7 @@ void OledUiBackend::tick(TimeMs now) {
             if(traceCount_==32)tracing_=false;
         }
 #endif
-    } else nextFrameAt_ = now + ((turning()||rolling())?33:framePeriod_);
+    } else nextFrameAt_ = now + period;
     dirty_ = false;
 }
 }

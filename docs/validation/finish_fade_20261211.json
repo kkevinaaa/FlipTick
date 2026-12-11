@@ -1,0 +1,87 @@
+{
+  "source": "MCU OLED writes, simulated 2 s countdown",
+  "i2c_errors": 0,
+  "frames": [
+    {
+      "rotation": 0,
+      "completion_frames": 21,
+      "pixel_counts_during_fade": [
+        616,
+        591,
+        546,
+        459,
+        366,
+        282,
+        197,
+        104,
+        37,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 3,
+      "first_frame_ms": 0,
+      "last_frame_ms": 825
+    },
+    {
+      "rotation": 1,
+      "completion_frames": 21,
+      "pixel_counts_during_fade": [
+        608,
+        588,
+        538,
+        452,
+        360,
+        280,
+        190,
+        102,
+        32,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 5,
+      "first_frame_ms": 0,
+      "last_frame_ms": 827
+    },
+    {
+      "rotation": 2,
+      "completion_frames": 21,
+      "pixel_counts_during_fade": [
+        616,
+        591,
+        546,
+        459,
+        366,
+        282,
+        197,
+        104,
+        37,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 3,
+      "first_frame_ms": 0,
+      "last_frame_ms": 825
+    },
+    {
+      "rotation": 3,
+      "completion_frames": 21,
+      "pixel_counts_during_fade": [
+        608,
+        588,
+        538,
+        452,
+        360,
+        280,
+        190,
+        102,
+        32,
+        0,
+        0
+      ],
+      "observed_text_overshoot_px": 5,
+      "first_frame_ms": 0,
+      "last_frame_ms": 827
+    }
+  ],
+  "raw": "tmp/finish_fade_20261211/result.json"
+}

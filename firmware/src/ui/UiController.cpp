@@ -43,6 +43,7 @@ void UiController::update(TimeMs now, const Snapshot& s, const ClockReading& clo
         model.device = s;
         model.device.rotation=shownRotation;
         model.clock = clock;
+        if (nextPage == Page::Complete) model.completionStartedAt = now - s.alarmElapsedMs;
         model.remainingSeconds = s.remainingMs / 1000 + (s.remainingMs % 1000 != 0);
         if (s.durationMs > 0) {
             model.progressPermille = uint16_t((uint64_t(s.durationMs - s.remainingMs) * 1000) / s.durationMs);
