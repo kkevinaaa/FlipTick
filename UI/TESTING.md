@@ -114,3 +114,5 @@ SuperMini COM7已烧录修正版lab_debug并通过写入校验，网页使用模
 完成页使用 `verify_rotation_ui.py --finish-only --out <目录>` 录制四方向归零。暂停／恢复使用 `--pause-only`，依次检查四个方向的暂停剩余时间、恢复首帧与新截止时间，最后在换向中暂停并提前恢复。脚本从原Lab端口采集MCU发送帧，结束后恢复lab_debug与实物模式。
 
 Ready 到正式计时使用 `verify_rotation_ui.py --ready-exit-only --out <目录>`。用 600 秒预设逐帧对照四个方向的边框与闪光叠加图案，检查峰值覆盖率、衰减和消失时刻，并核对 Ready 到期与正式起点。在换向途中再检查一次闪光与计时起点。验证摘要中的 `raw` 是采集机上的原始帧路径；复测时脚本会在指定输出目录生成 `result.json`。
+
+时钟与 Ready 往返使用 `verify_rotation_ui.py --clock-ready-only --out <目录>`。在 MCU 上注入翻面、屏幕朝上和侧面双拍，覆盖两个固定方向和两个横竖换向方向，逐帧核对边框弧长，再检查双拍启动的确认期限。见[验证结果](../docs/validation/clock_ready_quart_20261211.json)。

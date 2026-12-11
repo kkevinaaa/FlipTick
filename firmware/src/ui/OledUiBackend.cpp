@@ -389,7 +389,7 @@ void OledUiBackend::tick(TimeMs now) {
     renderUs_=esp_timer_get_time()-renderStarted;
     const bool enteringCompletion = model_.page == Page::Complete && now - model_.completionStartedAt < kCompletionEntryMs;
     const bool leavingReady = motionLayout_.leavingReady(now);
-    const uint32_t period = (turning() || rolling() || motionLayout_.pauseMoving() || enteringCompletion || leavingReady) ? 33 : framePeriod_;
+    const uint32_t period = (turning() || rolling() || motionLayout_.pauseMoving() || motionLayout_.clockReadyMoving() || enteringCompletion || leavingReady) ? 33 : framePeriod_;
     const auto* buffer = display_.getBufferPtr();
     if (dirty_ || !frameValid_ || memcmp(previous_, buffer, sizeof(previous_)) != 0) {
         const auto before = oledErrors;

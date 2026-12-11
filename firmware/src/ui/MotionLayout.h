@@ -13,11 +13,12 @@ public:
     static constexpr uint16_t kTurnMs = 760, kRollMs = 220;
     static constexpr unsigned kReadyFlashHoldMs = 50, kReadyFlashFadeMs = 300;
     static constexpr unsigned kReadyFlashMs = kReadyFlashHoldMs + kReadyFlashFadeMs;
-    void reset() { initialized_=turning_=rolling_=pauseMoving_=false; readyExitUntil_=0; readyLabelHeight_=0; }
+    void reset() { initialized_=turning_=rolling_=pauseMoving_=clockReadyMoving_=false; readyExitUntil_=0; readyLabelHeight_=0; }
     bool render(U8G2& display,const UiModel& model,TimeMs now,bool animate);
     bool turning() const { return turning_; }
     bool rolling() const { return rolling_; }
     bool pauseMoving() const { return pauseMoving_; }
+    bool clockReadyMoving() const { return clockReadyMoving_; }
     float readyLabelHeight() const { return readyLabelHeight_; }
     bool leavingReady(TimeMs now) const { return now < readyExitUntil_; }
     uint32_t readyExitElapsed(TimeMs now) const {
@@ -47,6 +48,11 @@ private:
     rebound::Sample pauseDigits_, pauseDigitsFrom_;
     TimeMs pauseMotionAt_ = 0;
     TimeMs readyExitUntil_ = 0;
+    static constexpr unsigned kClockReadyMs = 680;
+    unsigned clockReadyAge_ = 0; // Cursor runs forward on selection and backward on return.
+    TimeMs clockReadyFrameAt_ = 0;
+    bool clockReadyMoving_ = false;
+    bool lastColonLit_ = false, clockReadySourceColonLit_ = false, clockReadyTargetColonLit_ = false;
     float readyLabelHeight_ = 0; // Remaining fraction of the baseline's distance to the top.
     bool pauseMoving_ = false, pausePortrait_ = false;
     float pauseIcon_ = 0, pauseIconFrom_ = 0;
@@ -65,7 +71,7 @@ private:
     void (*cooperate_)(void*)=nullptr;void* context_=nullptr;
     void glyph(U8G2&,const char*,const uint8_t*,uint8_t*,int&,int&);
     void digitImage(const Digit&,TimeMs,int,uint8_t*) const;
-    void blit(const uint8_t*,int,int,const Pose&);
+    void blit(const uint8_t*,int,int,const Pose&,int scrollRows=0,int firstRow=0);
     void ring(float,float);
 };
 }

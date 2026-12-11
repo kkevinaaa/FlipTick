@@ -66,7 +66,7 @@ void MotionLayout::digitImage(const Digit& d,TimeMs now,int direction,uint8_t* o
            (newY>=0&&newY<d.height&&readPixel(d.target,x,newY,d.width)))set(out,x,y,d.width);
     }
 }
-void MotionLayout::blit(const uint8_t* image,int w,int h,const Pose& p) {
+void MotionLayout::blit(const uint8_t* image,int w,int h,const Pose& p,int scrollRows,int firstRow) {
     if(p.alpha<=0)return;
     const float c=cosf(p.angle),s=sinf(p.angle),cx=(w-1)*.5f,cy=(h-1)*.5f;
     const float ex=fabsf(c)*w*.5f+fabsf(s)*h*.5f+1,ey=fabsf(s)*w*.5f+fabsf(c)*h*.5f+1;
@@ -80,7 +80,8 @@ void MotionLayout::blit(const uint8_t* image,int w,int h,const Pose& p) {
         int32_t xq=cq*x0+sq*y+ox,yq=-sq*x0+cq*y+oy;
         for(int x=x0;x<=x1;++x,xq+=cq,yq-=sq) {
             const int sx=(xq+8192)>>14,sy=(yq+8192)>>14;
-            if(sx>=0&&sy>=0&&sx<w&&sy<h&&readPixel(image,sx,sy,w) &&
+            const int sourceY=sy+scrollRows;
+            if(sx>=0&&sy>=firstRow&&sx<w&&sy<h&&sourceY>=0&&sourceY<h&&readPixel(image,sx,sourceY,w) &&
                 (p.alpha>=1 || (x*3+y*5)%16 < p.alpha*16))composed_[(y/8)*128+x]|=1<<(y%8);
         }
     }
@@ -154,7 +155,28 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     const unsigned rotation=unsigned(m.device.rotation);
     const bool portrait=rotation&1;
     const int logicalWidth=portrait?64:128;
-    const bool fresh=!initialized_ || family_!=family || !animate;
+    const bool clockReadyChange=initialized_ && animate &&
+        ((page_==Page::Clock && m.page==Page::Ready) || (page_==Page::Ready && m.page==Page::Clock));
+    const bool fresh=!initialized_ || (family_!=family && !clockReadyChange) || !animate;
+    if (clockReadyChange) {
+        clockReadyMoving_=true;
+        clockReadyFrameAt_=now;
+        clockReadySourceColonLit_=lastColonLit_;
+        const unsigned timeLeft=m.page==Page::Ready ? kClockReadyMs-clockReadyAge_ : clockReadyAge_;
+        clockReadyTargetColonLit_=(now+timeLeft)%1000<500;
+    }
+    if (fresh || (m.page!=Page::Clock && m.page!=Page::Ready)) clockReadyMoving_=false;
+    if (clockReadyMoving_) {
+        const unsigned delta=min(TimeMs(kClockReadyMs),now-clockReadyFrameAt_);
+        const bool entering=m.page==Page::Ready;
+        clockReadyAge_=entering ? clockReadyAge_+min(kClockReadyMs-clockReadyAge_,delta)
+                                : clockReadyAge_-min(clockReadyAge_,delta);
+        clockReadyMoving_=clockReadyAge_!=(entering?kClockReadyMs:0u);
+        clockReadyFrameAt_=now;
+    } else clockReadyAge_=family==2?kClockReadyMs:0;
+    const float pageT=float(clockReadyAge_)/kClockReadyMs;
+    const float fadeFraction=pageT<.5f ? 2*pageT*pageT : 1-2*(1-pageT)*(1-pageT);
+    const float pull=1-(1-pageT)*(1-pageT);
     const bool startingCountdown = !fresh && page_ == Page::Ready && m.page == Page::Countdown;
     if (startingCountdown) {
         const uint32_t age = m.device.durationMs - m.device.remainingMs;
@@ -170,14 +192,16 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     const char* weekday="---";
     int64_t value=m.remainingSeconds;
     bool valid=true;
-    if(family==1) {
-        valid=m.clock.valid;value=m.clock.epochSeconds/60;
-        if(valid) {
+    if(family==1 || clockReadyMoving_) {
+        if(m.clock.valid) {
             const time_t epoch=time_t(m.clock.epochSeconds+8*3600);struct tm c;gmtime_r(&epoch,&c);
             snprintf(first,sizeof(first),"%02d",c.tm_hour);snprintf(second,sizeof(second),"%02d",c.tm_min);
             snprintf(date,sizeof(date),"%02d/%02d",c.tm_mon+1,c.tm_mday);
             const char* days[]={"SUN","MON","TUE","WED","THU","FRI","SAT"};weekday=days[c.tm_wday];
         }
+    }
+    if(family==1) {
+        valid=m.clock.valid;value=m.clock.epochSeconds/60;
     } else {
         snprintf(first,sizeof(first),"%02lu",(unsigned long)(m.remainingSeconds/60));
         snprintf(second,sizeof(second),"%02lu",(unsigned long)(m.remainingSeconds%60));
@@ -186,15 +210,16 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     // glyph shape halfway through a turn.
     const uint8_t* font=family==2&&m.device.durationMs>=6000000u?u8g2_font_logisoso16_tn:u8g2_font_logisoso24_tn;
     const bool reflow=!fresh&&(strlen(first)!=firstLength_||strlen(second)!=secondLength_);
-    const bool step=!fresh&&valid&&previousValid_&&value!=previousValue_&&
-        (family==1?value==previousValue_+1:value==previousValue_-1);
-    const int direction=family==1?-1:1;
+    const bool step=clockReadyChange || (!fresh&&valid&&previousValid_&&value!=previousValue_&&
+        (family==1?value==previousValue_+1:value==previousValue_-1));
+    const int direction=clockReadyChange ? (family==2?-1:1) : (family==1?-1:1);
     const bool selection=!fresh&&page_==Page::Ready&&m.page==Page::Ready&&value!=previousValue_;
+    d.setDisplayRotation(U8G2_R0);
     if(selection&&atlasFont_!=font) {
         for(int n=0;n<10;++n){char ch[2]={char('0'+n),0};int aw,ah;glyph(d,ch,font,digitAtlas_[n],aw,ah);}
         atlasFont_=font;
     }
-    d.setDisplayRotation(U8G2_R0);d.setFont(font);
+    d.setFont(font);
     const int ascent=d.getAscent(),height=d.getAscent()-d.getDescent()+1;
     char full[20];snprintf(full,sizeof(full),"%s:%s",first,second);
     const int leftWidth=d.getStrWidth(first),colonWidth=d.getStrWidth(":"),textWidth=d.getStrWidth(full);
@@ -278,15 +303,15 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     small(16,date,portrait?119:61,family==1?1:0);
     small(17,"READY",portrait?19:13,readyLabelHeight_>0?1:0);
     pose(18,logicalWidth/2-7,portrait?100:45,14,10);
-    const float remaining=m.device.durationMs?clamp(float(m.device.remainingMs)/m.device.durationMs,0,1)*perimeter:0;
+    const float remaining=family==2&&m.device.durationMs?clamp(float(m.device.remainingMs)/m.device.durationMs,0,1)*perimeter:0;
     if(fresh) {
         for(int i=0;i<kNodes;++i)from_[i]=to_[i]=current_[i]=target[i];
         arcStart_=arcTargetStart_=rotation*perimeter/4;arcEnd_=arcStart_+remaining;
         turning_=false;fraction_=1;
-    } else if(rotation!=rotation_ || reflow || (m.page!=page_&&turning_&&!startingCountdown)) {
+    } else if(clockReadyChange || rotation!=rotation_ || reflow || (m.page!=page_&&turning_&&!startingCountdown)) {
         const TimeMs oldEnd=turnStarted_+turnDuration_;
         turnDuration_=rotation!=rotation_?kTurnMs:
-            (turning_?uint16_t(max(TimeMs(80),oldEnd>now?oldEnd-now:TimeMs(0))):kRollMs);
+            (turning_?uint16_t(max(TimeMs(80),oldEnd>now?oldEnd-now:TimeMs(0))):(clockReadyChange?kClockReadyMs:kRollMs));
         for(int i=0;i<kNodes;++i) {
             from_[i]=current_[i];to_[i]=target[i];
             while(to_[i].angle-from_[i].angle>pi)to_[i].angle-=2*pi;
@@ -336,10 +361,14 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
         arcEnd_=arcStart_+clamp(mix(arcFromEnd_-arcFromStart_,remaining,spring),0,perimeter);
         if(fraction_>=1)turning_=false;
     }
+    if (clockReadyMoving_) arcEnd_=arcStart_+perimeter*easing::easeInOutQuart(pageT);
     rolling_=false;for(const auto& digit:digits_)rolling_|=digit.moving;
     initialized_=true;family_=family;rotation_=rotation;page_=m.page;previousValue_=value;previousValid_=valid;
     firstLength_=strlen(first);secondLength_=strlen(second);
-    if(!turning_&&!rolling_&&!pauseMoving_)return false;
+    if(!turning_&&!rolling_&&!pauseMoving_&&!clockReadyMoving_) {
+        lastColonLit_=!portrait && now%1000<500;
+        return false;
+    }
     // Apply pause displacement in the glyph's local vertical direction after
     // composing its turn. Keep unshifted poses for continuous turn retargeting.
     auto shiftDown=[](Pose p,float landscape,float portrait,float amount) {
@@ -350,7 +379,7 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
         return p;
     };
     memset(composed_,0,sizeof(composed_));
-    if(family==2)ring(arcStart_,arcEnd_);
+    if(family==2 || clockReadyMoving_)ring(arcStart_,arcEnd_);
     for(int i=0;i<2*kDigits;++i)if(digits_[i].value) {
         digitImage(digits_[i],now,direction,bitmap);
         blit(bitmap,digits_[i].width,digits_[i].height,shiftDown(current_[i],-8,-14,pauseDigits_.position));
@@ -359,8 +388,16 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     // Quantize visibility in LOCAL pixel order, never with a screen-space
     // dither mask: rotation must not make isolated specks pop in/out.
     d.setFont(font);w=d.getStrWidth(":")+2;h=height;
-    const Pose colon=shiftDown(current_[14],-8,-14,pauseDigits_.position);
+    Pose colon=shiftDown(current_[14],-8,-14,pauseDigits_.position);
+    if (clockReadyMoving_ && fabsf(from_[14].angle-to_[14].angle)<.01f &&
+        fabsf(from_[14].x-to_[14].x)<.01f && fabsf(from_[14].y-to_[14].y)<.01f)
+        colon.alpha*=fabsf(2*fadeFraction-1);
+    if (clockReadyMoving_) {
+        const bool firstHalf=m.page==Page::Ready ? pageT<.5f : pageT>.5f;
+        if (!(firstHalf ? clockReadySourceColonLit_ : clockReadyTargetColonLit_)) colon.alpha=0;
+    }
     const int count=int(clamp(floorf(colon.alpha*4+.5f),0,4));
+    lastColonLit_=count>0;
     const bool compact=font==u8g2_font_logisoso16_tn;
     const float c=cosf(colon.angle),s=sinf(colon.angle);
     for(int dot=0;dot<2;++dot) {
@@ -381,13 +418,23 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
         const float ex=(c*(w-1)+s*(h-1))*.5f,ey=(s*(w-1)+c*(h-1))*.5f;
         p.x=clamp(p.x,ex,127-ex);p.y=clamp(p.y,ey,63-ey);
     };
-    fit(current_[15]);blit(bitmap,w,h,current_[15]);
-    glyph(d,date,u8g2_font_5x7_tf,bitmap,w,h);fit(current_[16]);blit(bitmap,w,h,current_[16]);
-    if (readyLabelHeight_ > 0) {
+    fit(current_[15]);
+    Pose day=current_[15];
+    if (clockReadyMoving_) day.alpha=1;
+    blit(bitmap,w,h,day,clockReadyMoving_ ? lroundf(h*pull) : 0);
+    glyph(d,date,u8g2_font_5x7_tf,bitmap,w,h);fit(current_[16]);
+    Pose datePose=current_[16];
+    if (clockReadyMoving_) datePose.alpha=1-fadeFraction;
+    blit(bitmap,w,h,datePose);
+    if (readyLabelHeight_ > 0 || clockReadyMoving_) {
         glyph(d,"READY",u8g2_font_5x7_tf,bitmap,w,h);
         Pose label=current_[17];
         fit(label);
-        blit(bitmap,w,h,shiftDown(label,-13,-19,1-readyLabelHeight_));
+        if (clockReadyMoving_) {
+            // READY stays printed underneath as the weekday strip uncovers it.
+            label.alpha=1;
+            blit(bitmap,w,h,label,0,h-lroundf(h*pull));
+        } else blit(bitmap,w,h,shiftDown(label,-13,-19,1-readyLabelHeight_));
     }
     memset(bitmap,0,32);
     for(int y=0;y<10;++y)for(int x=0;x<14;++x)if(x<4||x>=10)set(bitmap,x,y,14);

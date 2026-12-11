@@ -18,11 +18,12 @@ def ready_flash_mask(level):
                  for x in range(4))*256
 
 
-def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,finish_only=False,pause_only=False,ready_exit_only=False):
+def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,finish_only=False,pause_only=False,ready_exit_only=False,clock_ready_only=False):
     out.mkdir(parents=True,exist_ok=True)
     before=api('/api/state?after=999999999')
     assert before['connected'] and not before['stale'] and before['state']['state']=='Clock'
-    assert before['state']['mode']=='real' and not api('/api/recordings')['active']
+    idle_sim=clock_ready_only and before['state']['mode']=='sim' and before['state']['face']==5 and before['state']['rotation']==0
+    assert (before['state']['mode']=='real' or idle_sim) and not api('/api/recordings')['active']
     (out/'before.json').write_text(json.dumps(before,indent=2),encoding='utf-8')
     port=None;reader=None;stop=threading.Event();condition=threading.Condition()
     packets=[];acks={};counter=0;last_command_ms=0;framesets={};checks=[]
@@ -91,6 +92,49 @@ def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,
         def epoch(hour,minute,second):
             return int(datetime(2026,12,11,hour,minute,second,tzinfo=timezone(timedelta(hours=8))).timestamp())
         time.sleep(.6);cmd('hello');cmd('mode',value='sim');cmd('sleep',idle_seconds=60)
+        if clock_ready_only:
+            def capture(name,trigger,page):
+                frames=trace(name,trigger,1.8)
+                page_frames=[f for f in frames if f['page']==page]
+                assert len(page_frames)>=6,(name,len(page_frames))
+                first=page_frames[0]['ms']
+                errors=[]
+                for f in page_frames:
+                    t=min(1,(f['ms']-first)/680)
+                    amount=8*t**4 if t<.5 else 1-8*(1-t)**4
+                    expected=353.699*(amount if page==1 else 1-amount)
+                    errors.append(abs(f['arc_length']-expected))
+                assert max(errors)<2,(name,max(errors))
+                assert abs(page_frames[-1]['arc_length']-(353.699 if page==1 else 0))<1
+                checks.append(dict(case=name,frames=len(page_frames),max_arc_error_px=round(max(errors),2)))
+            for source,target in [(0,0),(1,1),(0,1),(1,0)]:
+                cmd('mode',value='sim');cmd('clock',epoch=epoch(12,34,0))
+                cmd('ui_duration',seconds=600);cmd('ui_rotate',value=source)
+                time.sleep(.9)
+                def select_side():
+                    cmd('vector',value=[0,1,0])
+                    if source!=target:
+                        wait(lambda s:s['state']=='Ready')
+                        cmd('ui_rotate',value=target)
+                capture(f'enter_{source}_{target}',select_side,1)
+                assert wait(lambda s:s['state']=='Ready')['remaining_ms']==600000
+                capture(f'return_{source}_{target}',lambda:cmd('vector',value=[0,0,1]),0)
+                assert wait(lambda s:s['state']=='Clock')['display_rotation']==target
+            # Once cancellation returns to Clock on a side, two taps select it again.
+            cmd('vector',value=[0,1,0]);wait(lambda s:s['state']=='Countdown' and s['armed'],9)
+            cmd('action',value='shake');wait(lambda s:s['state']=='Cancelled');wait(lambda s:s['state']=='Clock',8)
+            time.sleep(.35)
+            def double_tap():
+                cmd('action',value='tap');time.sleep(.26);cmd('action',value='tap')
+            capture('double_tap',double_tap,1)
+            ready=wait(lambda s:s['state']=='Ready')
+            deadline=ready['ms']+ready['ready_ms']
+            countdown=wait(lambda s:s['state']=='Countdown',7)
+            error=countdown['ms']+countdown['remaining_ms']-countdown['duration_ms']-deadline
+            assert abs(error)<=35,error
+            assert all(s['i2c_errors']==0 for s in packets if s.get('type')=='state')
+            (out/'result.json').write_text(json.dumps(dict(checks=checks,frames=framesets,start_error_ms=error,i2c_errors=0)))
+            return
         if ready_exit_only:
             for rotation,overlap in [(r,False) for r in range(4)]+[(0,True)]:
                 cmd('mode',value='sim')
@@ -379,4 +423,5 @@ if __name__=='__main__':
     parser.add_argument('--finish-only',action='store_true')
     parser.add_argument('--pause-only',action='store_true')
     parser.add_argument('--ready-exit-only',action='store_true')
-    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only,args.finish_only,args.pause_only,args.ready_exit_only)
+    parser.add_argument('--clock-ready-only',action='store_true')
+    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only,args.finish_only,args.pause_only,args.ready_exit_only,args.clock_ready_only)

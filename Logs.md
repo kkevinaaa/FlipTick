@@ -252,3 +252,11 @@ MCU模拟输入复现：Settings息屏后，独立shake事件在唤醒隔离中�
 确认到期后，READY沿阅读方向以320ms easeOutQuad上滑，数字和进度条沿用当前布局。字形改用透明背景后，退场经过上边框时不会擦掉进度像素。600秒预设、四个固定方向的板端发送帧中，数字位置及边框在退场期间逐像素一致；横屏约132ms、竖屏约165ms后文字并入上边框。四方向及一次换向中确认，正式起点均与Ready预计到期时间相差0ms，I²C错误0。见[验证](docs/validation/ready_exit_20261211.json)、[横屏](UI/previews/20261211_ready_exit_landscape.gif)和[竖屏](UI/previews/20261211_ready_exit_portrait.gif)。
 
 用户反馈单靠文字退场不够直观，试加一次全屏白闪。正式计时首帧叠上覆盖半数像素的棋盘纹，峰值停留设为 50 ms。[首版](docs/validation/ready_flash_20261211.json)淡出 120 ms，四个固定方向首张无闪光帧在 179–192 ms。用户觉得闪得快，试过 300 ms 淡出后确认采用。新版四方向首张白点减少的帧在 115–122 ms，白点退尽在 364–375 ms；换向途中为 386 ms。数字位置及边框与预期叠加图案一致，五组正式计时起点与预计到期相差 0–6 ms，I²C 错误 0。见[新版抓帧](docs/validation/ready_flash_300_20261211.json)。
+
+### 时钟与 Ready 往返
+
+首版用同一条 680 ms 时间轴控制边框、顶部文字和日期，边框按 easeInOutQuad 从零顺时针画满，星期按 easeOutQuad 向上抽出小窗口，露出 READY，日期淡出。确认期间屏幕朝上则倒放，数字滚回当前时刻。MCU 模拟输入覆盖横屏、竖屏、横转竖、竖转横及侧面双拍；九组板端帧的边框弧长均符合曲线，竖屏日期亮点数逐帧单调变化，READY 两端的字形像素固定，随字条自下向上露出，返回时按相反顺序遮住。双拍选择的正式计时起点与预计到期相差 0 ms，I²C 错误 0。见[验证](docs/validation/clock_ready_20261211.json)、[横屏往返](UI/previews/20261211_clock_ready_0_0.gif)、[竖屏往返](UI/previews/20261211_clock_ready_1_1.gif)、[横转竖](UI/previews/20261211_clock_ready_0_1.gif)和[竖转横](UI/previews/20261211_clock_ready_1_0.gif)。
+
+用户反馈边框速度变化不明显，进入和退回改用 easeInOutQuint，时长仍为 680 ms。横屏进入抓帧中，165 ms 时画出 1.35%，495 ms 时已达 97.62%。见[五次曲线验证](docs/validation/clock_ready_quint_20261211.json)和[横屏往返](UI/previews/20261211_clock_ready_quint_0_0.gif)。
+
+用户对比后选定四次曲线。时钟与 Ready 的边框进退均采用 680 ms 的 easeInOutQuart。按曲线计算，前 170 ms 四次走完一圈的 3.13%，五次为 1.56%。九组四次版板测通过，双拍选择的计时起点与预计到期一致。同起点抓帧对照见[横屏](UI/previews/20261211_clock_ready_quart_vs_quint_landscape.gif)、[竖屏](UI/previews/20261211_clock_ready_quart_vs_quint_portrait.gif)及[板测摘要](docs/validation/clock_ready_quart_20261211.json)。

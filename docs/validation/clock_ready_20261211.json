@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "case": "enter_0_0",
+      "frames": 23,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_0_0",
+      "frames": 24,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "enter_1_1",
+      "frames": 22,
+      "max_arc_error_px": 0.0,
+      "date_lit_pixels": [
+        42,
+        42,
+        42,
+        42,
+        36,
+        36,
+        33,
+        30,
+        29,
+        22,
+        21,
+        13,
+        12,
+        11,
+        8,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "stationary_ready_reveal_verified": true
+    },
+    {
+      "case": "return_1_1",
+      "frames": 22,
+      "max_arc_error_px": 0.0,
+      "date_lit_pixels": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        4,
+        8,
+        11,
+        13,
+        18,
+        22,
+        24,
+        29,
+        30,
+        33,
+        36,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "stationary_ready_reveal_verified": true
+    },
+    {
+      "case": "enter_0_1",
+      "frames": 27,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_0_1",
+      "frames": 22,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "enter_1_0",
+      "frames": 28,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_1_0",
+      "frames": 23,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "double_tap",
+      "frames": 24,
+      "max_arc_error_px": 0.0
+    }
+  ],
+  "start_error_ms": 0,
+  "i2c_errors": 0,
+  "raw": "tmp/clock_ready_pull_20261211/result.json",
+  "duration_ms": 680
+}

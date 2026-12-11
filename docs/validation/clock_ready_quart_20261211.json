@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "case": "enter_0_0",
+      "frames": 20,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_0_0",
+      "frames": 24,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "enter_1_1",
+      "frames": 19,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_1_1",
+      "frames": 22,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "enter_0_1",
+      "frames": 26,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_0_1",
+      "frames": 22,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "enter_1_0",
+      "frames": 28,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "return_1_0",
+      "frames": 23,
+      "max_arc_error_px": 0.0
+    },
+    {
+      "case": "double_tap",
+      "frames": 22,
+      "max_arc_error_px": 0.0
+    }
+  ],
+  "start_error_ms": 0,
+  "i2c_errors": 0,
+  "raw": "tmp/clock_ready_quart_compare_20261211/result.json",
+  "duration_ms": 680,
+  "arc_curve": "easeInOutQuart"
+}
