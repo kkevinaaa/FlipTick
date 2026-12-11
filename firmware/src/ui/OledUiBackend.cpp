@@ -18,6 +18,24 @@ constexpr unsigned kZeroHoldMs = 150, kZeroFadeMs = 320;
 constexpr unsigned kCheckStartMs = kZeroHoldMs + 460;
 constexpr unsigned kCheckDrawMs = 540;
 constexpr unsigned kCompletionEntryMs = kCheckStartMs + kCheckDrawMs;
+constexpr uint8_t bayer[4][4] = {
+    {0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}
+};
+
+void overlayReadyFlash(uint8_t* buffer, size_t size, uint32_t elapsed) {
+    constexpr unsigned holdMs = MotionLayout::kReadyFlashHoldMs, fadeMs = MotionLayout::kReadyFlashFadeMs;
+    constexpr unsigned endMs = MotionLayout::kReadyFlashMs;
+    if (elapsed >= endMs) return;
+    const unsigned level = elapsed <= holdMs ? 8 : (8 * (endMs - elapsed) + fadeMs - 1) / fadeMs;
+    // Each buffer byte spans eight physical rows, or two identical Bayer tiles.
+    uint8_t columns[4] = {};
+    for (unsigned x = 0; x < 4; ++x) {
+        for (unsigned y = 0; y < 4; ++y) {
+            if (bayer[y][x] < level) columns[x] |= 0x11 << y;
+        }
+    }
+    for (size_t i = 0; i < size; ++i) buffer[i] |= columns[i % 4];
+}
 
 float phase(TimeMs elapsed, unsigned start, unsigned duration) {
     if (elapsed <= start) return 0;
@@ -251,9 +269,6 @@ void OledUiBackend::renderCompletion(TimeMs elapsed, bool portrait) {
         if (elapsed > kZeroHoldMs) {
             // Stable spatial thresholds: each lit pixel disappears only once.
             // Rows overlap in time, with the lower rows of each glyph fading first.
-            static constexpr uint8_t bayer[4][4] = {
-                {0, 8, 2, 10}, {12, 4, 14, 6}, {3, 11, 1, 9}, {15, 7, 13, 5}
-            };
             const int ascent = display_.getAscent();
             const int height = ascent - display_.getDescent() + 1;
             const float fade = phase(elapsed, kZeroHoldMs, kZeroFadeMs);
@@ -333,9 +348,12 @@ void OledUiBackend::render(TimeMs now) {
             const int y = portrait ? 100 : 45;
             display_.drawBox(cx - 7, y, 4, 10);
             display_.drawBox(cx + 3, y, 4, 10);
-        } else if (model_.page == Page::Ready) {
+        } else if (motionLayout_.readyLabelHeight() > 0) {
             display_.setFont(u8g2_font_5x7_tf);
-            centered("READY", portrait ? 19 : 13);
+            // Only add lit glyph pixels as the label passes over the progress ring.
+            display_.setFontMode(1);
+            centered("READY", lroundf((portrait ? 19 : 13) * motionLayout_.readyLabelHeight()));
+            display_.setFontMode(0);
         }
     } else if (model_.page == Page::SoundStatus) {
         display_.setFont(u8g2_font_wqy12_t_gb2312);
@@ -366,9 +384,12 @@ void OledUiBackend::tick(TimeMs now) {
         return;
     }
     const int64_t renderStarted=esp_timer_get_time();
-    render(now);renderUs_=esp_timer_get_time()-renderStarted;
+    render(now);
+    overlayReadyFlash(display_.getBufferPtr(), sizeof(previous_), motionLayout_.readyExitElapsed(now));
+    renderUs_=esp_timer_get_time()-renderStarted;
     const bool enteringCompletion = model_.page == Page::Complete && now - model_.completionStartedAt < kCompletionEntryMs;
-    const uint32_t period = (turning() || rolling() || motionLayout_.pauseMoving() || enteringCompletion) ? 33 : framePeriod_;
+    const bool leavingReady = motionLayout_.leavingReady(now);
+    const uint32_t period = (turning() || rolling() || motionLayout_.pauseMoving() || enteringCompletion || leavingReady) ? 33 : framePeriod_;
     const auto* buffer = display_.getBufferPtr();
     if (dirty_ || !frameValid_ || memcmp(previous_, buffer, sizeof(previous_)) != 0) {
         const auto before = oledErrors;

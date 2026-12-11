@@ -155,6 +155,16 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     const bool portrait=rotation&1;
     const int logicalWidth=portrait?64:128;
     const bool fresh=!initialized_ || family_!=family || !animate;
+    const bool startingCountdown = !fresh && page_ == Page::Ready && m.page == Page::Countdown;
+    if (startingCountdown) {
+        const uint32_t age = m.device.durationMs - m.device.remainingMs;
+        readyExitUntil_ = now + (age < kReadyExitMs ? kReadyExitMs - age : 0);
+    } else if (fresh || m.page != Page::Countdown) {
+        readyExitUntil_ = 0;
+    }
+    const float timeLeft = 1.0f - easing::progress(readyExitElapsed(now), kReadyLabelMs);
+    // easeOutQuad offset is 1-(1-t)^2; the baseline retains (1-t)^2.
+    readyLabelHeight_ = m.page == Page::Ready ? 1 : timeLeft * timeLeft;
     updatePause(m.page, fresh, portrait, now);
     char first[8]="--",second[8]="--",date[16]="--/--";
     const char* weekday="---";
@@ -266,14 +276,14 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     };
     small(15,weekday,portrait?16:10,family==1?1:0);
     small(16,date,portrait?119:61,family==1?1:0);
-    small(17,"READY",portrait?19:13,m.page==Page::Ready?1:0);
+    small(17,"READY",portrait?19:13,readyLabelHeight_>0?1:0);
     pose(18,logicalWidth/2-7,portrait?100:45,14,10);
     const float remaining=m.device.durationMs?clamp(float(m.device.remainingMs)/m.device.durationMs,0,1)*perimeter:0;
     if(fresh) {
         for(int i=0;i<kNodes;++i)from_[i]=to_[i]=current_[i]=target[i];
         arcStart_=arcTargetStart_=rotation*perimeter/4;arcEnd_=arcStart_+remaining;
         turning_=false;fraction_=1;
-    } else if(rotation!=rotation_ || reflow || (m.page!=page_&&turning_)) {
+    } else if(rotation!=rotation_ || reflow || (m.page!=page_&&turning_&&!startingCountdown)) {
         const TimeMs oldEnd=turnStarted_+turnDuration_;
         turnDuration_=rotation!=rotation_?kTurnMs:
             (turning_?uint16_t(max(TimeMs(80),oldEnd>now?oldEnd-now:TimeMs(0))):kRollMs);
@@ -373,7 +383,12 @@ bool MotionLayout::render(U8G2& d,const UiModel& m,TimeMs now,bool animate) {
     };
     fit(current_[15]);blit(bitmap,w,h,current_[15]);
     glyph(d,date,u8g2_font_5x7_tf,bitmap,w,h);fit(current_[16]);blit(bitmap,w,h,current_[16]);
-    glyph(d,"READY",u8g2_font_5x7_tf,bitmap,w,h);fit(current_[17]);blit(bitmap,w,h,current_[17]);
+    if (readyLabelHeight_ > 0) {
+        glyph(d,"READY",u8g2_font_5x7_tf,bitmap,w,h);
+        Pose label=current_[17];
+        fit(label);
+        blit(bitmap,w,h,shiftDown(label,-13,-19,1-readyLabelHeight_));
+    }
     memset(bitmap,0,32);
     for(int y=0;y<10;++y)for(int x=0;x<14;++x)if(x<4||x>=10)set(bitmap,x,y,14);
     if (pauseIcon_ > 0) blit(bitmap,14,10,shiftDown(current_[18],19,28,1-pauseIcon_));

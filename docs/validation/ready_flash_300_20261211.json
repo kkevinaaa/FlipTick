@@ -1,0 +1,248 @@
+{
+  "raw": "tmp/ready_exit_flash_300_20261211/result.json",
+  "peak_pattern_pixels": 4096,
+  "hold_ms": 50,
+  "fade_ms": 300,
+  "label_exit_ms": 320,
+  "i2c_errors": 0,
+  "checks": [
+    {
+      "case": "ready_exit_0",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          49,
+          8
+        ],
+        [
+          82,
+          8
+        ],
+        [
+          115,
+          7
+        ],
+        [
+          164,
+          5
+        ],
+        [
+          211,
+          4
+        ],
+        [
+          260,
+          3
+        ],
+        [
+          315,
+          1
+        ],
+        [
+          364,
+          0
+        ],
+        [
+          826,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7499
+    },
+    {
+      "case": "ready_exit_1",
+      "start_error_ms": 4,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          49,
+          8
+        ],
+        [
+          82,
+          8
+        ],
+        [
+          122,
+          7
+        ],
+        [
+          172,
+          5
+        ],
+        [
+          221,
+          4
+        ],
+        [
+          271,
+          3
+        ],
+        [
+          325,
+          1
+        ],
+        [
+          375,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7697
+    },
+    {
+      "case": "ready_exit_2",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          50,
+          8
+        ],
+        [
+          83,
+          8
+        ],
+        [
+          116,
+          7
+        ],
+        [
+          166,
+          5
+        ],
+        [
+          215,
+          4
+        ],
+        [
+          266,
+          3
+        ],
+        [
+          321,
+          1
+        ],
+        [
+          372,
+          0
+        ],
+        [
+          438,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7499
+    },
+    {
+      "case": "ready_exit_3",
+      "start_error_ms": 6,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          49,
+          8
+        ],
+        [
+          82,
+          8
+        ],
+        [
+          122,
+          7
+        ],
+        [
+          172,
+          5
+        ],
+        [
+          220,
+          4
+        ],
+        [
+          269,
+          3
+        ],
+        [
+          324,
+          1
+        ],
+        [
+          374,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7697
+    },
+    {
+      "case": "turn_at_start",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          44,
+          8
+        ],
+        [
+          77,
+          8
+        ],
+        [
+          112,
+          7
+        ],
+        [
+          158,
+          6
+        ],
+        [
+          201,
+          4
+        ],
+        [
+          246,
+          3
+        ],
+        [
+          290,
+          2
+        ],
+        [
+          341,
+          1
+        ],
+        [
+          386,
+          0
+        ],
+        [
+          429,
+          0
+        ],
+        [
+          462,
+          0
+        ],
+        [
+          495,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -12,7 +12,13 @@ import time
 from run_shared_bus_bench import api, upload, open_port, restore
 
 
-def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,finish_only=False,pause_only=False):
+def ready_flash_mask(level):
+    ranks=((0,8,2,10),(12,4,14,6),(3,11,1,9),(15,7,13,5))
+    return bytes(sum(1<<y for y in range(8) if ranks[y%4][x%4]<level)
+                 for x in range(4))*256
+
+
+def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,finish_only=False,pause_only=False,ready_exit_only=False):
     out.mkdir(parents=True,exist_ok=True)
     before=api('/api/state?after=999999999')
     assert before['connected'] and not before['stale'] and before['state']['state']=='Clock'
@@ -66,7 +72,7 @@ def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,
                         if last['ms']>=last_command_ms and predicate(last):return last
                     condition.wait(.04)
             raise AssertionError(('state timeout',last))
-        def trace(name,trigger,seconds=1.0,start_delay=0):
+        def trace(name,trigger,seconds=1.0,start_delay=0,min_frames=6):
             if start_delay:
                 # Preserve the landing in the 32-frame MCU cache, including
                 # when a rapid retarget trigger itself waits for a new Ready.
@@ -75,7 +81,7 @@ def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,
                 cmd('ui_trace',start=True);trigger()
             time.sleep(seconds)
             count=cmd('ui_trace',stop=True)['count']
-            assert count>=6,(name,count)
+            assert count>=min_frames,(name,count)
             frames=[cmd('ui_trace',index=i) for i in range(count)]
             assert all(len(f['pixels'])==2048 for f in frames)
             assert all(0<=f['arc_length']<=354 for f in frames)
@@ -85,6 +91,56 @@ def run(out,colon_only=False,cancel_only=False,lock_only=False,ready_only=False,
         def epoch(hour,minute,second):
             return int(datetime(2026,12,11,hour,minute,second,tzinfo=timezone(timedelta(hours=8))).timestamp())
         time.sleep(.6);cmd('hello');cmd('mode',value='sim');cmd('sleep',idle_seconds=60)
+        if ready_exit_only:
+            for rotation,overlap in [(r,False) for r in range(4)]+[(0,True)]:
+                cmd('mode',value='sim')
+                cmd('ui_duration',seconds=600)
+                cmd('vector',value=[0,1,0])
+                wait(lambda s:s['state']=='Ready')
+                cmd('ui_rotate',value=rotation)
+                ready=wait(lambda s:s['state']=='Ready' and 140<s['ready_ms']<=400)
+                expected_start=ready['ms']+ready['ready_ms']
+                name='turn_at_start' if overlap else f'ready_exit_{rotation}'
+                trigger=(lambda:cmd('ui_rotate',value=1)) if overlap else (lambda:None)
+                frames=trace(name,trigger,1.2,min_frames=4)
+                active=wait(lambda s:s['state']=='Countdown')
+                started=active['ms']+active['remaining_ms']-active['duration_ms']
+                assert active['duration_ms']==600000 and abs(started-expected_start)<=35
+                countdown=[f for f in frames if f['page']==2]
+                assert countdown and abs(countdown[0]['ms']-started)<=35
+                if overlap:
+                    assert any(f['turning'] for f in countdown)
+                else:
+                    assert all(f['rotation']==rotation and not f['turning'] and not f['rolling'] for f in countdown)
+                baseline=next(s for s in reversed(packets) if s.get('type')=='state' and s.get('state')=='Ready'
+                              and 'pixels' in s and s.get('frame_rotation')==rotation and s['ms']<ready['ms'])
+                if not overlap:
+                    # At 600 s the arc recedes <0.25 px in 400 ms. Its round cap
+                    # still covers the join. Opaque text used to punch holes in it.
+                    rim_mask=bytearray(1024)
+                    for y in range(64):
+                        for x in range(128):
+                            if min(x,127-x,y,63-y)<5:
+                                rim_mask[y//8*128+x] |= 1<<(y%8)
+                ready_buffer=bytes.fromhex(baseline['pixels'])
+                levels=[]
+                fade_ms=300
+                for f in countdown:
+                    elapsed=f['ms']-started
+                    level=min(8,max(0,(8*(50+fade_ms-elapsed)+fade_ms-1)//fade_ms))
+                    mask=ready_flash_mask(level)
+                    buffer=bytes.fromhex(f['pixels'])
+                    assert all((value & bits)==bits for value,bits in zip(buffer,mask)),(name,elapsed,level)
+                    if not overlap and elapsed<=400:
+                        assert not any(((a|bits)^b)&rim for a,b,bits,rim in
+                                       zip(ready_buffer,buffer,mask,rim_mask)),(name,elapsed,'rim')
+                    levels.append(level)
+                assert levels[0]==8 and levels[-1]==0 and any(0<n<8 for n in levels)
+                checks.append(dict(name=name,expected_start_ms=expected_start,start_ms=started,
+                                   ready_pixels=baseline['pixels'],flash_levels=levels))
+            assert all(s['i2c_errors']==0 for s in packets if s.get('type')=='state')
+            (out/'result.json').write_text(json.dumps(dict(checks=checks,frames=framesets,i2c_errors=0)))
+            return
         if pause_only:
             side=[0,1,0]
             up=[0,0,1]
@@ -322,4 +378,5 @@ if __name__=='__main__':
     parser.add_argument('--ready-only',action='store_true')
     parser.add_argument('--finish-only',action='store_true')
     parser.add_argument('--pause-only',action='store_true')
-    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only,args.finish_only,args.pause_only)
+    parser.add_argument('--ready-exit-only',action='store_true')
+    args=parser.parse_args();run(args.out.resolve(),args.colon_only,args.cancel_only,args.lock_only,args.ready_only,args.finish_only,args.pause_only,args.ready_exit_only)

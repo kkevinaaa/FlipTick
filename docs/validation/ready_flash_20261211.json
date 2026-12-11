@@ -1,0 +1,192 @@
+{
+  "raw": "tmp/ready_exit_flash_20261211/result.json",
+  "peak_pattern_pixels": 4096,
+  "hold_ms": 50,
+  "fade_ms": 120,
+  "label_exit_ms": 320,
+  "i2c_errors": 0,
+  "checks": [
+    {
+      "case": "ready_exit_0",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          49,
+          8
+        ],
+        [
+          82,
+          6
+        ],
+        [
+          131,
+          3
+        ],
+        [
+          180,
+          0
+        ],
+        [
+          262,
+          0
+        ],
+        [
+          790,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7499
+    },
+    {
+      "case": "ready_exit_1",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          81,
+          6
+        ],
+        [
+          130,
+          3
+        ],
+        [
+          179,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7697
+    },
+    {
+      "case": "ready_exit_2",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          50,
+          8
+        ],
+        [
+          86,
+          6
+        ],
+        [
+          141,
+          2
+        ],
+        [
+          192,
+          0
+        ],
+        [
+          613,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7499
+    },
+    {
+      "case": "ready_exit_3",
+      "start_error_ms": 0,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          81,
+          6
+        ],
+        [
+          136,
+          3
+        ],
+        [
+          186,
+          0
+        ]
+      ],
+      "stationary_pixels_checked_per_frame": 7697
+    },
+    {
+      "case": "turn_at_start",
+      "start_error_ms": 11,
+      "frame_levels": [
+        [
+          0,
+          8
+        ],
+        [
+          45,
+          8
+        ],
+        [
+          81,
+          6
+        ],
+        [
+          126,
+          3
+        ],
+        [
+          172,
+          0
+        ],
+        [
+          217,
+          0
+        ],
+        [
+          250,
+          0
+        ],
+        [
+          283,
+          0
+        ],
+        [
+          316,
+          0
+        ],
+        [
+          349,
+          0
+        ],
+        [
+          382,
+          0
+        ],
+        [
+          415,
+          0
+        ],
+        [
+          448,
+          0
+        ],
+        [
+          485,
+          0
+        ]
+      ]
+    }
+  ]
+}

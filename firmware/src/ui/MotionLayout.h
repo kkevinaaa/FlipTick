@@ -11,11 +11,18 @@ namespace fliptick {
 class MotionLayout {
 public:
     static constexpr uint16_t kTurnMs = 760, kRollMs = 220;
-    void reset() { initialized_=turning_=rolling_=pauseMoving_=false; }
+    static constexpr unsigned kReadyFlashHoldMs = 50, kReadyFlashFadeMs = 300;
+    static constexpr unsigned kReadyFlashMs = kReadyFlashHoldMs + kReadyFlashFadeMs;
+    void reset() { initialized_=turning_=rolling_=pauseMoving_=false; readyExitUntil_=0; readyLabelHeight_=0; }
     bool render(U8G2& display,const UiModel& model,TimeMs now,bool animate);
     bool turning() const { return turning_; }
     bool rolling() const { return rolling_; }
     bool pauseMoving() const { return pauseMoving_; }
+    float readyLabelHeight() const { return readyLabelHeight_; }
+    bool leavingReady(TimeMs now) const { return now < readyExitUntil_; }
+    uint32_t readyExitElapsed(TimeMs now) const {
+        return now < readyExitUntil_ ? kReadyExitMs - uint32_t(readyExitUntil_ - now) : kReadyExitMs;
+    }
     float pauseIconPosition() const { return pauseIcon_; }
     float pauseTextPosition() const { return pauseDigits_.position; }
     uint32_t turns() const { return turns_; }
@@ -24,6 +31,8 @@ public:
     void setCooperate(void (*callback)(void*),void* context) { cooperate_=callback;context_=context; }
 private:
     static constexpr int kDigits=7,kNodes=19;
+    static constexpr unsigned kReadyLabelMs = 320;
+    static constexpr uint32_t kReadyExitMs = kReadyLabelMs > kReadyFlashMs ? kReadyLabelMs : kReadyFlashMs;
     struct Pose {
         float x,y,angle,alpha;
         Pose(float px=0,float py=0,float a=0,float opacity=0):x(px),y(py),angle(a),alpha(opacity) {}
@@ -37,6 +46,8 @@ private:
     void updatePause(Page page, bool fresh, bool portrait, TimeMs now);
     rebound::Sample pauseDigits_, pauseDigitsFrom_;
     TimeMs pauseMotionAt_ = 0;
+    TimeMs readyExitUntil_ = 0;
+    float readyLabelHeight_ = 0; // Remaining fraction of the baseline's distance to the top.
     bool pauseMoving_ = false, pausePortrait_ = false;
     float pauseIcon_ = 0, pauseIconFrom_ = 0;
     Pose from_[kNodes],to_[kNodes],current_[kNodes];

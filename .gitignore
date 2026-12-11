@@ -28,11 +28,10 @@ AGENTS.md
 /docs/datas/
 /tools/
 
-# Installed dependencies and package caches inside archived tmp experiments
-/tmp/workspace_migration_20261202/venv-before/
-/tmp/workspace_migration_20261202/wheels/
-/tmp/pcb_review_20261202/python_deps/
-/tmp/svg-render/node_modules/
-/tmp/**/__pycache__/
-/tmp/**/*.pyc
-/tmp/**/*.pyo
+# Raw experiment recordings and local bench output
+/experiments/*/captures/
+/software/*/captures/
+/tmp/
+
+# Local chat attachments
+/.codex-attachments/
